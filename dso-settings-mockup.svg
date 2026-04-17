@@ -1,0 +1,640 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2700"
+  viewBox="0 0 1280 2700"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+
+  <rect width="1280" height="2700" fill="#04080F"/>
+
+  
+  <text x="20" y="28" font-size="11" font-weight="600" fill="#2D5580" letter-spacing="0.8">FRAME 1 / 3</text>
+  <text x="100" y="28" font-size="11" fill="#1E3D5A">Settings — General</text>
+
+  <text x="20" y="928" font-size="11" font-weight="600" fill="#2D5580" letter-spacing="0.8">FRAME 2 / 3</text>
+  <text x="100" y="928" font-size="11" fill="#1E3D5A">Settings — MCP Servers</text>
+
+  <text x="20" y="1828" font-size="11" font-weight="600" fill="#2D5580" letter-spacing="0.8">FRAME 3 / 3</text>
+  <text x="100" y="1828" font-size="11" fill="#1E3D5A">Settings — Admin</text>
+
+  
+
+  
+  <rect x="0" y="40" width="1280" height="800" fill="#080F1E"/>
+
+  
+  <rect x="0" y="40" width="220" height="800" fill="#06101E"/>
+  <rect x="219" y="40" width="1" height="800" fill="#162236"/>
+  
+  <rect x="0" y="40" width="220" height="64" fill="#0A1929"/>
+  <rect x="0" y="103" width="220" height="1" fill="#162236"/>
+  <rect x="18" y="56" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="77" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="71" font-size="13" font-weight="700" fill="#D4E4FF">DSO</text>
+  <text x="58" y="86" font-size="10" fill="#3D6EA3" letter-spacing="0.5">MCP CONTROLLER</text>
+  
+  <text x="18" y="132" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">MAIN</text>
+  <rect x="24" y="140" width="7" height="7" rx="1" fill="#2D5580"/>
+  <text x="40" y="151" font-size="12" fill="#4A7FAB">Dashboard</text>
+  <rect x="24" y="163" width="7" height="7" rx="1" fill="#2D5580"/>
+  <text x="40" y="174" font-size="12" fill="#4A7FAB">Task Queue</text>
+  <rect x="24" y="185" width="14" height="10" rx="2" fill="#2D5580"/>
+  <text x="40" y="196" font-size="12" fill="#4A7FAB">Process Monitor</text>
+  <circle cx="30" cy="214" r="5" fill="none" stroke="#2D5580" stroke-width="1.5"/>
+  <text x="40" y="218" font-size="12" fill="#4A7FAB">Agents</text>
+  <rect x="14" y="230" width="192" height="1" fill="#0F1E30"/>
+  
+  <text x="18" y="248" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">SETTINGS</text>
+  
+  <rect x="10" y="256" width="200" height="32" rx="5" fill="#1658D6" opacity="0.18"/>
+  <rect x="10" y="256" width="3" height="32" rx="1.5" fill="#3B82F6"/>
+  <text x="40" y="276" font-size="12" font-weight="600" fill="#7EB8FF">General</text>
+  <text x="40" y="299" font-size="12" fill="#4A7FAB">MCP Servers</text>
+  <rect x="168" y="291" width="28" height="16" rx="8" fill="#10B981" opacity="0.15"/>
+  <text x="172" y="303" font-size="9" font-weight="600" fill="#10B981">4 ON</text>
+  <text x="40" y="323" font-size="12" fill="#4A7FAB">Admin</text>
+  <text x="40" y="346" font-size="12" fill="#4A7FAB">Users</text>
+  <text x="40" y="369" font-size="12" fill="#4A7FAB">Roles</text>
+  <rect x="14" y="382" width="192" height="1" fill="#0F1E30"/>
+  
+  <text x="18" y="400" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="415" r="4" fill="#10B981"/>
+  <text x="40" y="419" font-size="11" fill="#4A9A72">API Gateway</text>
+  <text x="180" y="419" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="434" r="4" fill="#10B981"/>
+  <text x="40" y="438" font-size="11" fill="#4A9A72">Task Runner</text>
+  <text x="180" y="438" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="453" r="4" fill="#F59E0B"/>
+  <text x="40" y="457" font-size="11" fill="#8A7030">Queue Worker</text>
+  <text x="180" y="457" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="472" r="4" fill="#10B981"/>
+  <text x="40" y="476" font-size="11" fill="#4A9A72">MCP Bridge</text>
+  <text x="180" y="476" font-size="10" fill="#10B981">●</text>
+  
+  <rect x="0" y="788" width="220" height="52" fill="#0A1929"/>
+  <rect x="0" y="788" width="220" height="1" fill="#162236"/>
+  <circle cx="38" cy="814" r="16" fill="#102040"/>
+  <circle cx="38" cy="814" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="819" font-size="11" font-weight="700" fill="#7EB8FF">VN</text>
+  <text x="62" y="810" font-size="12" font-weight="600" fill="#C8DCF8">Viet Nguyen</text>
+  <text x="62" y="824" font-size="10" fill="#3D6EA3">Supervisor</text>
+  <rect x="192" y="802" width="18" height="18" rx="4" fill="#0F2040"/>
+  <text x="196" y="815" font-size="11" fill="#3D6EA3">⚙</text>
+
+  
+  <rect x="220" y="40" width="1060" height="60" fill="#0A1929"/>
+  <rect x="220" y="99" width="1060" height="1" fill="#162236"/>
+  <text x="244" y="62" font-size="10" fill="#2D5580">Settings  ›  General</text>
+  <text x="244" y="84" font-size="17" font-weight="700" fill="#C8DCF8">General Settings</text>
+  <rect x="1032" y="54" width="110" height="32" rx="7" fill="#1658D6"/>
+  <text x="1054" y="75" font-size="12" font-weight="600" fill="white">Save Changes</text>
+
+  
+  
+  <rect x="240" y="116" width="210" height="696" rx="8" fill="#0C1A2E" stroke="#162236" stroke-width="1"/>
+  <text x="260" y="144" font-size="10" font-weight="600" fill="#2D5580" letter-spacing="0.8">SETTINGS</text>
+  <rect x="250" y="152" width="190" height="32" rx="5" fill="#1658D6" opacity="0.15"/>
+  <rect x="250" y="152" width="3" height="32" rx="1.5" fill="#3B82F6"/>
+  <text x="266" y="172" font-size="12" font-weight="600" fill="#7EB8FF">General</text>
+  <text x="266" y="202" font-size="12" fill="#3D6EA3">MCP Servers</text>
+  <text x="266" y="228" font-size="12" fill="#3D6EA3">Admin</text>
+  <text x="266" y="254" font-size="12" fill="#3D6EA3">Users</text>
+  <text x="266" y="280" font-size="12" fill="#3D6EA3">Roles</text>
+  <rect x="250" y="294" width="190" height="1" fill="#0F1E30"/>
+  <text x="260" y="314" font-size="10" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">SECTIONS</text>
+  <text x="266" y="336" font-size="11" fill="#2D5580">Banner Settings</text>
+  <text x="266" y="356" font-size="11" fill="#2D5580">Lock MCP</text>
+  <text x="266" y="376" font-size="11" fill="#2D5580">Monitor Resources</text>
+
+  
+  <rect x="466" y="116" width="794" height="696" rx="8" fill="#0C1A2E" stroke="#162236" stroke-width="1"/>
+
+  
+  <rect x="466" y="116" width="794" height="44" rx="8" fill="#0A1929"/>
+  <rect x="466" y="144" width="794" height="16" fill="#0A1929"/>
+  <rect x="466" y="160" width="794" height="1" fill="#162236"/>
+  <text x="490" y="143" font-size="13" font-weight="700" fill="#C8DCF8">Banner Settings</text>
+  <text x="490" y="158" font-size="10" fill="#2D5580">Configure the global system notification banner shown to all users</text>
+
+  
+  <text x="490" y="188" font-size="12" font-weight="600" fill="#A8C4E0">Enable System Banner</text>
+  <text x="490" y="204" font-size="10" fill="#2D5580">Show a banner notification at the top of the dashboard for all users</text>
+  
+  <rect x="1190" y="176" width="44" height="22" rx="11" fill="#1658D6"/>
+  <circle cx="1223" cy="187" r="9" fill="white"/>
+
+  
+  <text x="490" y="234" font-size="12" font-weight="600" fill="#A8C4E0">Banner Message</text>
+  <rect x="490" y="242" width="580" height="36" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="506" y="265" font-size="11" fill="#6A9FD0">System maintenance scheduled for Sunday Apr 20, 2026 at 02:00 UTC</text>
+
+  
+  <text x="490" y="302" font-size="12" font-weight="600" fill="#A8C4E0">Banner Type</text>
+  
+  <rect x="490" y="310" width="80" height="28" rx="5" fill="#0D2540" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="520" y="328" font-size="11" font-weight="600" fill="#3B82F6">Info</text>
+  <rect x="578" y="310" width="88" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="604" y="328" font-size="11" fill="#3D6EA3">Warning</text>
+  <rect x="674" y="310" width="76" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="697" y="328" font-size="11" fill="#3D6EA3">Error</text>
+  <rect x="758" y="310" width="96" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="775" y="328" font-size="11" fill="#3D6EA3">Maintenance</text>
+
+  
+  <text x="490" y="360" font-size="12" font-weight="600" fill="#A8C4E0">Dismissable</text>
+  <text x="490" y="376" font-size="10" fill="#2D5580">Allow users to hide the banner until next session</text>
+  <rect x="1190" y="349" width="44" height="22" rx="11" fill="#1E3D5A"/>
+  <circle cx="1201" cy="360" r="9" fill="#3D6EA3"/>
+
+  
+  <rect x="486" y="394" width="758" height="1" fill="#0F1E30"/>
+
+  
+  <text x="490" y="418" font-size="13" font-weight="700" fill="#C8DCF8">Lock MCP</text>
+  <text x="490" y="434" font-size="10" fill="#2D5580">Restrict MCP server access globally or per server</text>
+
+  
+  <text x="490" y="462" font-size="12" font-weight="600" fill="#A8C4E0">Global MCP Lock</text>
+  <text x="490" y="478" font-size="10" fill="#2D5580">Disable all MCP server connections immediately. Active tasks will be paused.</text>
+  <rect x="1190" y="452" width="44" height="22" rx="11" fill="#1E3D5A"/>
+  <circle cx="1201" cy="463" r="9" fill="#3D6EA3"/>
+  
+  <rect x="490" y="488" width="758" height="32" rx="5" fill="#2A1A00"/>
+  <rect x="490" y="488" width="758" height="32" rx="5" fill="none" stroke="#3D2800" stroke-width="1"/>
+  <text x="510" y="507" font-size="10" fill="#F59E0B">⚠  Enabling global lock will pause all 12 running tasks and block queued tasks from starting.</text>
+
+  
+  <text x="490" y="542" font-size="12" font-weight="600" fill="#A8C4E0">Lock Reason Message</text>
+  <rect x="490" y="550" width="580" height="36" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="506" y="573" font-size="11" fill="#1E3D5A">e.g. Undergoing maintenance — connections temporarily disabled</text>
+
+  
+  <rect x="486" y="598" width="758" height="1" fill="#0F1E30"/>
+
+  
+  <text x="490" y="622" font-size="13" font-weight="700" fill="#C8DCF8">Monitor Resources</text>
+  <text x="490" y="638" font-size="10" fill="#2D5580">Set thresholds and alerts for system resource consumption</text>
+
+  
+  <text x="490" y="664" font-size="12" font-weight="600" fill="#A8C4E0">CPU Alert Threshold</text>
+  <rect x="490" y="672" width="200" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="506" y="692" font-size="12" fill="#C8DCF8">80</text>
+  <text x="536" y="692" font-size="11" fill="#3D6EA3">%</text>
+  <rect x="706" y="672" width="200" height="32" rx="6" fill="#06101E"/>
+  
+  <rect x="716" y="686" width="180" height="4" rx="2" fill="#0F1E30"/>
+  <rect x="716" y="686" width="144" height="4" rx="2" fill="#1658D6"/>
+  <circle cx="860" cy="688" r="7" fill="white" stroke="#1658D6" stroke-width="2"/>
+
+  
+  <text x="490" y="726" font-size="12" font-weight="600" fill="#A8C4E0">Memory Alert Threshold</text>
+  <rect x="490" y="734" width="200" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="506" y="754" font-size="12" fill="#C8DCF8">75</text>
+  <text x="536" y="754" font-size="11" fill="#3D6EA3">%</text>
+  <rect x="706" y="734" width="200" height="32" rx="6" fill="#06101E"/>
+  <rect x="716" y="748" width="180" height="4" rx="2" fill="#0F1E30"/>
+  <rect x="716" y="748" width="135" height="4" rx="2" fill="#1658D6"/>
+  <circle cx="851" cy="750" r="7" fill="white" stroke="#1658D6" stroke-width="2"/>
+
+  
+  <text x="490" y="790" font-size="12" font-weight="600" fill="#A8C4E0">Auto-scale Workers</text>
+  <text x="490" y="806" font-size="10" fill="#2D5580">Automatically spin up additional workers when queue exceeds 30 tasks</text>
+  <rect x="1190" y="780" width="44" height="22" rx="11" fill="#1658D6"/>
+  <circle cx="1223" cy="791" r="9" fill="white"/>
+
+
+  
+  <rect x="0" y="940" width="1280" height="800" fill="#080F1E"/>
+
+  
+  <rect x="0" y="940" width="220" height="800" fill="#06101E"/>
+  <rect x="219" y="940" width="1" height="800" fill="#162236"/>
+  <rect x="0" y="940" width="220" height="64" fill="#0A1929"/>
+  <rect x="0" y="1003" width="220" height="1" fill="#162236"/>
+  <rect x="18" y="956" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="977" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="971" font-size="13" font-weight="700" fill="#D4E4FF">DSO</text>
+  <text x="58" y="986" font-size="10" fill="#3D6EA3" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="1032" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">MAIN</text>
+  <text x="40" y="1051" font-size="12" fill="#4A7FAB">Dashboard</text>
+  <text x="40" y="1074" font-size="12" fill="#4A7FAB">Task Queue</text>
+  <text x="40" y="1097" font-size="12" fill="#4A7FAB">Process Monitor</text>
+  <text x="40" y="1120" font-size="12" fill="#4A7FAB">Agents</text>
+  <rect x="14" y="1132" width="192" height="1" fill="#0F1E30"/>
+  <text x="18" y="1150" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">SETTINGS</text>
+  <text x="40" y="1169" font-size="12" fill="#4A7FAB">General</text>
+  
+  <rect x="10" y="1177" width="200" height="32" rx="5" fill="#1658D6" opacity="0.18"/>
+  <rect x="10" y="1177" width="3" height="32" rx="1.5" fill="#3B82F6"/>
+  <text x="40" y="1197" font-size="12" font-weight="600" fill="#7EB8FF">MCP Servers</text>
+  <rect x="168" y="1181" width="28" height="16" rx="8" fill="#10B981" opacity="0.15"/>
+  <text x="172" y="1193" font-size="9" font-weight="600" fill="#10B981">4 ON</text>
+  <text x="40" y="1220" font-size="12" fill="#4A7FAB">Admin</text>
+  <text x="40" y="1243" font-size="12" fill="#4A7FAB">Users</text>
+  <text x="40" y="1266" font-size="12" fill="#4A7FAB">Roles</text>
+  <rect x="14" y="1280" width="192" height="1" fill="#0F1E30"/>
+  <text x="18" y="1298" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="1313" r="4" fill="#10B981"/>
+  <text x="40" y="1317" font-size="11" fill="#4A9A72">API Gateway</text>
+  <text x="180" y="1317" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="1332" r="4" fill="#10B981"/>
+  <text x="40" y="1336" font-size="11" fill="#4A9A72">Task Runner</text>
+  <text x="180" y="1336" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="1351" r="4" fill="#F59E0B"/>
+  <text x="40" y="1355" font-size="11" fill="#8A7030">Queue Worker</text>
+  <text x="180" y="1355" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="1370" r="4" fill="#10B981"/>
+  <text x="40" y="1374" font-size="11" fill="#4A9A72">MCP Bridge</text>
+  <text x="180" y="1374" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="1688" width="220" height="52" fill="#0A1929"/>
+  <rect x="0" y="1688" width="220" height="1" fill="#162236"/>
+  <circle cx="38" cy="1714" r="16" fill="#102040"/>
+  <circle cx="38" cy="1714" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="1719" font-size="11" font-weight="700" fill="#7EB8FF">VN</text>
+  <text x="62" y="1710" font-size="12" font-weight="600" fill="#C8DCF8">Viet Nguyen</text>
+  <text x="62" y="1724" font-size="10" fill="#3D6EA3">Supervisor</text>
+
+  
+  <rect x="220" y="940" width="1060" height="60" fill="#0A1929"/>
+  <rect x="220" y="999" width="1060" height="1" fill="#162236"/>
+  <text x="244" y="962" font-size="10" fill="#2D5580">Settings  ›  MCP Servers</text>
+  <text x="244" y="984" font-size="17" font-weight="700" fill="#C8DCF8">MCP Server Control</text>
+  <rect x="1032" y="954" width="120" height="32" rx="7" fill="#1658D6"/>
+  <text x="1048" y="975" font-size="12" font-weight="600" fill="white">+ Add Server</text>
+
+  
+  <rect x="240" y="1016" width="1020" height="300" rx="8" fill="#0C1A2E" stroke="#162236" stroke-width="1"/>
+  
+  <rect x="240" y="1016" width="1020" height="44" rx="8" fill="#0A1929"/>
+  <rect x="240" y="1044" width="1020" height="16" fill="#0A1929"/>
+  <rect x="240" y="1060" width="1020" height="1" fill="#162236"/>
+  <text x="262" y="1042" font-size="13" font-weight="700" fill="#C8DCF8">Connected Servers</text>
+  
+  <rect x="1060" y="1022" width="180" height="24" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="1074" y="1038" font-size="10" fill="#1E3D5A">🔍  Filter servers…</text>
+
+  
+  <rect x="240" y="1061" width="1020" height="28" fill="#060E1A"/>
+  <text x="262" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">NAME</text>
+  <text x="400" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">URL / HOST</text>
+  <text x="660" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">STATUS</text>
+  <text x="740" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">TOOLS</text>
+  <text x="800" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">LATENCY</text>
+  <text x="880" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">LAST PING</text>
+  <text x="998" y="1079" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">ACTIONS</text>
+  <rect x="240" y="1089" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="241" y="1090" width="1018" height="44" fill="#0D2040" opacity="0.8"/>
+  <rect x="241" y="1090" width="3" height="44" fill="#3B82F6"/>
+  <rect x="260" y="1100" width="28" height="18" rx="4" fill="#1658D6" opacity="0.3"/>
+  <text x="264" y="1113" font-size="9" font-weight="700" fill="#3B82F6">FS</text>
+  <text x="296" y="1108" font-size="11" font-weight="600" fill="#C8DCF8">filesystem</text>
+  <text x="296" y="1122" font-size="9" fill="#2D5580">Local file system access</text>
+  <text x="402" y="1108" font-size="10" fill="#6A9FD0">localhost</text>
+  <text x="402" y="1122" font-size="9" fill="#2D5580">stdio://node filesystem-server</text>
+  <rect x="650" y="1100" width="60" height="18" rx="9" fill="#0D2D1E" stroke="#0F3D24" stroke-width="1"/>
+  <circle cx="662" cy="1109" r="3" fill="#10B981"/>
+  <text x="669" y="1113" font-size="9" font-weight="500" fill="#10B981">Online</text>
+  <text x="748" y="1113" font-size="12" font-weight="700" fill="#C8DCF8">12</text>
+  <text x="806" y="1113" font-size="11" fill="#10B981">4 ms</text>
+  <text x="882" y="1113" font-size="10" fill="#4A7FAB">2s ago</text>
+  <rect x="1000" y="1100" width="50" height="18" rx="4" fill="#0D2040" stroke="#1658D6" stroke-width="1"/>
+  <text x="1010" y="1113" font-size="9" fill="#3B82F6">Inspect</text>
+  <rect x="240" y="1134" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="260" y="1146" width="28" height="18" rx="4" fill="#8B5CF6" opacity="0.2"/>
+  <text x="263" y="1159" font-size="9" font-weight="700" fill="#8B5CF6">PG</text>
+  <text x="296" y="1150" font-size="11" font-weight="600" fill="#C8DCF8">postgres</text>
+  <text x="296" y="1164" font-size="9" fill="#2D5580">PostgreSQL database interface</text>
+  <text x="402" y="1150" font-size="10" fill="#6A9FD0">db.dso.internal:5432</text>
+  <text x="402" y="1164" font-size="9" fill="#2D5580">tcp://db.dso.internal</text>
+  <rect x="650" y="1142" width="60" height="18" rx="9" fill="#0D2D1E" stroke="#0F3D24" stroke-width="1"/>
+  <circle cx="662" cy="1151" r="3" fill="#10B981"/>
+  <text x="669" y="1155" font-size="9" font-weight="500" fill="#10B981">Online</text>
+  <text x="748" y="1155" font-size="12" font-weight="700" fill="#C8DCF8">7</text>
+  <text x="806" y="1155" font-size="11" fill="#10B981">11 ms</text>
+  <text x="882" y="1155" font-size="10" fill="#4A7FAB">5s ago</text>
+  <rect x="1000" y="1142" width="50" height="18" rx="4" fill="#0D2040" stroke="#1658D6" stroke-width="1"/>
+  <text x="1010" y="1155" font-size="9" fill="#3B82F6">Inspect</text>
+  <rect x="240" y="1176" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="260" y="1188" width="28" height="18" rx="4" fill="#F59E0B" opacity="0.2"/>
+  <text x="263" y="1201" font-size="9" font-weight="700" fill="#F59E0B">WS</text>
+  <text x="296" y="1192" font-size="11" font-weight="600" fill="#C8DCF8">web-search</text>
+  <text x="296" y="1206" font-size="9" fill="#2D5580">Web search and fetch</text>
+  <text x="402" y="1192" font-size="10" fill="#6A9FD0">api.search.dso.io</text>
+  <text x="402" y="1206" font-size="9" fill="#2D5580">https://api.search.dso.io/mcp</text>
+  <rect x="650" y="1184" width="68" height="18" rx="9" fill="#2A1A00" stroke="#3D2800" stroke-width="1"/>
+  <circle cx="662" cy="1193" r="3" fill="#F59E0B"/>
+  <text x="669" y="1197" font-size="9" font-weight="500" fill="#F59E0B">Degraded</text>
+  <text x="748" y="1197" font-size="12" font-weight="700" fill="#C8DCF8">5</text>
+  <text x="806" y="1197" font-size="11" fill="#F59E0B">340 ms</text>
+  <text x="882" y="1197" font-size="10" fill="#4A7FAB">12s ago</text>
+  <rect x="1000" y="1184" width="50" height="18" rx="4" fill="#0D2040" stroke="#1658D6" stroke-width="1"/>
+  <text x="1010" y="1197" font-size="9" fill="#3B82F6">Inspect</text>
+  <rect x="240" y="1218" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="260" y="1230" width="28" height="18" rx="4" fill="#EF4444" opacity="0.15"/>
+  <text x="264" y="1243" font-size="9" font-weight="700" fill="#EF4444">SL</text>
+  <text x="296" y="1234" font-size="11" font-weight="600" fill="#C8DCF8">slack</text>
+  <text x="296" y="1248" font-size="9" fill="#2D5580">Slack workspace integration</text>
+  <text x="402" y="1234" font-size="10" fill="#6A9FD0">hooks.slack.com</text>
+  <text x="402" y="1248" font-size="9" fill="#2D5580">https://hooks.slack.com/mcp/dso</text>
+  <rect x="650" y="1226" width="58" height="18" rx="9" fill="#2D0808" stroke="#3D0F0F" stroke-width="1"/>
+  <circle cx="662" cy="1235" r="3" fill="#EF4444"/>
+  <text x="669" y="1239" font-size="9" font-weight="500" fill="#EF4444">Offline</text>
+  <text x="748" y="1239" font-size="12" font-weight="700" fill="#4A7FAB">3</text>
+  <text x="806" y="1239" font-size="11" fill="#EF4444">—</text>
+  <text x="882" y="1239" font-size="10" fill="#4A7FAB">3m ago</text>
+  <rect x="1000" y="1226" width="60" height="18" rx="4" fill="#2D0808" stroke="#EF4444" stroke-width="1"/>
+  <text x="1006" y="1239" font-size="9" fill="#EF4444">Reconnect</text>
+  <rect x="240" y="1262" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="240" y="1328" width="1020" height="398" rx="8" fill="#0C1A2E" stroke="#162236" stroke-width="1"/>
+  
+  <rect x="240" y="1328" width="1020" height="44" rx="8" fill="#0A1929"/>
+  <rect x="240" y="1356" width="1020" height="16" fill="#0A1929"/>
+  <rect x="240" y="1372" width="1020" height="1" fill="#162236"/>
+  <rect x="260" y="1338" width="28" height="18" rx="4" fill="#1658D6" opacity="0.3"/>
+  <text x="264" y="1351" font-size="9" font-weight="700" fill="#3B82F6">FS</text>
+  <text x="298" y="1351" font-size="13" font-weight="700" fill="#C8DCF8">filesystem</text>
+  <rect x="390" y="1338" width="60" height="18" rx="9" fill="#0D2D1E" stroke="#0F3D24" stroke-width="1"/>
+  <circle cx="402" cy="1347" r="3" fill="#10B981"/>
+  <text x="409" y="1351" font-size="9" fill="#10B981">Online</text>
+
+  
+  <text x="262" y="1396" font-size="10" font-weight="600" fill="#2D5580">URL</text>
+  <text x="310" y="1396" font-size="11" fill="#6A9FD0">stdio://node filesystem-server</text>
+  <text x="560" y="1396" font-size="10" font-weight="600" fill="#2D5580">HOST</text>
+  <text x="600" y="1396" font-size="11" fill="#6A9FD0">localhost</text>
+  <text x="760" y="1396" font-size="10" font-weight="600" fill="#2D5580">LATENCY</text>
+  <text x="820" y="1396" font-size="11" fill="#10B981">4 ms avg</text>
+  <text x="940" y="1396" font-size="10" font-weight="600" fill="#2D5580">UPTIME</text>
+  <text x="990" y="1396" font-size="11" fill="#10B981">99.8%</text>
+
+  
+  <text x="262" y="1422" font-size="11" font-weight="700" fill="#A8C4E0">Available Tools  (12)</text>
+  <rect x="240" y="1430" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="240" y="1431" width="1020" height="26" fill="#060E1A"/>
+  <text x="262" y="1448" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">TOOL NAME</text>
+  <text x="460" y="1448" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">DESCRIPTION</text>
+  <text x="840" y="1448" font-size="9" font-weight="600" fill="#1E3D5A" letter-spacing="0.8">INPUT PARAMETERS</text>
+  <rect x="240" y="1457" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1473" font-size="11" font-weight="600" fill="#C8DCF8">read_file</text>
+  <text x="460" y="1473" font-size="10" fill="#6A9FD0">Read the complete contents of a file from the filesystem</text>
+  <rect x="840" y="1462" width="80" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="847" y="1475" font-size="9" font-family="monospace" fill="#7EB8FF">path: string</text>
+  <rect x="240" y="1482" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1498" font-size="11" font-weight="600" fill="#C8DCF8">write_file</text>
+  <text x="460" y="1498" font-size="10" fill="#6A9FD0">Create or overwrite a file at the specified path</text>
+  <rect x="840" y="1487" width="80" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="847" y="1500" font-size="9" font-family="monospace" fill="#7EB8FF">path: string</text>
+  <rect x="930" y="1487" width="96" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="937" y="1500" font-size="9" font-family="monospace" fill="#7EB8FF">content: string</text>
+  <rect x="240" y="1507" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1523" font-size="11" font-weight="600" fill="#C8DCF8">list_directory</text>
+  <text x="460" y="1523" font-size="10" fill="#6A9FD0">Get a listing of all files and directories in a given path</text>
+  <rect x="840" y="1512" width="80" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="847" y="1525" font-size="9" font-family="monospace" fill="#7EB8FF">path: string</text>
+  <rect x="240" y="1532" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1548" font-size="11" font-weight="600" fill="#C8DCF8">search_files</text>
+  <text x="460" y="1548" font-size="10" fill="#6A9FD0">Recursively search for files matching a pattern or content string</text>
+  <rect x="840" y="1537" width="80" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="847" y="1550" font-size="9" font-family="monospace" fill="#7EB8FF">path: string</text>
+  <rect x="930" y="1537" width="90" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="937" y="1550" font-size="9" font-family="monospace" fill="#7EB8FF">pattern: string</text>
+  <rect x="240" y="1557" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1573" font-size="11" font-weight="600" fill="#C8DCF8">move_file</text>
+  <text x="460" y="1573" font-size="10" fill="#6A9FD0">Move or rename a file or directory to a new destination</text>
+  <rect x="840" y="1562" width="80" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="847" y="1575" font-size="9" font-family="monospace" fill="#7EB8FF">source: string</text>
+  <rect x="930" y="1562" width="96" height="18" rx="3" fill="#0D2540" stroke="#1658D6" stroke-width="0.5"/>
+  <text x="937" y="1575" font-size="9" font-family="monospace" fill="#7EB8FF">dest: string</text>
+  <rect x="240" y="1582" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1598" font-size="11" font-weight="600" fill="#C8DCF8">delete_file</text>
+  <text x="460" y="1598" font-size="10" fill="#6A9FD0">Permanently delete a file or empty directory</text>
+  <rect x="840" y="1587" width="80" height="18" rx="3" fill="#2D0808" stroke="#EF4444" stroke-width="0.5"/>
+  <text x="847" y="1600" font-size="9" font-family="monospace" fill="#EF7070">path: string</text>
+  <rect x="930" y="1587" width="90" height="18" rx="3" fill="#2D0808" stroke="#EF4444" stroke-width="0.5"/>
+  <text x="937" y="1600" font-size="9" font-family="monospace" fill="#EF7070">confirm: bool</text>
+  <rect x="240" y="1607" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="1628" font-size="10" fill="#2D5580">+ 6 more tools — click to expand</text>
+  <rect x="240" y="1636" width="1020" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="262" y="1646" width="120" height="30" rx="6" fill="#0F2040" stroke="#1658D6" stroke-width="1"/>
+  <text x="289" y="1665" font-size="11" fill="#3B82F6">Test Connection</text>
+  <rect x="396" y="1646" width="100" height="30" rx="6" fill="#0F2040" stroke="#162236" stroke-width="1"/>
+  <text x="422" y="1665" font-size="11" fill="#4A7FAB">Edit Config</text>
+  <rect x="510" y="1646" width="80" height="30" rx="6" fill="#2D0808" stroke="#EF4444" stroke-width="1"/>
+  <text x="528" y="1665" font-size="11" fill="#EF4444">Disconnect</text>
+
+
+  
+  <rect x="0" y="1840" width="1280" height="800" fill="#080F1E"/>
+
+  
+  <rect x="0" y="1840" width="220" height="800" fill="#06101E"/>
+  <rect x="219" y="1840" width="1" height="800" fill="#162236"/>
+  <rect x="0" y="1840" width="220" height="64" fill="#0A1929"/>
+  <rect x="0" y="1903" width="220" height="1" fill="#162236"/>
+  <rect x="18" y="1856" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="1877" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="1871" font-size="13" font-weight="700" fill="#D4E4FF">DSO</text>
+  <text x="58" y="1886" font-size="10" fill="#3D6EA3" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="1932" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">MAIN</text>
+  <text x="40" y="1951" font-size="12" fill="#4A7FAB">Dashboard</text>
+  <text x="40" y="1974" font-size="12" fill="#4A7FAB">Task Queue</text>
+  <text x="40" y="1997" font-size="12" fill="#4A7FAB">Process Monitor</text>
+  <text x="40" y="2020" font-size="12" fill="#4A7FAB">Agents</text>
+  <rect x="14" y="2032" width="192" height="1" fill="#0F1E30"/>
+  <text x="18" y="2050" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">SETTINGS</text>
+  <text x="40" y="2069" font-size="12" fill="#4A7FAB">General</text>
+  <text x="40" y="2092" font-size="12" fill="#4A7FAB">MCP Servers</text>
+  
+  <rect x="10" y="2100" width="200" height="32" rx="5" fill="#1658D6" opacity="0.18"/>
+  <rect x="10" y="2100" width="3" height="32" rx="1.5" fill="#3B82F6"/>
+  <text x="40" y="2120" font-size="12" font-weight="600" fill="#7EB8FF">Admin</text>
+  <text x="40" y="2143" font-size="12" fill="#4A7FAB">Users</text>
+  <text x="40" y="2166" font-size="12" fill="#4A7FAB">Roles</text>
+  <rect x="14" y="2180" width="192" height="1" fill="#0F1E30"/>
+  <text x="18" y="2198" font-size="9" font-weight="600" fill="#2D5580" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="2213" r="4" fill="#10B981"/>
+  <text x="40" y="2217" font-size="11" fill="#4A9A72">API Gateway</text>
+  <text x="180" y="2217" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="2232" r="4" fill="#10B981"/>
+  <text x="40" y="2236" font-size="11" fill="#4A9A72">Task Runner</text>
+  <text x="180" y="2236" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="2251" r="4" fill="#F59E0B"/>
+  <text x="40" y="2255" font-size="11" fill="#8A7030">Queue Worker</text>
+  <text x="180" y="2255" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="2270" r="4" fill="#10B981"/>
+  <text x="40" y="2274" font-size="11" fill="#4A9A72">MCP Bridge</text>
+  <text x="180" y="2274" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="2588" width="220" height="52" fill="#0A1929"/>
+  <rect x="0" y="2588" width="220" height="1" fill="#162236"/>
+  <circle cx="38" cy="2614" r="16" fill="#102040"/>
+  <circle cx="38" cy="2614" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="2619" font-size="11" font-weight="700" fill="#7EB8FF">VN</text>
+  <text x="62" y="2610" font-size="12" font-weight="600" fill="#C8DCF8">Viet Nguyen</text>
+  <text x="62" y="2624" font-size="10" fill="#3D6EA3">Supervisor</text>
+
+  
+  <rect x="220" y="1840" width="1060" height="60" fill="#0A1929"/>
+  <rect x="220" y="1899" width="1060" height="1" fill="#162236"/>
+  <text x="244" y="1862" font-size="10" fill="#2D5580">Settings  ›  Admin</text>
+  <text x="244" y="1884" font-size="17" font-weight="700" fill="#C8DCF8">Admin Settings</text>
+  <rect x="1032" y="1854" width="110" height="32" rx="7" fill="#1658D6"/>
+  <text x="1054" y="1875" font-size="12" font-weight="600" fill="white">Save Changes</text>
+
+  
+  
+  <rect x="240" y="1916" width="490" height="694" rx="8" fill="#0C1A2E" stroke="#162236" stroke-width="1"/>
+  
+  <rect x="240" y="1916" width="490" height="44" rx="8" fill="#0A1929"/>
+  <rect x="240" y="1944" width="490" height="16" fill="#0A1929"/>
+  <rect x="240" y="1960" width="490" height="1" fill="#162236"/>
+  <text x="262" y="1943" font-size="13" font-weight="700" fill="#C8DCF8">Task Execution</text>
+
+  
+  <text x="262" y="1986" font-size="12" font-weight="600" fill="#A8C4E0">Max Concurrent Tasks</text>
+  <text x="262" y="2002" font-size="10" fill="#2D5580">Maximum number of tasks that can run simultaneously</text>
+  <rect x="262" y="2010" width="140" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="278" y="2030" font-size="14" font-weight="700" fill="#C8DCF8">20</text>
+  <rect x="410" y="2010" width="26" height="14" rx="3" fill="#0F1E30" stroke="#162236" stroke-width="1"/>
+  <text x="418" y="2021" font-size="9" fill="#3D6EA3">▲</text>
+  <rect x="410" y="2028" width="26" height="14" rx="3" fill="#0F1E30" stroke="#162236" stroke-width="1"/>
+  <text x="418" y="2039" font-size="9" fill="#3D6EA3">▼</text>
+  <rect x="262" y="2052" width="490" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="2074" font-size="12" font-weight="600" fill="#A8C4E0">Task Timeout</text>
+  <text x="262" y="2090" font-size="10" fill="#2D5580">Force-kill tasks that exceed this duration (minutes)</text>
+  <rect x="262" y="2098" width="140" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="278" y="2118" font-size="14" font-weight="700" fill="#C8DCF8">30</text>
+  <text x="312" y="2118" font-size="10" fill="#3D6EA3">min</text>
+  <rect x="262" y="2140" width="490" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="2162" font-size="12" font-weight="600" fill="#A8C4E0">Default Retry Count</text>
+  <text x="262" y="2178" font-size="10" fill="#2D5580">Number of automatic retries on task failure before marking failed</text>
+  <rect x="262" y="2186" width="300" height="28" rx="5" fill="#06101E"/>
+  
+  <rect x="262" y="2186" width="60" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="287" y="2204" font-size="11" fill="#3D6EA3">0</text>
+  
+  <rect x="326" y="2186" width="60" height="28" rx="5" fill="#0D2540" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="351" y="2204" font-size="11" font-weight="700" fill="#3B82F6">1</text>
+  <rect x="390" y="2186" width="60" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="415" y="2204" font-size="11" fill="#3D6EA3">2</text>
+  <rect x="454" y="2186" width="60" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="479" y="2204" font-size="11" fill="#3D6EA3">3</text>
+  <rect x="262" y="2224" width="490" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="2246" font-size="12" font-weight="600" fill="#A8C4E0">Queue Strategy</text>
+  <text x="262" y="2262" font-size="10" fill="#2D5580">How tasks are prioritized when being picked from the queue</text>
+  <rect x="262" y="2270" width="200" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="276" y="2288" font-size="11" fill="#C8DCF8">FIFO (First In, First Out)</text>
+  <text x="442" y="2288" font-size="10" fill="#3D6EA3">▾</text>
+  <rect x="262" y="2308" width="490" height="1" fill="#0F1E30"/>
+
+  
+  <text x="262" y="2330" font-size="12" font-weight="600" fill="#A8C4E0">Maintenance Mode</text>
+  <text x="262" y="2346" font-size="10" fill="#2D5580">Pause all task execution and show a maintenance notice to users</text>
+  <rect x="600" y="2322" width="44" height="22" rx="11" fill="#1E3D5A"/>
+  <circle cx="611" cy="2333" r="9" fill="#3D6EA3"/>
+  <rect x="262" y="2358" width="460" height="28" rx="5" fill="#2A1A00"/>
+  <rect x="262" y="2358" width="460" height="28" rx="5" fill="none" stroke="#3D2800" stroke-width="1"/>
+  <text x="278" y="2376" font-size="10" fill="#F59E0B">⚠  Enabling maintenance mode will immediately pause all running tasks.</text>
+
+  
+  <rect x="750" y="1916" width="510" height="694" rx="8" fill="#0C1A2E" stroke="#162236" stroke-width="1"/>
+  <rect x="750" y="1916" width="510" height="44" rx="8" fill="#0A1929"/>
+  <rect x="750" y="1944" width="510" height="16" fill="#0A1929"/>
+  <rect x="750" y="1960" width="510" height="1" fill="#162236"/>
+  <text x="772" y="1943" font-size="13" font-weight="700" fill="#C8DCF8">Security &amp; Access</text>
+
+  
+  <text x="772" y="1986" font-size="12" font-weight="600" fill="#A8C4E0">API Rate Limit</text>
+  <text x="772" y="2002" font-size="10" fill="#2D5580">Max API requests per minute per token</text>
+  <rect x="772" y="2010" width="140" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="788" y="2030" font-size="14" font-weight="700" fill="#C8DCF8">1000</text>
+  <text x="848" y="2030" font-size="10" fill="#3D6EA3">/min</text>
+  <rect x="772" y="2052" width="510" height="1" fill="#0F1E30"/>
+
+  
+  <text x="772" y="2074" font-size="12" font-weight="600" fill="#A8C4E0">Session Timeout</text>
+  <text x="772" y="2090" font-size="10" fill="#2D5580">Automatically log out inactive sessions after (minutes)</text>
+  <rect x="772" y="2098" width="140" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="788" y="2118" font-size="14" font-weight="700" fill="#C8DCF8">60</text>
+  <text x="814" y="2118" font-size="10" fill="#3D6EA3">min</text>
+  <rect x="772" y="2140" width="510" height="1" fill="#0F1E30"/>
+
+  
+  <text x="772" y="2162" font-size="12" font-weight="600" fill="#A8C4E0">Audit Log Retention</text>
+  <text x="772" y="2178" font-size="10" fill="#2D5580">How long to keep audit logs before automatic deletion</text>
+  <rect x="772" y="2186" width="200" height="28" rx="5" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="786" y="2204" font-size="11" fill="#C8DCF8">90 days</text>
+  <text x="958" y="2204" font-size="10" fill="#3D6EA3">▾</text>
+  <rect x="772" y="2224" width="510" height="1" fill="#0F1E30"/>
+
+  
+  <text x="772" y="2246" font-size="12" font-weight="600" fill="#A8C4E0">Require 2FA for Admin</text>
+  <text x="772" y="2262" font-size="10" fill="#2D5580">Force two-factor authentication for all admin accounts</text>
+  <rect x="1190" y="2236" width="44" height="22" rx="11" fill="#1658D6"/>
+  <circle cx="1223" cy="2247" r="9" fill="white"/>
+  <rect x="772" y="2274" width="510" height="1" fill="#0F1E30"/>
+
+  
+  <text x="772" y="2296" font-size="12" font-weight="600" fill="#A8C4E0">IP Allowlist</text>
+  <text x="772" y="2312" font-size="10" fill="#2D5580">Restrict dashboard access to specific IP ranges (CIDR)</text>
+  <rect x="772" y="2320" width="460" height="60" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="788" y="2340" font-size="10" font-family="monospace" fill="#6A9FD0">10.0.0.0/8</text>
+  <rect x="788" y="2348" width="52" height="16" rx="3" fill="#0D2040" stroke="#162236" stroke-width="0.5"/>
+  <text x="794" y="2360" font-size="9" font-family="monospace" fill="#3B82F6">10.0.0.0/8</text>
+  <rect x="846" y="2348" width="72" height="16" rx="3" fill="#0D2040" stroke="#162236" stroke-width="0.5"/>
+  <text x="852" y="2360" font-size="9" font-family="monospace" fill="#3B82F6">192.168.1.0/24</text>
+  <text x="924" y="2360" font-size="10" fill="#2D5580">+ add range</text>
+  <rect x="772" y="2390" width="510" height="1" fill="#0F1E30"/>
+
+  
+  <text x="772" y="2412" font-size="12" font-weight="600" fill="#A8C4E0">Alert Webhook URL</text>
+  <text x="772" y="2428" font-size="10" fill="#2D5580">POST notifications to this endpoint on critical events</text>
+  <rect x="772" y="2436" width="380" height="32" rx="6" fill="#06101E" stroke="#162236" stroke-width="1"/>
+  <text x="788" y="2456" font-size="10" font-family="monospace" fill="#6A9FD0">https://hooks.example.com/dso-alerts</text>
+  <rect x="1162" y="2436" width="70" height="32" rx="6" fill="#0F2040" stroke="#1658D6" stroke-width="1"/>
+  <text x="1176" y="2456" font-size="10" fill="#3B82F6">Test URL</text>
+  <rect x="772" y="2478" width="510" height="1" fill="#0F1E30"/>
+
+  
+  <rect x="750" y="2498" width="510" height="100" rx="8" fill="#130808"/>
+  <rect x="750" y="2498" width="510" height="100" rx="8" fill="none" stroke="#3D0F0F" stroke-width="1"/>
+  <text x="772" y="2520" font-size="12" font-weight="700" fill="#EF4444">Danger Zone</text>
+  <text x="772" y="2538" font-size="10" fill="#6A2020">These actions are irreversible. Proceed with caution.</text>
+  <rect x="772" y="2548" width="140" height="28" rx="5" fill="#2D0808" stroke="#EF4444" stroke-width="1"/>
+  <text x="788" y="2566" font-size="11" fill="#EF4444">Reset All Settings</text>
+  <rect x="924" y="2548" width="120" height="28" rx="5" fill="#2D0808" stroke="#EF4444" stroke-width="1"/>
+  <text x="940" y="2566" font-size="11" fill="#EF4444">Purge All Logs</text>
+  <rect x="1056" y="2548" width="154" height="28" rx="5" fill="#2D0808" stroke="#EF4444" stroke-width="1"/>
+  <text x="1072" y="2566" font-size="11" fill="#EF4444">Factory Reset System</text>
+
+</svg>

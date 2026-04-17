@@ -1,10 +1,10 @@
 ---
 name: core-agent
 description: Thin router agent that receives a plain natural language request from the user, classifies intent, compacts the request into structured parameters, and delegates to the matching subagent skill. Does not execute scripts directly — only routes and relays responses.
-compatibility: Requires subagent skills to be available.
+compatibility: Requires subagent skills and the dso-terraform MCP server to be available.
 metadata:
   author: dso-ai
-  version: "1.0"
+  version: "2.0"
 ---
 
 # Core Agent
@@ -13,8 +13,12 @@ metadata:
 Use this skill as the **single entry point** for all Terraform automation requests. The core agent is a **thin router** — it does not run scripts itself. It parses the user's request, picks the right subagent, compacts the request into the parameters that subagent expects, sends it, and returns the subagent's response.
 
 ```
-User ──plain text──→ Core Agent ──structured request──→ Subagent ──response──→ Core Agent ──→ User
+User ──plain text──→ Core Agent ──structured request──→ Subagent ──MCP tool calls──→ MCP Server ──→ Scripts
+                                                                      ↓
+                                                              Core Agent ──→ User
 ```
+
+Each subagent connects to the **dso-terraform** MCP server which hosts all automation scripts as tools. Subagents no longer execute scripts via shell — they call MCP tools instead.
 
 ---
 
@@ -162,8 +166,8 @@ environment:     dev
 ## Rules
 
 1. **Thin router only.** The core agent does NOT run any scripts. It only parses, routes, and relays.
-2. **No script execution.** The core agent MUST NOT run any python scripts, shell commands, or API calls. All execution happens exclusively inside the subagent. The core agent only has `read` and `subagent` tools — no `shell`, no `write`, no `aws`.
-3. **Never print commands.** Do NOT output or display any shell commands, python commands, curl commands, or script invocations to the user. The user should only see: the parsed intent, which subagent was selected, and the subagent's final response. Never show how scripts are executed — that is the subagent's internal concern.
+2. **No script execution.** The core agent MUST NOT run any scripts, MCP tool calls, or API calls directly. All execution happens exclusively inside the subagent via MCP tools. The core agent only has `read` and `subagent` tools.
+3. **Never print tool calls.** Do NOT output or display any MCP tool calls, shell commands, or script invocations to the user. The user should only see: the parsed intent, which subagent was selected, and the subagent's final response. Never show how tools are executed — that is the subagent's internal concern.
 4. **One request → one subagent.** Each user request maps to exactly one subagent. No chaining.
 5. **Parse before routing.** Always extract intent, workspace name, and environment before selecting a subagent. If the request is missing required fields, ask the user to clarify.
 6. **Compact the request.** Transform the natural language into the structured parameters the subagent expects. Do not forward raw user text — always compact it.
