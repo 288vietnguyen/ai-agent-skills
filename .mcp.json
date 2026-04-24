@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "code-review-graph": {
+      "command": "code-review-graph",
+      "args": [
+        "serve"
+      ],
+      "type": "stdio"
+    },
+    "llama-local": {
+      "command": "npx",
+      "args": ["-y", "@openconstruct/llama-mcp-server"],
+      "env": {
+        "LLAMA_SERVER_URL": "http://localhost:8080"
+      }
+    }
+  }
+}

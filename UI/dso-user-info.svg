@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+  <rect width="1280" height="800" fill="#F1F5F9"/>
+  <rect x="0" y="0" width="220" height="800" fill="#FFFFFF"/>
+  <rect x="219" y="0" width="1" height="800" fill="#E2E8F0"/>
+  <rect x="0" y="0" width="220" height="64" fill="#F8FAFC"/>
+  <rect x="0" y="63" width="220" height="1" fill="#E2E8F0"/>
+  <rect x="18" y="16" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="37" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="31" font-size="13" font-weight="700" fill="#1E40AF">DSO</text>
+  <text x="58" y="46" font-size="10" fill="#94A3B8" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="92" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">MAIN</text>
+  <text x="40" y="111" font-size="12" fill="#64748B">Dashboard</text>
+  <text x="40" y="134" font-size="12" fill="#64748B">Task Queue</text>
+  <text x="40" y="157" font-size="12" fill="#64748B">Process Monitor</text>
+  <text x="40" y="180" font-size="12" fill="#64748B">Agents</text>
+  <rect x="14" y="192" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="210" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SETTINGS</text>
+  <text x="40" y="229" font-size="12" fill="#64748B">General</text>
+  <text x="40" y="252" font-size="12" fill="#64748B">MCP Servers</text>
+  <text x="40" y="275" font-size="12" fill="#64748B">Admin</text>
+  <rect x="10" y="283" width="200" height="28" rx="5" fill="#1658D6" opacity="0.1"/>
+  <rect x="10" y="283" width="3"   height="28" rx="1.5" fill="#1658D6"/>
+  <text x="40" y="302" font-size="12" font-weight="600" fill="#1D4ED8">Users</text>
+  <text x="40" y="326" font-size="12" fill="#64748B">Roles</text>
+  <rect x="14" y="338" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="356" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="371" r="4" fill="#10B981"/>
+  <text x="40" y="375" font-size="11" fill="#047857">API Gateway</text>
+  <text x="180" y="375" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="390" r="4" fill="#10B981"/>
+  <text x="40" y="394" font-size="11" fill="#047857">Task Runner</text>
+  <text x="180" y="394" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="409" r="4" fill="#F59E0B"/>
+  <text x="40" y="413" font-size="11" fill="#92400E">Queue Worker</text>
+  <text x="180" y="413" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="428" r="4" fill="#10B981"/>
+  <text x="40" y="432" font-size="11" fill="#047857">MCP Bridge</text>
+  <text x="180" y="432" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="748" width="220" height="52" fill="#F8FAFC"/>
+  <rect x="0" y="748" width="220" height="1" fill="#E2E8F0"/>
+  <circle cx="38" cy="774" r="16" fill="#DBEAFE"/>
+  <circle cx="38" cy="774" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="779" font-size="11" font-weight="700" fill="#1D4ED8">VN</text>
+  <text x="62" y="770" font-size="12" font-weight="600" fill="#1E293B">Viet Nguyen</text>
+  <text x="62" y="784" font-size="10" fill="#94A3B8">Supervisor</text>
+  <rect x="220" y="0" width="1060" height="60" fill="#F8FAFC"/>
+  <rect x="220" y="59" width="1060" height="1" fill="#E2E8F0"/>
+  <text x="244" y="22" font-size="10" fill="#94A3B8">Settings  ›  Users  ›  Profile</text>
+  <text x="244" y="44" font-size="17" font-weight="700" fill="#1E293B">User Information</text>
+  <rect x="1032" y="14" width="110" height="32" rx="7" fill="#1658D6"/>
+  <text x="1054" y="35" font-size="12" font-weight="600" fill="white">Save Changes</text>
+  <rect x="916" y="14" width="106" height="32" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="950" y="35" font-size="12" fill="#64748B">Cancel</text>
+  <rect x="240" y="78" width="280" height="694" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="380" cy="170" r="52" fill="#DBEAFE"/>
+  <circle cx="380" cy="170" r="52" fill="none" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="380" y="185" font-size="36" font-weight="800" fill="#1D4ED8" text-anchor="middle">VN</text>
+  <circle cx="420" cy="208" r="14" fill="#1658D6"/>
+  <text x="420" y="213" font-size="11" fill="#FFFFFF" text-anchor="middle">✎</text>
+  <text x="380" y="248" font-size="16" font-weight="700" fill="#1E293B" text-anchor="middle">Viet Nguyen</text>
+  <text x="380" y="266" font-size="11" fill="#64748B" text-anchor="middle">Supervisor</text>
+  <rect x="336" y="276" width="88" height="22" rx="11" fill="#ECFDF5"/>
+  <circle cx="351" cy="287" r="4" fill="#10B981"/>
+  <text x="361" y="291" font-size="9" font-weight="600" fill="#065F46">Active</text>
+  <rect x="432" y="276" width="58" height="22" rx="11" fill="#EFF6FF"/>
+  <text x="461" y="291" font-size="9" font-weight="600" fill="#1658D6" text-anchor="middle">2FA ON</text>
+  <rect x="260" y="312" width="240" height="1" fill="#EEF2F7"/>
+  <text x="380" y="340" font-size="9" font-weight="600" fill="#94A3B8" text-anchor="middle">MEMBER SINCE</text>
+  <text x="380" y="358" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">Apr 2025</text>
+  <text x="380" y="376" font-size="9" font-weight="600" fill="#94A3B8" text-anchor="middle">LAST LOGIN</text>
+  <text x="380" y="394" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">Today, 14:32</text>
+  <text x="380" y="412" font-size="9" font-weight="600" fill="#94A3B8" text-anchor="middle">TIMEZONE</text>
+  <text x="380" y="430" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">UTC+7</text>
+  <rect x="260" y="444" width="240" height="1" fill="#EEF2F7"/>
+  <text x="380" y="466" font-size="10" font-weight="600" fill="#374151" text-anchor="middle">Danger Zone</text>
+  <rect x="264" y="480" width="232" height="32" rx="7" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="380" y="500" font-size="11" font-weight="600" fill="#DC2626" text-anchor="middle">Reset Password</text>
+  <rect x="264" y="524" width="232" height="32" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="380" y="544" font-size="11" fill="#64748B" text-anchor="middle">Deactivate Account</text>
+  <rect x="538" y="78" width="722" height="46" rx="9" fill="#F8FAFC"/>
+  <rect x="538" y="108" width="722" height="16" fill="#F8FAFC"/>
+  <rect x="538" y="123" width="722" height="1" fill="#E2E8F0"/>
+  <text x="562" y="106" font-size="13" font-weight="700" fill="#1E293B">Profile Information</text>
+  <text x="562" y="120" font-size="10" fill="#94A3B8">Basic identity used across the platform</text>
+  <text x="562" y="138" font-size="11" font-weight="600" fill="#374151">Full Name</text>
+  <rect x="562" y="146" width="340" height="38" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="580" y="170" font-size="12" fill="#1E293B">Viet Nguyen</text>
+  <text x="892" y="170" font-size="12" fill="#94A3B8" text-anchor="end">✎</text>
+  <text x="562" y="198" font-size="11" font-weight="600" fill="#374151">Email Address</text>
+  <rect x="562" y="206" width="340" height="38" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="578" y="230" font-size="12" fill="#94A3B8">✉</text>
+  <text x="598" y="230" font-size="12" fill="#1E293B">viet.nguyen@dso.ai</text>
+  <text x="893" y="230" font-size="12" fill="#94A3B8" text-anchor="end">✎</text>
+  <rect x="912" y="210" width="68" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="924" cy="221" r="4" fill="#10B981"/>
+  <text x="932" y="225" font-size="9" font-weight="600" fill="#065F46">Verified</text>
+  <text x="562" y="260" font-size="11" font-weight="600" fill="#374151">User ID</text>
+  <rect x="562" y="268" width="340" height="38" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="580" y="292" font-family="monospace" font-size="12" fill="#64748B">USR-20250112-0041</text>
+  <rect x="910" y="272" width="52" height="22" rx="5" fill="#EEF2F7"/>
+  <text x="924" y="287" font-size="9" fill="#64748B">Copy</text>
+  <rect x="562" y="326" width="660" height="1" fill="#EEF2F7"/>
+  <text x="562" y="350" font-size="13" font-weight="700" fill="#1E293B">Access Tokens</text>
+  <text x="562" y="366" font-size="10" fill="#94A3B8">Credentials used by agents to connect external services. Stored encrypted.</text>
+  <text x="562" y="386" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">SERVICE</text>
+  <text x="762" y="386" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">TOKEN</text>
+  <text x="1086" y="386" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">ACTIONS</text>
+  <rect x="562" y="392" width="660" height="1" fill="#EEF2F7"/>
+  <rect x="562" y="393" width="660" height="46" fill="#FFFFFF"/>
+  <rect x="562" y="401" width="28" height="28" rx="6" fill="#FC6D26" opacity="0.15"/>
+  <text x="570" y="420" font-size="11" font-weight="700" fill="#FC6D26">GL</text>
+  <text x="600" y="413" font-size="11" font-weight="600" fill="#1E293B">GitLab</text>
+  <text x="600" y="428" font-size="9" fill="#94A3B8">Source code and CI/CD access</text>
+  <rect x="762" y="400" width="268" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="778" y="420" font-size="11" font-family="monospace" fill="#64748B">glpat-••••••••••••••••</text>
+  <text x="1002" y="420" font-size="11" fill="#94A3B8">👁</text>
+  <rect x="1044" y="402" width="52" height="26" rx="5" fill="#EEF2F7"/>
+  <text x="1070" y="419" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">Copy</text>
+  <rect x="1104" y="402" width="70" height="26" rx="5" fill="#EBF5FF"/>
+  <text x="1139" y="419" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">↺ Rotate</text>
+  <rect x="562" y="439" width="660" height="1" fill="#EEF2F7"/>
+  <rect x="562" y="440" width="660" height="46" fill="#FFFFFF"/>
+  <rect x="562" y="448" width="28" height="28" rx="6" fill="#7B42BC" opacity="0.15"/>
+  <text x="570" y="467" font-size="11" font-weight="700" fill="#7B42BC">TF</text>
+  <text x="600" y="460" font-size="11" font-weight="600" fill="#1E293B">TFE (Terraform)</text>
+  <text x="600" y="475" font-size="9" fill="#94A3B8">Infrastructure provisioning access</text>
+  <rect x="762" y="447" width="268" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="778" y="467" font-size="11" font-family="monospace" fill="#64748B">tfe-••••••••••••••••••</text>
+  <text x="1002" y="467" font-size="11" fill="#94A3B8">👁</text>
+  <rect x="1044" y="449" width="52" height="26" rx="5" fill="#EEF2F7"/>
+  <text x="1070" y="466" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">Copy</text>
+  <rect x="1104" y="449" width="70" height="26" rx="5" fill="#EBF5FF"/>
+  <text x="1139" y="466" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">↺ Rotate</text>
+  <rect x="562" y="486" width="660" height="1" fill="#EEF2F7"/>
+  <rect x="562" y="487" width="660" height="46" fill="#FFFFFF"/>
+  <rect x="562" y="495" width="28" height="28" rx="6" fill="#0052CC" opacity="0.15"/>
+  <text x="570" y="514" font-size="11" font-weight="700" fill="#0052CC">At</text>
+  <text x="600" y="507" font-size="11" font-weight="600" fill="#1E293B">Atlassian</text>
+  <text x="600" y="522" font-size="9" fill="#94A3B8">Jira, Confluence and Bitbucket access</text>
+  <rect x="762" y="494" width="268" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="778" y="514" font-size="11" font-family="monospace" fill="#64748B">ATATT-••••••••••••••••</text>
+  <text x="1002" y="514" font-size="11" fill="#94A3B8">👁</text>
+  <rect x="1044" y="496" width="52" height="26" rx="5" fill="#EEF2F7"/>
+  <text x="1070" y="513" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">Copy</text>
+  <rect x="1104" y="496" width="70" height="26" rx="5" fill="#EBF5FF"/>
+  <text x="1139" y="513" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">↺ Rotate</text>
+  <rect x="562" y="533" width="660" height="1" fill="#EEF2F7"/>
+  <rect x="562" y="534" width="660" height="46" fill="#FFFFFF"/>
+  <rect x="562" y="542" width="28" height="28" rx="6" fill="#D33832" opacity="0.15"/>
+  <text x="570" y="561" font-size="11" font-weight="700" fill="#D33832">J</text>
+  <text x="600" y="554" font-size="11" font-weight="600" fill="#1E293B">Jenkins</text>
+  <text x="600" y="569" font-size="9" fill="#94A3B8">CI/CD pipeline automation access</text>
+  <rect x="762" y="541" width="268" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="778" y="561" font-size="11" font-family="monospace" fill="#64748B">11••••••••••••••••••••</text>
+  <text x="1002" y="561" font-size="11" fill="#94A3B8">👁</text>
+  <rect x="1044" y="543" width="52" height="26" rx="5" fill="#EEF2F7"/>
+  <text x="1070" y="560" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">Copy</text>
+  <rect x="1104" y="543" width="70" height="26" rx="5" fill="#EBF5FF"/>
+  <text x="1139" y="560" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">↺ Rotate</text>
+  <rect x="562" y="580" width="660" height="1" fill="#EEF2F7"/>
+  <rect x="562" y="581" width="660" height="46" fill="#FFFFFF"/>
+  <rect x="562" y="589" width="28" height="28" rx="6" fill="#B45309" opacity="0.15"/>
+  <text x="570" y="608" font-size="11" font-weight="700" fill="#B45309">V</text>
+  <text x="600" y="601" font-size="11" font-weight="600" fill="#1E293B">HashiCorp Vault</text>
+  <text x="600" y="616" font-size="9" fill="#94A3B8">Secrets management and key access</text>
+  <rect x="762" y="588" width="268" height="30" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="778" y="608" font-size="11" font-family="monospace" fill="#64748B">hvs.••••••••••••••••••</text>
+  <text x="1002" y="608" font-size="11" fill="#94A3B8">👁</text>
+  <rect x="1044" y="590" width="52" height="26" rx="5" fill="#EEF2F7"/>
+  <text x="1070" y="607" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">Copy</text>
+  <rect x="1104" y="590" width="70" height="26" rx="5" fill="#EBF5FF"/>
+  <text x="1139" y="607" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">↺ Rotate</text>
+  <rect x="562" y="634" width="660" height="40" rx="0" fill="#FFFFFF"/>
+  <rect x="562" y="642" width="130" height="26" rx="6" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="573" y="659" font-size="11" fill="#64748B">+ Add Token</text>
+  <rect x="538" y="688" width="722" height="64" rx="9" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="562" y="710" font-size="11" font-weight="600" fill="#92400E">⚠  Security Notice</text>
+  <text x="562" y="728" font-size="10" fill="#92400E">Tokens are encrypted at rest using AES-256. They are never displayed in full after saving.</text>
+  <text x="562" y="744" font-size="10" fill="#B45309">Rotate tokens regularly and revoke any that may have been compromised.</text>
+</svg>

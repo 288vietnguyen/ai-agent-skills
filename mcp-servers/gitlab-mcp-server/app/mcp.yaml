@@ -1,0 +1,97 @@
+name: gitlab-mcp-server
+port: 8091
+description: MCP bridge for GitLab MCP Server - repository, group, and user management
+tools:
+  - name: list_projects
+    title: List Projects
+    description: List GitLab projects
+    inputSchema:
+      type: object
+      properties:
+        group_id:
+          type: integer
+          description: GitLab group ID to filter projects (optional)
+      required: []
+    
+  - name: create_project
+    title: Create Project
+    description: Create a new GitLab project
+    inputSchema:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the new project
+        namespace_id:
+          type: integer
+          description: Namespace ID for the project (optional)
+      required:
+        - name
+
+  - name: delete_project
+    title: Delete Project
+    description: Delete a GitLab project by ID
+    inputSchema:
+      type: object
+      properties:
+        project_id:
+          type: integer
+          description: ID of the project to delete
+      required:
+        - project_id
+
+  - name: add_user_to_project
+    title: Add User to Project
+    description: Add a user to a GitLab project with a specific access level
+    inputSchema:
+      type: object
+      properties:
+        project_id:
+          type: integer
+          description: ID of the project
+        user_id:
+          type: integer
+          description: ID of the user to add
+        access_level:
+          type: integer
+          description: Access level (e.g. 30 for Developer, 40 for Maintainer)
+      required:
+        - project_id
+        - user_id
+        - access_level
+
+  - name: remove_user_from_project
+    title: Remove User from Project
+    description: Remove a user from a GitLab project
+    inputSchema:
+      type: object
+      properties:
+        project_id:
+          type: integer
+          description: ID of the project
+        user_id:
+          type: integer
+          description: ID of the user to remove
+      required:
+        - project_id
+        - user_id
+
+  - name: update_member_access_level
+    title: Update Member Access Level
+    description: Update the access level of a user in a GitLab project
+    inputSchema:
+      type: object
+      properties:
+        project_id:
+          type: integer
+          description: ID of the project
+        user_id:
+          type: integer
+          description: ID of the user to update
+        access_level:
+          type: integer
+          description: New access level (e.g. 30 for Developer, 40 for Maintainer)
+      required:
+        - project_id
+        - user_id
+        - access_level

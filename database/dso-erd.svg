@@ -1,0 +1,821 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+  <rect width="1600" height="1200" fill="#F1F5F9"/>
+  <text x="20" y="32" font-size="20" font-weight="800" fill="#1E293B">DSO MCP Controller — Entity Relationship Diagram</text>
+  <text x="20" y="52" font-size="11" fill="#94A3B8">20 tables · 7 domains · PostgreSQL 15+</text>
+  <text x="1100" y="32" font-size="10" font-weight="600" fill="#64748B">DOMAINS</text>
+  <rect x="1100" y="38" width="62" height="16" rx="4" fill="#1658D6"/>
+  <text x="1131" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">Auth</text>
+  <rect x="1170" y="38" width="62" height="16" rx="4" fill="#7C3AED"/>
+  <text x="1201" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">RBAC</text>
+  <rect x="1240" y="38" width="62" height="16" rx="4" fill="#059669"/>
+  <text x="1271" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">Tasks</text>
+  <rect x="1310" y="38" width="62" height="16" rx="4" fill="#D97706"/>
+  <text x="1341" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">Infrastructure</text>
+  <rect x="1380" y="38" width="62" height="16" rx="4" fill="#4F46E5"/>
+  <text x="1411" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">Jira</text>
+  <rect x="1450" y="38" width="62" height="16" rx="4" fill="#475569"/>
+  <text x="1481" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">Configuration</text>
+  <rect x="1520" y="38" width="62" height="16" rx="4" fill="#DC2626"/>
+  <text x="1551" y="50" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">System</text>
+  <rect x="0" y="62" width="1600" height="1" fill="#E2E8F0"/>
+  <rect x="23" y="79" width="210" height="312" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="20" y="76" width="210" height="312" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="20" y="76" width="210" height="28" rx="8" fill="#1658D6"/>
+  <rect x="20" y="98" width="210" height="6" fill="#1658D6"/>
+  <text x="30" y="94" font-size="12" font-weight="700" fill="#FFFFFF">users</text>
+  <text x="222" y="94" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Auth &amp; Identity</text>
+  <rect x="20" y="104" width="210" height="1" fill="#BFDBFE"/>
+  <rect x="21" y="108" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="26" y="112" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="35" y="121" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="48" y="121" font-size="10" fill="#1E293B">id</text>
+  <text x="222" y="121" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="128" width="208" height="20" fill="#EFF6FF"/>
+  <rect x="26" y="132" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="34" y="141" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="46" y="141" font-size="10" fill="#1E293B">user_code</text>
+  <text x="222" y="141" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="148" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="26" y="152" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="34" y="161" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="46" y="161" font-size="10" fill="#1E293B">username</text>
+  <text x="222" y="161" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="168" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="181" font-size="10" fill="#1E293B">full_name</text>
+  <text x="222" y="181" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="188" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="26" y="192" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="34" y="201" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="46" y="201" font-size="10" fill="#1E293B">email</text>
+  <text x="222" y="201" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="208" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="221" font-size="10" fill="#1E293B">email_verified</text>
+  <text x="222" y="221" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="21" y="228" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="241" font-size="10" fill="#1E293B">password_hash</text>
+  <text x="222" y="241" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="248" width="208" height="20" fill="#EFF6FF"/>
+  <rect x="26" y="252" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="34" y="261" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="46" y="261" font-size="10" fill="#1E293B">role_id</text>
+  <text x="222" y="261" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="268" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="281" font-size="10" fill="#1E293B">status</text>
+  <text x="222" y="281" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="21" y="288" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="301" font-size="10" fill="#1E293B">is_2fa_enabled</text>
+  <text x="222" y="301" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="21" y="308" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="321" font-size="10" fill="#1E293B">timezone</text>
+  <text x="222" y="321" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="328" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="341" font-size="10" fill="#1E293B">last_login_at</text>
+  <text x="222" y="341" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="348" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="361" font-size="10" fill="#1E293B">created_at</text>
+  <text x="222" y="361" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="368" width="208" height="20" fill="#EFF6FF"/>
+  <rect x="26" y="372" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="34" y="381" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="46" y="381" font-size="10" fill="#1E293B">created_by</text>
+  <text x="222" y="381" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="388" width="208" height="4" fill="#EFF6FF"/>
+  <rect x="23" y="423" width="210" height="192" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="20" y="420" width="210" height="192" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="20" y="420" width="210" height="28" rx="8" fill="#1658D6"/>
+  <rect x="20" y="442" width="210" height="6" fill="#1658D6"/>
+  <text x="30" y="438" font-size="12" font-weight="700" fill="#FFFFFF">sessions</text>
+  <text x="222" y="438" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Auth &amp; Identity</text>
+  <rect x="20" y="448" width="210" height="1" fill="#BFDBFE"/>
+  <rect x="21" y="452" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="26" y="456" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="35" y="465" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="48" y="465" font-size="10" fill="#1E293B">id</text>
+  <text x="222" y="465" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="472" width="208" height="20" fill="#EFF6FF"/>
+  <rect x="26" y="476" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="34" y="485" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="46" y="485" font-size="10" fill="#1E293B">user_id</text>
+  <text x="222" y="485" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="492" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="505" font-size="10" fill="#1E293B">token_hash</text>
+  <text x="222" y="505" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="512" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="525" font-size="10" fill="#1E293B">ip_address</text>
+  <text x="222" y="525" font-size="9" fill="#94A3B8" text-anchor="end">INET</text>
+  <rect x="21" y="532" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="545" font-size="10" fill="#1E293B">user_agent</text>
+  <text x="222" y="545" font-size="9" fill="#94A3B8" text-anchor="end">TEXT</text>
+  <rect x="21" y="552" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="565" font-size="10" fill="#1E293B">expires_at</text>
+  <text x="222" y="565" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="572" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="585" font-size="10" fill="#1E293B">created_at</text>
+  <text x="222" y="585" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="592" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="605" font-size="10" fill="#1E293B">revoked_at</text>
+  <text x="222" y="605" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="612" width="208" height="4" fill="#EFF6FF"/>
+  <rect x="23" y="633" width="210" height="212" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="20" y="630" width="210" height="212" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="20" y="630" width="210" height="28" rx="8" fill="#1658D6"/>
+  <rect x="20" y="652" width="210" height="6" fill="#1658D6"/>
+  <text x="30" y="648" font-size="12" font-weight="700" fill="#FFFFFF">access_tokens</text>
+  <text x="222" y="648" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Auth &amp; Identity</text>
+  <rect x="20" y="658" width="210" height="1" fill="#BFDBFE"/>
+  <rect x="21" y="662" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="26" y="666" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="35" y="675" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="48" y="675" font-size="10" fill="#1E293B">id</text>
+  <text x="222" y="675" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="682" width="208" height="20" fill="#EFF6FF"/>
+  <rect x="26" y="686" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="34" y="695" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="46" y="695" font-size="10" fill="#1E293B">user_id</text>
+  <text x="222" y="695" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="21" y="702" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="715" font-size="10" fill="#1E293B">service</text>
+  <text x="222" y="715" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="21" y="722" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="735" font-size="10" fill="#1E293B">token_encrypted</text>
+  <text x="222" y="735" font-size="9" fill="#94A3B8" text-anchor="end">BYTEA</text>
+  <rect x="21" y="742" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="755" font-size="10" fill="#1E293B">token_hint</text>
+  <text x="222" y="755" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="21" y="762" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="775" font-size="10" fill="#1E293B">is_active</text>
+  <text x="222" y="775" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="21" y="782" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="795" font-size="10" fill="#1E293B">rotated_at</text>
+  <text x="222" y="795" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="802" width="208" height="20" fill="#EFF6FF"/>
+  <text x="30" y="815" font-size="10" fill="#1E293B">last_used_at</text>
+  <text x="222" y="815" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="822" width="208" height="20" fill="#FFFFFF"/>
+  <text x="30" y="835" font-size="10" fill="#1E293B">expires_at</text>
+  <text x="222" y="835" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="21" y="842" width="208" height="4" fill="#EFF6FF"/>
+  <rect x="259" y="79" width="210" height="172" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="256" y="76" width="210" height="172" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <rect x="256" y="76" width="210" height="28" rx="8" fill="#7C3AED"/>
+  <rect x="256" y="98" width="210" height="6" fill="#7C3AED"/>
+  <text x="266" y="94" font-size="12" font-weight="700" fill="#FFFFFF">roles</text>
+  <text x="458" y="94" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">RBAC</text>
+  <rect x="256" y="104" width="210" height="1" fill="#DDD6FE"/>
+  <rect x="257" y="108" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="262" y="112" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="271" y="121" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="284" y="121" font-size="10" fill="#1E293B">id</text>
+  <text x="458" y="121" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="128" width="208" height="20" fill="#F5F3FF"/>
+  <rect x="262" y="132" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="270" y="141" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="282" y="141" font-size="10" fill="#1E293B">name</text>
+  <text x="458" y="141" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="257" y="148" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="161" font-size="10" fill="#1E293B">description</text>
+  <text x="458" y="161" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="257" y="168" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="181" font-size="10" fill="#1E293B">color</text>
+  <text x="458" y="181" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="257" y="188" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="201" font-size="10" fill="#1E293B">is_system</text>
+  <text x="458" y="201" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="257" y="208" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="221" font-size="10" fill="#1E293B">created_at</text>
+  <text x="458" y="221" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="257" y="228" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="262" y="232" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="270" y="241" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="282" y="241" font-size="10" fill="#1E293B">created_by</text>
+  <text x="458" y="241" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="248" width="208" height="4" fill="#F5F3FF"/>
+  <rect x="259" y="313" width="210" height="92" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="256" y="310" width="210" height="92" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <rect x="256" y="310" width="210" height="28" rx="8" fill="#7C3AED"/>
+  <rect x="256" y="332" width="210" height="6" fill="#7C3AED"/>
+  <text x="266" y="328" font-size="12" font-weight="700" fill="#FFFFFF">permissions</text>
+  <text x="458" y="328" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">RBAC</text>
+  <rect x="256" y="338" width="210" height="1" fill="#DDD6FE"/>
+  <rect x="257" y="342" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="262" y="346" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="271" y="355" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="284" y="355" font-size="10" fill="#1E293B">id</text>
+  <text x="458" y="355" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="362" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="375" font-size="10" fill="#1E293B">component</text>
+  <text x="458" y="375" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="257" y="382" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="395" font-size="10" fill="#1E293B">permission_type</text>
+  <text x="458" y="395" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="257" y="402" width="208" height="4" fill="#F5F3FF"/>
+  <rect x="259" y="449" width="210" height="132" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="256" y="446" width="210" height="132" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <rect x="256" y="446" width="210" height="28" rx="8" fill="#7C3AED"/>
+  <rect x="256" y="468" width="210" height="6" fill="#7C3AED"/>
+  <text x="266" y="464" font-size="12" font-weight="700" fill="#FFFFFF">role_permissions</text>
+  <text x="458" y="464" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">RBAC</text>
+  <rect x="256" y="474" width="210" height="1" fill="#DDD6FE"/>
+  <rect x="257" y="478" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="262" y="482" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="270" y="491" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="282" y="491" font-size="10" fill="#1E293B">role_id</text>
+  <text x="458" y="491" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="498" width="208" height="20" fill="#F5F3FF"/>
+  <rect x="262" y="502" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="270" y="511" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="282" y="511" font-size="10" fill="#1E293B">permission_id</text>
+  <text x="458" y="511" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="518" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="531" font-size="10" fill="#1E293B">granted</text>
+  <text x="458" y="531" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="257" y="538" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="551" font-size="10" fill="#1E293B">updated_at</text>
+  <text x="458" y="551" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="257" y="558" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="262" y="562" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="270" y="571" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="282" y="571" font-size="10" fill="#1E293B">updated_by</text>
+  <text x="458" y="571" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="578" width="208" height="4" fill="#F5F3FF"/>
+  <rect x="259" y="627" width="210" height="192" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="256" y="624" width="210" height="192" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+  <rect x="256" y="624" width="210" height="28" rx="8" fill="#7C3AED"/>
+  <rect x="256" y="646" width="210" height="6" fill="#7C3AED"/>
+  <text x="266" y="642" font-size="12" font-weight="700" fill="#FFFFFF">user_policies</text>
+  <text x="458" y="642" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">RBAC</text>
+  <rect x="256" y="652" width="210" height="1" fill="#DDD6FE"/>
+  <rect x="257" y="656" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="262" y="660" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="271" y="669" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="284" y="669" font-size="10" fill="#1E293B">id</text>
+  <text x="458" y="669" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="676" width="208" height="20" fill="#F5F3FF"/>
+  <rect x="262" y="680" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="270" y="689" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="282" y="689" font-size="10" fill="#1E293B">user_id</text>
+  <text x="458" y="689" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="257" y="696" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="709" font-size="10" fill="#1E293B">password_policy</text>
+  <text x="458" y="709" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="257" y="716" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="729" font-size="10" fill="#1E293B">session_timeout_min</text>
+  <text x="458" y="729" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="257" y="736" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="749" font-size="10" fill="#1E293B">ip_whitelist</text>
+  <text x="458" y="749" font-size="9" fill="#94A3B8" text-anchor="end">INET[]</text>
+  <rect x="257" y="756" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="769" font-size="10" fill="#1E293B">force_mfa_reset</text>
+  <text x="458" y="769" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="257" y="776" width="208" height="20" fill="#FFFFFF"/>
+  <text x="266" y="789" font-size="10" fill="#1E293B">max_login_attempts</text>
+  <text x="458" y="789" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="257" y="796" width="208" height="20" fill="#F5F3FF"/>
+  <text x="266" y="809" font-size="10" fill="#1E293B">account_expiry_days</text>
+  <text x="458" y="809" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="257" y="816" width="208" height="4" fill="#F5F3FF"/>
+  <rect x="495" y="79" width="210" height="312" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="492" y="76" width="210" height="312" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="492" y="76" width="210" height="28" rx="8" fill="#059669"/>
+  <rect x="492" y="98" width="210" height="6" fill="#059669"/>
+  <text x="502" y="94" font-size="12" font-weight="700" fill="#FFFFFF">tasks</text>
+  <text x="694" y="94" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Tasks</text>
+  <rect x="492" y="104" width="210" height="1" fill="#A7F3D0"/>
+  <rect x="493" y="108" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="498" y="112" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="507" y="121" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="520" y="121" font-size="10" fill="#1E293B">id</text>
+  <text x="694" y="121" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="128" width="208" height="20" fill="#ECFDF5"/>
+  <rect x="498" y="132" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="506" y="141" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="518" y="141" font-size="10" fill="#1E293B">task_code</text>
+  <text x="694" y="141" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="493" y="148" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="161" font-size="10" fill="#1E293B">name</text>
+  <text x="694" y="161" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="493" y="168" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="181" font-size="10" fill="#1E293B">status</text>
+  <text x="694" y="181" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="493" y="188" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="201" font-size="10" fill="#1E293B">priority</text>
+  <text x="694" y="201" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="493" y="208" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="221" font-size="10" fill="#1E293B">pipeline</text>
+  <text x="694" y="221" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="493" y="228" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="498" y="232" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="506" y="241" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="518" y="241" font-size="10" fill="#1E293B">assigned_agent_id</text>
+  <text x="694" y="241" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="248" width="208" height="20" fill="#ECFDF5"/>
+  <rect x="498" y="252" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="506" y="261" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="518" y="261" font-size="10" fill="#1E293B">created_by</text>
+  <text x="694" y="261" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="268" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="281" font-size="10" fill="#1E293B">tags</text>
+  <text x="694" y="281" font-size="9" fill="#94A3B8" text-anchor="end">TEXT[]</text>
+  <rect x="493" y="288" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="301" font-size="10" fill="#1E293B">timeout_minutes</text>
+  <text x="694" y="301" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="493" y="308" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="321" font-size="10" fill="#1E293B">progress_pct</text>
+  <text x="694" y="321" font-size="9" fill="#94A3B8" text-anchor="end">SMALLINT</text>
+  <rect x="493" y="328" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="341" font-size="10" fill="#1E293B">started_at</text>
+  <text x="694" y="341" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="493" y="348" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="361" font-size="10" fill="#1E293B">completed_at</text>
+  <text x="694" y="361" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="493" y="368" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="381" font-size="10" fill="#1E293B">metadata</text>
+  <text x="694" y="381" font-size="9" fill="#94A3B8" text-anchor="end">JSONB</text>
+  <rect x="493" y="388" width="208" height="4" fill="#ECFDF5"/>
+  <rect x="495" y="423" width="210" height="212" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="492" y="420" width="210" height="212" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="492" y="420" width="210" height="28" rx="8" fill="#059669"/>
+  <rect x="492" y="442" width="210" height="6" fill="#059669"/>
+  <text x="502" y="438" font-size="12" font-weight="700" fill="#FFFFFF">task_steps</text>
+  <text x="694" y="438" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Tasks</text>
+  <rect x="492" y="448" width="210" height="1" fill="#A7F3D0"/>
+  <rect x="493" y="452" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="498" y="456" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="507" y="465" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="520" y="465" font-size="10" fill="#1E293B">id</text>
+  <text x="694" y="465" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="472" width="208" height="20" fill="#ECFDF5"/>
+  <rect x="498" y="476" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="506" y="485" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="518" y="485" font-size="10" fill="#1E293B">task_id</text>
+  <text x="694" y="485" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="492" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="505" font-size="10" fill="#1E293B">step_order</text>
+  <text x="694" y="505" font-size="9" fill="#94A3B8" text-anchor="end">SMALLINT</text>
+  <rect x="493" y="512" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="525" font-size="10" fill="#1E293B">name</text>
+  <text x="694" y="525" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="493" y="532" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="545" font-size="10" fill="#1E293B">status</text>
+  <text x="694" y="545" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="493" y="552" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="565" font-size="10" fill="#1E293B">started_at</text>
+  <text x="694" y="565" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="493" y="572" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="585" font-size="10" fill="#1E293B">completed_at</text>
+  <text x="694" y="585" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="493" y="592" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="605" font-size="10" fill="#1E293B">duration_ms</text>
+  <text x="694" y="605" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="493" y="612" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="625" font-size="10" fill="#1E293B">error_message</text>
+  <text x="694" y="625" font-size="9" fill="#94A3B8" text-anchor="end">TEXT</text>
+  <rect x="493" y="632" width="208" height="4" fill="#ECFDF5"/>
+  <rect x="495" y="663" width="210" height="152" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="492" y="660" width="210" height="152" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="492" y="660" width="210" height="28" rx="8" fill="#059669"/>
+  <rect x="492" y="682" width="210" height="6" fill="#059669"/>
+  <text x="502" y="678" font-size="12" font-weight="700" fill="#FFFFFF">task_logs</text>
+  <text x="694" y="678" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Tasks</text>
+  <rect x="492" y="688" width="210" height="1" fill="#A7F3D0"/>
+  <rect x="493" y="692" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="498" y="696" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="507" y="705" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="520" y="705" font-size="10" fill="#1E293B">id</text>
+  <text x="694" y="705" font-size="9" fill="#94A3B8" text-anchor="end">BIGSERIAL</text>
+  <rect x="493" y="712" width="208" height="20" fill="#ECFDF5"/>
+  <rect x="498" y="716" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="506" y="725" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="518" y="725" font-size="10" fill="#1E293B">task_id</text>
+  <text x="694" y="725" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="732" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="498" y="736" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="506" y="745" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="518" y="745" font-size="10" fill="#1E293B">step_id</text>
+  <text x="694" y="745" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="752" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="765" font-size="10" fill="#1E293B">logged_at</text>
+  <text x="694" y="765" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="493" y="772" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="785" font-size="10" fill="#1E293B">level</text>
+  <text x="694" y="785" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="493" y="792" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="805" font-size="10" fill="#1E293B">message</text>
+  <text x="694" y="805" font-size="9" fill="#94A3B8" text-anchor="end">TEXT</text>
+  <rect x="493" y="812" width="208" height="4" fill="#ECFDF5"/>
+  <rect x="495" y="863" width="210" height="172" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="492" y="860" width="210" height="172" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="492" y="860" width="210" height="28" rx="8" fill="#059669"/>
+  <rect x="492" y="882" width="210" height="6" fill="#059669"/>
+  <text x="502" y="878" font-size="12" font-weight="700" fill="#FFFFFF">task_resources</text>
+  <text x="694" y="878" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Tasks</text>
+  <rect x="492" y="888" width="210" height="1" fill="#A7F3D0"/>
+  <rect x="493" y="892" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="498" y="896" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="507" y="905" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="520" y="905" font-size="10" fill="#1E293B">id</text>
+  <text x="694" y="905" font-size="9" fill="#94A3B8" text-anchor="end">BIGSERIAL</text>
+  <rect x="493" y="912" width="208" height="20" fill="#ECFDF5"/>
+  <rect x="498" y="916" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="506" y="925" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="518" y="925" font-size="10" fill="#1E293B">task_id</text>
+  <text x="694" y="925" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="493" y="932" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="945" font-size="10" fill="#1E293B">recorded_at</text>
+  <text x="694" y="945" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="493" y="952" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="965" font-size="10" fill="#1E293B">cpu_pct</text>
+  <text x="694" y="965" font-size="9" fill="#94A3B8" text-anchor="end">SMALLINT</text>
+  <rect x="493" y="972" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="985" font-size="10" fill="#1E293B">memory_pct</text>
+  <text x="694" y="985" font-size="9" fill="#94A3B8" text-anchor="end">SMALLINT</text>
+  <rect x="493" y="992" width="208" height="20" fill="#ECFDF5"/>
+  <text x="502" y="1005" font-size="10" fill="#1E293B">disk_io_mbps</text>
+  <text x="694" y="1005" font-size="9" fill="#94A3B8" text-anchor="end">NUMERIC</text>
+  <rect x="493" y="1012" width="208" height="20" fill="#FFFFFF"/>
+  <text x="502" y="1025" font-size="10" fill="#1E293B">network_mbps</text>
+  <text x="694" y="1025" font-size="9" fill="#94A3B8" text-anchor="end">NUMERIC</text>
+  <rect x="493" y="1032" width="208" height="4" fill="#ECFDF5"/>
+  <rect x="731" y="79" width="210" height="152" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="728" y="76" width="210" height="152" rx="8" fill="#FFF7ED" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="728" y="76" width="210" height="28" rx="8" fill="#D97706"/>
+  <rect x="728" y="98" width="210" height="6" fill="#D97706"/>
+  <text x="738" y="94" font-size="12" font-weight="700" fill="#FFFFFF">agents</text>
+  <text x="930" y="94" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Infrastructure</text>
+  <rect x="728" y="104" width="210" height="1" fill="#FDE68A"/>
+  <rect x="729" y="108" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="734" y="112" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="743" y="121" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="756" y="121" font-size="10" fill="#1E293B">id</text>
+  <text x="930" y="121" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="729" y="128" width="208" height="20" fill="#FFF7ED"/>
+  <rect x="734" y="132" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="742" y="141" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="754" y="141" font-size="10" fill="#1E293B">name</text>
+  <text x="930" y="141" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="729" y="148" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="161" font-size="10" fill="#1E293B">status</text>
+  <text x="930" y="161" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="729" y="168" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="181" font-size="10" fill="#1E293B">max_concurrent_tasks</text>
+  <text x="930" y="181" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="729" y="188" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="201" font-size="10" fill="#1E293B">created_at</text>
+  <text x="930" y="201" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="729" y="208" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="221" font-size="10" fill="#1E293B">last_heartbeat_at</text>
+  <text x="930" y="221" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="729" y="228" width="208" height="4" fill="#FFF7ED"/>
+  <rect x="731" y="303" width="210" height="212" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="728" y="300" width="210" height="212" rx="8" fill="#FFF7ED" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="728" y="300" width="210" height="28" rx="8" fill="#D97706"/>
+  <rect x="728" y="322" width="210" height="6" fill="#D97706"/>
+  <text x="738" y="318" font-size="12" font-weight="700" fill="#FFFFFF">mcp_servers</text>
+  <text x="930" y="318" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Infrastructure</text>
+  <rect x="728" y="328" width="210" height="1" fill="#FDE68A"/>
+  <rect x="729" y="332" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="734" y="336" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="743" y="345" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="756" y="345" font-size="10" fill="#1E293B">id</text>
+  <text x="930" y="345" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="729" y="352" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="365" font-size="10" fill="#1E293B">name</text>
+  <text x="930" y="365" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="729" y="372" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="385" font-size="10" fill="#1E293B">url</text>
+  <text x="930" y="385" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="729" y="392" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="405" font-size="10" fill="#1E293B">host</text>
+  <text x="930" y="405" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="729" y="412" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="425" font-size="10" fill="#1E293B">port</text>
+  <text x="930" y="425" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="729" y="432" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="445" font-size="10" fill="#1E293B">status</text>
+  <text x="930" y="445" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="729" y="452" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="465" font-size="10" fill="#1E293B">is_locked</text>
+  <text x="930" y="465" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="729" y="472" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="485" font-size="10" fill="#1E293B">created_at</text>
+  <text x="930" y="485" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="729" y="492" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="734" y="496" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="742" y="505" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="754" y="505" font-size="10" fill="#1E293B">created_by</text>
+  <text x="930" y="505" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="729" y="512" width="208" height="4" fill="#FFF7ED"/>
+  <rect x="731" y="553" width="210" height="172" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="728" y="550" width="210" height="172" rx="8" fill="#FFF7ED" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="728" y="550" width="210" height="28" rx="8" fill="#D97706"/>
+  <rect x="728" y="572" width="210" height="6" fill="#D97706"/>
+  <text x="738" y="568" font-size="12" font-weight="700" fill="#FFFFFF">mcp_server_tools</text>
+  <text x="930" y="568" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Infrastructure</text>
+  <rect x="728" y="578" width="210" height="1" fill="#FDE68A"/>
+  <rect x="729" y="582" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="734" y="586" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="743" y="595" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="756" y="595" font-size="10" fill="#1E293B">id</text>
+  <text x="930" y="595" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="729" y="602" width="208" height="20" fill="#FFF7ED"/>
+  <rect x="734" y="606" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="742" y="615" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="754" y="615" font-size="10" fill="#1E293B">server_id</text>
+  <text x="930" y="615" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="729" y="622" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="635" font-size="10" fill="#1E293B">name</text>
+  <text x="930" y="635" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="729" y="642" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="655" font-size="10" fill="#1E293B">description</text>
+  <text x="930" y="655" font-size="9" fill="#94A3B8" text-anchor="end">TEXT</text>
+  <rect x="729" y="662" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="675" font-size="10" fill="#1E293B">input_schema</text>
+  <text x="930" y="675" font-size="9" fill="#94A3B8" text-anchor="end">JSONB</text>
+  <rect x="729" y="682" width="208" height="20" fill="#FFF7ED"/>
+  <text x="738" y="695" font-size="10" fill="#1E293B">is_enabled</text>
+  <text x="930" y="695" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="729" y="702" width="208" height="20" fill="#FFFFFF"/>
+  <text x="738" y="715" font-size="10" fill="#1E293B">created_at</text>
+  <text x="930" y="715" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="729" y="722" width="208" height="4" fill="#FFF7ED"/>
+  <rect x="967" y="79" width="210" height="192" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="964" y="76" width="210" height="192" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="964" y="76" width="210" height="28" rx="8" fill="#4F46E5"/>
+  <rect x="964" y="98" width="210" height="6" fill="#4F46E5"/>
+  <text x="974" y="94" font-size="12" font-weight="700" fill="#FFFFFF">jira_sprints</text>
+  <text x="1166" y="94" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Jira Integration</text>
+  <rect x="964" y="104" width="210" height="1" fill="#C7D2FE"/>
+  <rect x="965" y="108" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="112" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="979" y="121" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="992" y="121" font-size="10" fill="#1E293B">id</text>
+  <text x="1166" y="121" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="128" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="141" font-size="10" fill="#1E293B">name</text>
+  <text x="1166" y="141" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="148" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="161" font-size="10" fill="#1E293B">status</text>
+  <text x="1166" y="161" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="965" y="168" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="181" font-size="10" fill="#1E293B">start_date</text>
+  <text x="1166" y="181" font-size="9" fill="#94A3B8" text-anchor="end">DATE</text>
+  <rect x="965" y="188" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="201" font-size="10" fill="#1E293B">end_date</text>
+  <text x="1166" y="201" font-size="9" fill="#94A3B8" text-anchor="end">DATE</text>
+  <rect x="965" y="208" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="221" font-size="10" fill="#1E293B">total_story_points</text>
+  <text x="1166" y="221" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="965" y="228" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="241" font-size="10" fill="#1E293B">completed_story_points</text>
+  <text x="1166" y="241" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="965" y="248" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="261" font-size="10" fill="#1E293B">synced_at</text>
+  <text x="1166" y="261" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="965" y="268" width="208" height="4" fill="#EEF2FF"/>
+  <rect x="967" y="333" width="210" height="232" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="964" y="330" width="210" height="232" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="964" y="330" width="210" height="28" rx="8" fill="#4F46E5"/>
+  <rect x="964" y="352" width="210" height="6" fill="#4F46E5"/>
+  <text x="974" y="348" font-size="12" font-weight="700" fill="#FFFFFF">jira_tasks</text>
+  <text x="1166" y="348" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Jira Integration</text>
+  <rect x="964" y="358" width="210" height="1" fill="#C7D2FE"/>
+  <rect x="965" y="362" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="366" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="979" y="375" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="992" y="375" font-size="10" fill="#1E293B">id</text>
+  <text x="1166" y="375" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="382" width="208" height="20" fill="#EEF2FF"/>
+  <rect x="970" y="386" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="978" y="395" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="990" y="395" font-size="10" fill="#1E293B">jira_key</text>
+  <text x="1166" y="395" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="402" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="415" font-size="10" fill="#1E293B">summary</text>
+  <text x="1166" y="415" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="422" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="435" font-size="10" fill="#1E293B">priority</text>
+  <text x="1166" y="435" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="965" y="442" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="455" font-size="10" fill="#1E293B">status</text>
+  <text x="1166" y="455" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="462" width="208" height="20" fill="#EEF2FF"/>
+  <rect x="970" y="466" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="978" y="475" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="990" y="475" font-size="10" fill="#1E293B">sprint_id</text>
+  <text x="1166" y="475" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="482" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="486" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="978" y="495" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="990" y="495" font-size="10" fill="#1E293B">assignee_id</text>
+  <text x="1166" y="495" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="502" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="515" font-size="10" fill="#1E293B">due_date</text>
+  <text x="1166" y="515" font-size="9" fill="#94A3B8" text-anchor="end">DATE</text>
+  <rect x="965" y="522" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="535" font-size="10" fill="#1E293B">jira_url</text>
+  <text x="1166" y="535" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="542" width="208" height="20" fill="#EEF2FF"/>
+  <text x="974" y="555" font-size="10" fill="#1E293B">synced_at</text>
+  <text x="1166" y="555" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="965" y="562" width="208" height="4" fill="#EEF2FF"/>
+  <rect x="967" y="593" width="210" height="172" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="964" y="590" width="210" height="172" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="964" y="590" width="210" height="28" rx="8" fill="#475569"/>
+  <rect x="964" y="612" width="210" height="6" fill="#475569"/>
+  <text x="974" y="608" font-size="12" font-weight="700" fill="#FFFFFF">general_settings</text>
+  <text x="1166" y="608" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Configuration</text>
+  <rect x="964" y="618" width="210" height="1" fill="#CBD5E1"/>
+  <rect x="965" y="622" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="626" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="979" y="635" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="992" y="635" font-size="10" fill="#1E293B">id</text>
+  <text x="1166" y="635" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="642" width="208" height="20" fill="#F8FAFC"/>
+  <rect x="970" y="646" width="16" height="12" rx="3" fill="#ECFDF5"/>
+  <text x="978" y="655" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="990" y="655" font-size="10" fill="#1E293B">key</text>
+  <text x="1166" y="655" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="662" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="675" font-size="10" fill="#1E293B">value</text>
+  <text x="1166" y="675" font-size="9" fill="#94A3B8" text-anchor="end">TEXT</text>
+  <rect x="965" y="682" width="208" height="20" fill="#F8FAFC"/>
+  <text x="974" y="695" font-size="10" fill="#1E293B">value_type</text>
+  <text x="1166" y="695" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="965" y="702" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="715" font-size="10" fill="#1E293B">category</text>
+  <text x="1166" y="715" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="965" y="722" width="208" height="20" fill="#F8FAFC"/>
+  <text x="974" y="735" font-size="10" fill="#1E293B">updated_at</text>
+  <text x="1166" y="735" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="965" y="742" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="746" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="978" y="755" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="990" y="755" font-size="10" fill="#1E293B">updated_by</text>
+  <text x="1166" y="755" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="762" width="208" height="4" fill="#F8FAFC"/>
+  <rect x="967" y="813" width="210" height="212" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="964" y="810" width="210" height="212" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="964" y="810" width="210" height="28" rx="8" fill="#475569"/>
+  <rect x="964" y="832" width="210" height="6" fill="#475569"/>
+  <text x="974" y="828" font-size="12" font-weight="700" fill="#FFFFFF">admin_settings</text>
+  <text x="1166" y="828" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">Configuration</text>
+  <rect x="964" y="838" width="210" height="1" fill="#CBD5E1"/>
+  <rect x="965" y="842" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="846" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="979" y="855" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="992" y="855" font-size="10" fill="#1E293B">id</text>
+  <text x="1166" y="855" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="862" width="208" height="20" fill="#F8FAFC"/>
+  <text x="974" y="875" font-size="10" fill="#1E293B">max_concurrent_tasks</text>
+  <text x="1166" y="875" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="965" y="882" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="895" font-size="10" fill="#1E293B">task_timeout_min</text>
+  <text x="1166" y="895" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="965" y="902" width="208" height="20" fill="#F8FAFC"/>
+  <text x="974" y="915" font-size="10" fill="#1E293B">enable_task_retry</text>
+  <text x="1166" y="915" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="965" y="922" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="935" font-size="10" fill="#1E293B">global_session_timeout</text>
+  <text x="1166" y="935" font-size="9" fill="#94A3B8" text-anchor="end">INT</text>
+  <rect x="965" y="942" width="208" height="20" fill="#F8FAFC"/>
+  <text x="974" y="955" font-size="10" fill="#1E293B">enforce_2fa</text>
+  <text x="1166" y="955" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="965" y="962" width="208" height="20" fill="#FFFFFF"/>
+  <text x="974" y="975" font-size="10" fill="#1E293B">password_complexity</text>
+  <text x="1166" y="975" font-size="9" fill="#94A3B8" text-anchor="end">ENUM</text>
+  <rect x="965" y="982" width="208" height="20" fill="#F8FAFC"/>
+  <text x="974" y="995" font-size="10" fill="#1E293B">maintenance_mode</text>
+  <text x="1166" y="995" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="965" y="1002" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="970" y="1006" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="978" y="1015" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="990" y="1015" font-size="10" fill="#1E293B">updated_by</text>
+  <text x="1166" y="1015" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="965" y="1022" width="208" height="4" fill="#F8FAFC"/>
+  <rect x="1203" y="79" width="210" height="212" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="1200" y="76" width="210" height="212" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <rect x="1200" y="76" width="210" height="28" rx="8" fill="#DC2626"/>
+  <rect x="1200" y="98" width="210" height="6" fill="#DC2626"/>
+  <text x="1210" y="94" font-size="12" font-weight="700" fill="#FFFFFF">audit_logs</text>
+  <text x="1402" y="94" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">System</text>
+  <rect x="1200" y="104" width="210" height="1" fill="#FECACA"/>
+  <rect x="1201" y="108" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="1206" y="112" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="1215" y="121" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="1228" y="121" font-size="10" fill="#1E293B">id</text>
+  <text x="1402" y="121" font-size="9" fill="#94A3B8" text-anchor="end">BIGSERIAL</text>
+  <rect x="1201" y="128" width="208" height="20" fill="#FEF2F2"/>
+  <rect x="1206" y="132" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="1214" y="141" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="1226" y="141" font-size="10" fill="#1E293B">user_id</text>
+  <text x="1402" y="141" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="1201" y="148" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="161" font-size="10" fill="#1E293B">action</text>
+  <text x="1402" y="161" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="1201" y="168" width="208" height="20" fill="#FEF2F2"/>
+  <text x="1210" y="181" font-size="10" fill="#1E293B">resource_type</text>
+  <text x="1402" y="181" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="1201" y="188" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="201" font-size="10" fill="#1E293B">resource_id</text>
+  <text x="1402" y="201" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="1201" y="208" width="208" height="20" fill="#FEF2F2"/>
+  <text x="1210" y="221" font-size="10" fill="#1E293B">old_value</text>
+  <text x="1402" y="221" font-size="9" fill="#94A3B8" text-anchor="end">JSONB</text>
+  <rect x="1201" y="228" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="241" font-size="10" fill="#1E293B">new_value</text>
+  <text x="1402" y="241" font-size="9" fill="#94A3B8" text-anchor="end">JSONB</text>
+  <rect x="1201" y="248" width="208" height="20" fill="#FEF2F2"/>
+  <text x="1210" y="261" font-size="10" fill="#1E293B">ip_address</text>
+  <text x="1402" y="261" font-size="9" fill="#94A3B8" text-anchor="end">INET</text>
+  <rect x="1201" y="268" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="281" font-size="10" fill="#1E293B">created_at</text>
+  <text x="1402" y="281" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="1201" y="288" width="208" height="4" fill="#FEF2F2"/>
+  <rect x="1203" y="393" width="210" height="192" rx="8" fill="#94A3B8" opacity="0.15"/>
+  <rect x="1200" y="390" width="210" height="192" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <rect x="1200" y="390" width="210" height="28" rx="8" fill="#DC2626"/>
+  <rect x="1200" y="412" width="210" height="6" fill="#DC2626"/>
+  <text x="1210" y="408" font-size="12" font-weight="700" fill="#FFFFFF">notifications</text>
+  <text x="1402" y="408" font-size="8" fill="#FFFFFF" opacity="0.7" text-anchor="end">System</text>
+  <rect x="1200" y="418" width="210" height="1" fill="#FECACA"/>
+  <rect x="1201" y="422" width="208" height="20" fill="#FFFFFF"/>
+  <rect x="1206" y="426" width="18" height="12" rx="3" fill="#FEF3C7"/>
+  <text x="1215" y="435" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="1228" y="435" font-size="10" fill="#1E293B">id</text>
+  <text x="1402" y="435" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="1201" y="442" width="208" height="20" fill="#FEF2F2"/>
+  <rect x="1206" y="446" width="16" height="12" rx="3" fill="#EDE9FE"/>
+  <text x="1214" y="455" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="1226" y="455" font-size="10" fill="#1E293B">user_id</text>
+  <text x="1402" y="455" font-size="9" fill="#94A3B8" text-anchor="end">UUID</text>
+  <rect x="1201" y="462" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="475" font-size="10" fill="#1E293B">type</text>
+  <text x="1402" y="475" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="1201" y="482" width="208" height="20" fill="#FEF2F2"/>
+  <text x="1210" y="495" font-size="10" fill="#1E293B">title</text>
+  <text x="1402" y="495" font-size="9" fill="#94A3B8" text-anchor="end">VARCHAR</text>
+  <rect x="1201" y="502" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="515" font-size="10" fill="#1E293B">message</text>
+  <text x="1402" y="515" font-size="9" fill="#94A3B8" text-anchor="end">TEXT</text>
+  <rect x="1201" y="522" width="208" height="20" fill="#FEF2F2"/>
+  <text x="1210" y="535" font-size="10" fill="#1E293B">is_read</text>
+  <text x="1402" y="535" font-size="9" fill="#94A3B8" text-anchor="end">BOOL</text>
+  <rect x="1201" y="542" width="208" height="20" fill="#FFFFFF"/>
+  <text x="1210" y="555" font-size="10" fill="#1E293B">created_at</text>
+  <text x="1402" y="555" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="1201" y="562" width="208" height="20" fill="#FEF2F2"/>
+  <text x="1210" y="575" font-size="10" fill="#1E293B">read_at</text>
+  <text x="1402" y="575" font-size="9" fill="#94A3B8" text-anchor="end">TS</text>
+  <rect x="1201" y="582" width="208" height="4" fill="#FEF2F2"/>
+  <line x1="230" y1="258" x2="256" y2="114" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="256,114 250,110 250,118" fill="#7C3AED"/>
+  <line x1="230" y1="178" x2="256" y2="686" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="256,686 250,682 250,690" fill="#7C3AED"/>
+  <line x1="125" y1="388" x2="125" y2="630" stroke="#1658D6" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="125,630 121,624 129,624" fill="#1658D6"/>
+  <line x1="72" y1="388" x2="72" y2="420" stroke="#1658D6" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="72,420 68,414 76,414" fill="#1658D6"/>
+  <polyline points="230,318 361,318 361,258 492,258" fill="none" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="492,258 486,254 486,262" fill="#059669"/>
+  <polyline points="230,358 715,358 715,138 1200,138" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="1200,138 1194,134 1194,142" fill="#DC2626"/>
+  <polyline points="230,338 715,338 715,452 1200,452" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="1200,452 1194,448 1194,456" fill="#DC2626"/>
+  <line x1="361" y1="248" x2="361" y2="446" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="361,446 357,440 365,440" fill="#7C3AED"/>
+  <line x1="361" y1="402" x2="361" y2="446" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="361,446 357,440 365,440" fill="#7C3AED"/>
+  <line x1="728" y1="138" x2="702" y2="238" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="702,238 708,234 708,242" fill="#D97706"/>
+  <line x1="597" y1="388" x2="597" y2="420" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="597,420 593,414 601,414" fill="#059669"/>
+  <polyline points="562,388 562,388 562,660 562,660" fill="none" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="562,660 568,656 568,664" fill="#059669"/>
+  <polyline points="544,388 544,388 544,860 544,860" fill="none" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="544,860 550,856 550,864" fill="#059669"/>
+  <line x1="597" y1="632" x2="597" y2="660" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="597,660 593,654 601,654" fill="#059669"/>
+  <line x1="833" y1="512" x2="833" y2="550" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="833,550 829,544 837,544" fill="#D97706"/>
+  <line x1="1069" y1="268" x2="1069" y2="330" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="1069,330 1065,324 1073,324" fill="#4F46E5"/>
+  <polyline points="230,218 597,218 597,492 964,492" fill="none" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="964,492 958,488 958,496" fill="#4F46E5"/>
+  <rect x="20" y="1120" width="300" height="68" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="30" y="1138" font-size="10" font-weight="700" fill="#374151">LEGEND</text>
+  <line x1="30" x2="80" y1="1154" y2="1154" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polygon points="80,1154 74,1150 74,1158" fill="#94A3B8"/>
+  <text x="88" y="1157" font-size="10" fill="#64748B">Foreign Key Relationship</text>
+  <rect x="30" y="1168" width="16" height="11" rx="2" fill="#FEF3C7"/>
+  <text x="38" y="1176" font-size="7" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+  <text x="52" y="1176" font-size="10" fill="#64748B">Primary Key</text>
+  <rect x="130" y="1168" width="14" height="11" rx="2" fill="#EDE9FE"/>
+  <text x="137" y="1176" font-size="7" font-weight="700" fill="#6D28D9" text-anchor="middle">FK</text>
+  <text x="150" y="1176" font-size="10" fill="#64748B">Foreign Key</text>
+  <rect x="228" y="1168" width="14" height="11" rx="2" fill="#ECFDF5"/>
+  <text x="235" y="1176" font-size="7" font-weight="700" fill="#065F46" text-anchor="middle">UQ</text>
+  <text x="248" y="1176" font-size="10" fill="#64748B">Unique</text>
+  <rect x="1440" y="1152" width="140" height="36" rx="8" fill="#1658D6"/>
+  <text x="1510" y="1173" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">20 Tables Total</text>
+</svg>

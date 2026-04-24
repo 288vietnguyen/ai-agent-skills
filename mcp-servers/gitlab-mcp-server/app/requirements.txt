@@ -1,0 +1,7 @@
+python-gitlab
+logging
+yaml
+os
+uvicorn
+FastAPI
+dotenv

@@ -1,0 +1,57 @@
+name: dso-vault-mcp
+port: 8090
+description: MCP bridge for Hashicorp Vault MCP Server - secrets, mount, PKI management
+
+tools:
+  - name: list_secrets
+    title: List Secrets
+    description: List secrets in a KV path
+    inputSchema:
+      type: object
+      properties:
+        path:
+          type: string
+          description: Vault KV path (e.g. secret/data/myapp)
+      required:
+        - path
+
+  - name: read_secret
+    title: Read Secret
+    description: Read a secret from a KV path
+    inputSchema:
+      type: object
+      properties:
+        path:
+          type: string
+          description: Vault KV path (e.g. secret/data/myapp)
+      required:
+        - path
+
+  - name: write_secret
+    title: Write Secret
+    description: Write a secret to a KV path
+    inputSchema:
+      type: object
+      properties:
+        path:
+          type: string
+          description: Vault KV path (e.g. secret/data/myapp)
+        data:
+          type: object
+          description: "Key-value pairs to write (e.g. {\"username\": \"admin\", \"password\": \"pass\"})"
+      required:
+        - path
+        - data
+
+  - name: delete_secret
+    title: Delete Secret
+    description: Delete a secret from a KV path
+    inputSchema:
+      type: object
+      properties:
+        path:
+          type: string
+          description: Vault KV path (e.g. secret/data/myapp)
+      required:
+        - path
+

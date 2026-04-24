@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840"
+  viewBox="0 0 1280 840"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+
+  <rect width="1280" height="840" fill="#EDF2F7"/>
+
+  <text x="20" y="26" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.8">ADMIN — USER CONTROL</text>
+  <text x="104" y="26" font-size="11" fill="#CBD5E1">Admin — User Control</text>
+
+  
+  <rect x="0" y="36" width="1280" height="800" fill="#F1F5F9"/>
+
+  
+  <rect x="0" y="36" width="220" height="800" fill="#FFFFFF"/>
+  <rect x="219" y="36" width="1" height="800" fill="#E2E8F0"/>
+  <rect x="0" y="36" width="220" height="64" fill="#F8FAFC"/>
+  <rect x="0" y="99" width="220" height="1" fill="#E2E8F0"/>
+  <rect x="18" y="52" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="73" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="67" font-size="13" font-weight="700" fill="#1E40AF">DSO</text>
+  <text x="58" y="82" font-size="10" fill="#94A3B8" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="122" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">MAIN</text>
+  <text x="38" y="141" font-size="12" fill="#64748B">Dashboard</text>
+  <text x="38" y="164" font-size="12" fill="#64748B">Task Queue</text>
+  <text x="38" y="187" font-size="12" fill="#64748B">Process Monitor</text>
+  <text x="38" y="210" font-size="12" fill="#64748B">Agents</text>
+  <rect x="14" y="222" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="240" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SETTINGS</text>
+  <text x="38" y="259" font-size="12" fill="#64748B">General</text>
+  <text x="38" y="282" font-size="12" fill="#64748B">MCP Servers</text>
+  
+  <rect x="10" y="290" width="200" height="28" rx="5" fill="#EEF2F7"/>
+  <text x="38" y="309" font-size="12" font-weight="600" fill="#374151">Admin</text>
+  <text x="190" y="309" font-size="10" fill="#94A3B8">▾</text>
+  
+  <rect x="10" y="320" width="200" height="26" rx="4" fill="#1658D6" opacity="0.1"/>
+  <rect x="10" y="320" width="3" height="26" rx="1.5" fill="#1658D6"/>
+  <text x="38" y="337" font-size="11" font-weight="600" fill="#1D4ED8">User Control</text>
+  <text x="38" y="358" font-size="11" fill="#64748B">Role Permission</text>
+  <text x="38" y="381" font-size="12" fill="#64748B">Users</text>
+  <text x="38" y="404" font-size="12" fill="#64748B">Roles</text>
+  <rect x="14" y="416" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="434" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="449" r="4" fill="#10B981"/>
+  <text x="40" y="453" font-size="11" fill="#047857">API Gateway</text>
+  <text x="180" y="453" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="468" r="4" fill="#10B981"/>
+  <text x="40" y="472" font-size="11" fill="#047857">Task Runner</text>
+  <text x="180" y="472" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="487" r="4" fill="#F59E0B"/>
+  <text x="40" y="491" font-size="11" fill="#92400E">Queue Worker</text>
+  <text x="180" y="491" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="506" r="4" fill="#10B981"/>
+  <text x="40" y="510" font-size="11" fill="#047857">MCP Bridge</text>
+  <text x="180" y="510" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="784" width="220" height="52" fill="#F8FAFC"/>
+  <rect x="0" y="784" width="220" height="1" fill="#E2E8F0"/>
+  <circle cx="38" cy="810" r="16" fill="#DBEAFE"/>
+  <circle cx="38" cy="810" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="815" font-size="11" font-weight="700" fill="#1D4ED8">VN</text>
+  <text x="62" y="806" font-size="12" font-weight="600" fill="#1E293B">Viet Nguyen</text>
+  <text x="62" y="820" font-size="10" fill="#94A3B8">Supervisor</text>
+
+  
+  <rect x="220" y="36" width="1060" height="60" fill="#F8FAFC"/>
+  <rect x="220" y="95" width="1060" height="1" fill="#E2E8F0"/>
+  <text x="244" y="58" font-size="10" fill="#94A3B8">Admin  ›  User Control</text>
+  <text x="244" y="80" font-size="17" font-weight="700" fill="#1E293B">User Control</text>
+  <rect x="1108" y="48" width="110" height="30" rx="7" fill="#1658D6"/>
+  <text x="1124" y="68" font-size="11" font-weight="600" fill="white">+ Add User</text>
+
+  
+  <rect x="240" y="108" width="300" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="256" y="128" font-size="11" fill="#94A3B8">🔍  Search users...</text>
+  <rect x="552" y="108" width="150" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="568" y="128" font-size="11" fill="#64748B">Role: All  ▾</text>
+  <rect x="714" y="108" width="160" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="730" y="128" font-size="11" fill="#64748B">Status: All  ▾</text>
+  <rect x="886" y="108" width="170" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="902" y="128" font-size="11" fill="#64748B">Policy: All  ▾</text>
+  <text x="1100" y="128" font-size="11" fill="#94A3B8">6 users total</text>
+
+  
+  <rect x="240" y="152" width="1020" height="612" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  
+  <rect x="240" y="152" width="1020" height="36" rx="9" fill="#F8FAFC"/>
+  <rect x="240" y="172" width="1020" height="16" fill="#F8FAFC"/>
+  <rect x="240" y="188" width="1020" height="1" fill="#E2E8F0"/>
+  <text x="264" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">USER</text>
+  <text x="490" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">EMAIL</text>
+  <text x="660" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">ROLE</text>
+  <text x="752" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">STATUS</text>
+  <text x="844" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">POLICY</text>
+  <text x="950" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">LAST LOGIN</text>
+  <text x="1068" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">ACTIONS</text>
+
+  
+  <rect x="241" y="189" width="1018" height="52" fill="#FFFFFF"/>
+  <circle cx="272" cy="215" r="16" fill="#DBEAFE"/>
+  <text x="263" y="220" font-size="11" font-weight="700" fill="#1D4ED8">JD</text>
+  <text x="296" y="210" font-size="12" font-weight="600" fill="#1E293B">John Doe</text>
+  <text x="296" y="226" font-size="10" fill="#94A3B8">ID: USR-0001</text>
+  <text x="492" y="218" font-size="11" fill="#374151">john.doe@dso.io</text>
+  <rect x="648" y="204" width="82" height="20" rx="10" fill="#EDE9FE"/>
+  <text x="659" y="218" font-size="10" font-weight="600" fill="#6D28D9">Super Admin</text>
+  <rect x="742" y="204" width="62" height="20" rx="10" fill="#ECFDF5"/>
+  <circle cx="754" cy="214" r="3" fill="#10B981"/>
+  <text x="760" y="218" font-size="10" font-weight="500" fill="#047857">Active</text>
+  <rect x="832" y="204" width="80" height="20" rx="4" fill="#EEF2F7"/>
+  <text x="843" y="218" font-size="10" fill="#64748B">Default</text>
+  <text x="950" y="218" font-size="11" fill="#64748B">Today 11:02</text>
+  
+  <rect x="1060" y="204" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1068" y="219" font-size="10" fill="#64748B">🔑</text>
+  <rect x="1092" y="204" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1098" y="219" font-size="11" fill="#94A3B8">⊘</text>
+  <rect x="1124" y="204" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1130" y="219" font-size="11" fill="#64748B">☰</text>
+  <rect x="1156" y="204" width="88" height="22" rx="4" fill="#EBF5FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1163" y="219" font-size="10" fill="#1D4ED8">Set Policy ▾</text>
+  <rect x="240" y="241" width="1020" height="1" fill="#EEF2F7"/>
+
+  
+  <rect x="241" y="242" width="1018" height="52" fill="#F8FBFF"/>
+  <circle cx="272" cy="268" r="16" fill="#DBEAFE"/>
+  <circle cx="272" cy="268" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="263" y="273" font-size="11" font-weight="700" fill="#1D4ED8">VN</text>
+  <text x="296" y="263" font-size="12" font-weight="600" fill="#1E293B">Viet Nguyen</text>
+  <text x="296" y="279" font-size="10" fill="#94A3B8">ID: USR-0041  · you</text>
+  <text x="492" y="271" font-size="11" fill="#374151">viet@dso.io</text>
+  <rect x="648" y="257" width="76" height="20" rx="10" fill="#DBEAFE"/>
+  <text x="659" y="271" font-size="10" font-weight="600" fill="#1D4ED8">Supervisor</text>
+  <rect x="742" y="257" width="62" height="20" rx="10" fill="#ECFDF5"/>
+  <circle cx="754" cy="267" r="3" fill="#10B981"/>
+  <text x="760" y="271" font-size="10" font-weight="500" fill="#047857">Active</text>
+  <rect x="832" y="257" width="80" height="20" rx="4" fill="#EEF2F7"/>
+  <text x="843" y="271" font-size="10" fill="#64748B">Default</text>
+  <text x="950" y="271" font-size="11" fill="#64748B">Today 08:14</text>
+  <rect x="1060" y="257" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1068" y="272" font-size="10" fill="#64748B">🔑</text>
+  <rect x="1092" y="257" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1098" y="272" font-size="11" fill="#94A3B8">⊘</text>
+  <rect x="1124" y="257" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1130" y="272" font-size="11" fill="#64748B">☰</text>
+  <rect x="1156" y="257" width="88" height="22" rx="4" fill="#EBF5FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1163" y="272" font-size="10" fill="#1D4ED8">Set Policy ▾</text>
+  <rect x="240" y="294" width="1020" height="1" fill="#EEF2F7"/>
+
+  
+  <rect x="241" y="295" width="1018" height="52" fill="#FFFFFF"/>
+  <circle cx="272" cy="321" r="16" fill="#FCE7F3"/>
+  <text x="263" y="326" font-size="11" font-weight="700" fill="#9D174D">AT</text>
+  <text x="296" y="316" font-size="12" font-weight="600" fill="#1E293B">Anh Tran</text>
+  <text x="296" y="332" font-size="10" fill="#94A3B8">ID: USR-0028</text>
+  <text x="492" y="324" font-size="11" fill="#374151">anh.tran@dso.io</text>
+  <rect x="648" y="310" width="66" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="659" y="324" font-size="10" font-weight="600" fill="#92400E">Operator</text>
+  <rect x="742" y="310" width="62" height="20" rx="10" fill="#ECFDF5"/>
+  <circle cx="754" cy="320" r="3" fill="#10B981"/>
+  <text x="760" y="324" font-size="10" font-weight="500" fill="#047857">Active</text>
+  <rect x="832" y="310" width="90" height="20" rx="4" fill="#EEF2F7"/>
+  <text x="838" y="324" font-size="10" fill="#64748B">Strict MFA</text>
+  <text x="950" y="324" font-size="11" fill="#64748B">Yesterday 16:30</text>
+  <rect x="1060" y="310" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1068" y="325" font-size="10" fill="#64748B">🔑</text>
+  <rect x="1092" y="310" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1098" y="325" font-size="11" fill="#94A3B8">⊘</text>
+  <rect x="1124" y="310" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1130" y="325" font-size="11" fill="#64748B">☰</text>
+  <rect x="1156" y="310" width="88" height="22" rx="4" fill="#EBF5FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1163" y="325" font-size="10" fill="#1D4ED8">Set Policy ▾</text>
+  <rect x="240" y="347" width="1020" height="1" fill="#EEF2F7"/>
+
+  
+  <rect x="241" y="348" width="1018" height="52" fill="#FFF8F8"/>
+  <rect x="241" y="348" width="3" height="52" fill="#EF4444"/>
+  <circle cx="272" cy="374" r="16" fill="#FEE2E2"/>
+  <text x="264" y="379" font-size="11" font-weight="700" fill="#DC2626">ML</text>
+  <text x="296" y="369" font-size="12" font-weight="600" fill="#1E293B">Minh Le</text>
+  <text x="296" y="385" font-size="10" fill="#94A3B8">ID: USR-0019</text>
+  <text x="492" y="377" font-size="11" fill="#374151">minh.le@dso.io</text>
+  <rect x="648" y="363" width="66" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="659" y="377" font-size="10" font-weight="600" fill="#92400E">Operator</text>
+  <rect x="742" y="363" width="64" height="20" rx="10" fill="#FEE2E2"/>
+  <circle cx="754" cy="373" r="3" fill="#EF4444"/>
+  <text x="760" y="377" font-size="10" font-weight="500" fill="#DC2626">Blocked</text>
+  <rect x="832" y="363" width="80" height="20" rx="4" fill="#EEF2F7"/>
+  <text x="843" y="377" font-size="10" fill="#64748B">Default</text>
+  <text x="950" y="377" font-size="11" fill="#94A3B8">Apr 10, 09:15</text>
+  <rect x="1060" y="363" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1068" y="378" font-size="10" fill="#64748B">🔑</text>
+  
+  <rect x="1092" y="363" width="68" height="22" rx="4" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1"/>
+  <text x="1098" y="378" font-size="10" font-weight="600" fill="#047857">Unblock</text>
+  <rect x="1166" y="363" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1172" y="378" font-size="11" fill="#64748B">☰</text>
+  <rect x="240" y="400" width="1020" height="1" fill="#EEF2F7"/>
+
+  
+  <rect x="241" y="401" width="1018" height="52" fill="#FFFFFF"/>
+  <circle cx="272" cy="427" r="16" fill="#D1FAE5"/>
+  <text x="263" y="432" font-size="11" font-weight="700" fill="#065F46">SK</text>
+  <text x="296" y="422" font-size="12" font-weight="600" fill="#1E293B">Sarah Kim</text>
+  <text x="296" y="438" font-size="10" fill="#94A3B8">ID: USR-0033</text>
+  <text x="492" y="430" font-size="11" fill="#374151">sarah.kim@dso.io</text>
+  <rect x="648" y="416" width="52" height="20" rx="10" fill="#F3F4F6"/>
+  <text x="659" y="430" font-size="10" font-weight="600" fill="#374151">Viewer</text>
+  <rect x="742" y="416" width="62" height="20" rx="10" fill="#ECFDF5"/>
+  <circle cx="754" cy="426" r="3" fill="#10B981"/>
+  <text x="760" y="430" font-size="10" font-weight="500" fill="#047857">Active</text>
+  <rect x="832" y="416" width="80" height="20" rx="4" fill="#EEF2F7"/>
+  <text x="843" y="430" font-size="10" fill="#64748B">Default</text>
+  <text x="950" y="430" font-size="11" fill="#64748B">3 days ago</text>
+  <rect x="1060" y="416" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1068" y="431" font-size="10" fill="#64748B">🔑</text>
+  <rect x="1092" y="416" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1098" y="431" font-size="11" fill="#94A3B8">⊘</text>
+  <rect x="1124" y="416" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1130" y="431" font-size="11" fill="#64748B">☰</text>
+  <rect x="1156" y="416" width="88" height="22" rx="4" fill="#EBF5FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1163" y="431" font-size="10" fill="#1D4ED8">Set Policy ▾</text>
+  <rect x="240" y="453" width="1020" height="1" fill="#EEF2F7"/>
+
+  
+  <rect x="241" y="454" width="1018" height="52" fill="#FFFFFF"/>
+  <circle cx="272" cy="480" r="16" fill="#FEF3C7"/>
+  <text x="264" y="485" font-size="11" font-weight="700" fill="#92400E">LM</text>
+  <text x="296" y="475" font-size="12" font-weight="600" fill="#1E293B">Lisa Moran</text>
+  <text x="296" y="491" font-size="10" fill="#94A3B8">ID: USR-0055</text>
+  <text x="492" y="483" font-size="11" fill="#374151">lisa.moran@dso.io</text>
+  <rect x="648" y="469" width="52" height="20" rx="10" fill="#F3F4F6"/>
+  <text x="659" y="483" font-size="10" font-weight="600" fill="#374151">Viewer</text>
+  <rect x="742" y="469" width="64" height="20" rx="10" fill="#FFFBEB"/>
+  <circle cx="754" cy="479" r="3" fill="#F59E0B"/>
+  <text x="760" y="483" font-size="10" font-weight="500" fill="#92400E">Pending</text>
+  <rect x="832" y="469" width="80" height="20" rx="4" fill="#EEF2F7"/>
+  <text x="843" y="483" font-size="10" fill="#64748B">Default</text>
+  <text x="950" y="483" font-size="11" fill="#94A3B8">Never</text>
+  <rect x="1060" y="469" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1068" y="484" font-size="10" fill="#64748B">🔑</text>
+  <rect x="1092" y="469" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1098" y="484" font-size="11" fill="#94A3B8">⊘</text>
+  <rect x="1124" y="469" width="26" height="22" rx="4" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1130" y="484" font-size="11" fill="#64748B">☰</text>
+  <rect x="1156" y="469" width="88" height="22" rx="4" fill="#EBF5FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="1163" y="484" font-size="10" fill="#1D4ED8">Set Policy ▾</text>
+  <rect x="240" y="506" width="1020" height="1" fill="#EEF2F7"/>
+
+  
+  <rect x="240" y="572" width="1020" height="178" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="240" y="572" width="1020" height="40" rx="9" fill="#F8FAFC"/>
+  <rect x="240" y="596" width="1020" height="16" fill="#F8FAFC"/>
+  <rect x="240" y="612" width="1020" height="1" fill="#E2E8F0"/>
+  <text x="264" y="596" font-size="12" font-weight="700" fill="#1E293B">Policy Configuration</text>
+  <text x="264" y="610" font-size="10" fill="#94A3B8">Applied to selected user. Changes take effect on next login.</text>
+  <rect x="1200" y="578" width="44" height="22" rx="4" fill="#1658D6"/>
+  <text x="1210" y="593" font-size="10" font-weight="600" fill="white">Apply</text>
+
+  
+  <text x="264" y="638" font-size="11" font-weight="600" fill="#374151">Password Policy</text>
+  <rect x="430" y="624" width="140" height="26" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="444" y="641" font-size="11" fill="#374151">Min 12 chars, MFA  ▾</text>
+  <text x="700" y="638" font-size="11" font-weight="600" fill="#374151">Session Timeout</text>
+  <rect x="840" y="624" width="100" height="26" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="856" y="641" font-size="11" fill="#374151">30 min  ▾</text>
+  <rect x="264" y="654" width="970" height="1" fill="#EEF2F7"/>
+
+  
+  <text x="264" y="678" font-size="11" font-weight="600" fill="#374151">IP Restriction</text>
+  <rect x="430" y="664" width="200" height="26" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="444" y="681" font-size="11" fill="#374151">10.0.0.0/8 only</text>
+  <text x="700" y="678" font-size="11" font-weight="600" fill="#374151">Force MFA Reset</text>
+  <rect x="840" y="666" width="44" height="22" rx="11" fill="#1658D6"/>
+  <circle cx="873" cy="677" r="9" fill="white"/>
+  <rect x="264" y="696" width="970" height="1" fill="#EEF2F7"/>
+
+  
+  <text x="264" y="720" font-size="11" font-weight="600" fill="#374151">Max Login Attempts</text>
+  <rect x="430" y="706" width="100" height="26" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="444" y="723" font-size="11" fill="#374151">5 attempts</text>
+  <text x="700" y="720" font-size="11" font-weight="600" fill="#374151">Account Expiry</text>
+  <rect x="840" y="706" width="120" height="26" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="856" y="723" font-size="11" fill="#374151">No expiry  ▾</text>
+
+</svg>

@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Notifications · DSO MCP Controller</title>
+<meta name="viewport" content="width=1280" />
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --surface-alt: #FAFBFC;
+    --border: #E2E8F0;
+    --border-soft: #EEF2F7;
+    --border-softer: #F1F5F9;
+    --text: #1E293B;
+    --text-2: #374151;
+    --text-3: #475569;
+    --muted: #64748B;
+    --muted-2: #94A3B8;
+    --muted-3: #CBD5E0;
+
+    --brand: #1658D6;
+    --brand-700: #1D4ED8;
+    --brand-900: #1E40AF;
+    --brand-tint: #EFF6FF;
+    --brand-tint-2: #DBEAFE;
+    --brand-border: #BFDBFE;
+
+    --green: #10B981;
+    --green-ink: #047857;
+    --green-tint: #ECFDF5;
+    --green-border: #A7F3D0;
+
+    --amber: #F59E0B;
+    --amber-ink: #92400E;
+    --amber-tint: #FFFBEB;
+    --amber-border: #FDE68A;
+    --amber-tint-2: #FFF7ED;
+    --amber-ink-2: #C2410C;
+
+    --red: #EF4444;
+    --red-ink: #B91C1C;
+    --red-tint: #FEF2F2;
+    --red-border: #FECACA;
+
+    --violet: #8B5CF6;
+    --violet-tint: #EDE9FE;
+
+    --shadow-sm: 0 1px 0 rgba(15, 23, 42, .02), 0 1px 2px rgba(15, 23, 42, .04);
+    --shadow-md: 0 8px 24px rgba(11, 22, 48, .06);
+
+    --radius: 10px;
+    --radius-sm: 7px;
+
+    --font: -apple-system, "Segoe UI", BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; }
+
+  .app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+  /* ===== Sidebar ===== */
+  .side { background: var(--surface); border-right: 1px solid var(--border); position: relative; display: flex; flex-direction: column; }
+  .side-brand { height: 64px; border-bottom: 1px solid var(--border); background: var(--surface-muted); display: flex; align-items: center; padding: 0 18px; gap: 12px; }
+  .logo { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: .5px; }
+  .brand-name { font-size: 13px; font-weight: 700; color: var(--brand-900); line-height: 1; }
+  .brand-sub { font-size: 10px; color: var(--muted-2); letter-spacing: .5px; margin-top: 3px; }
+
+  .side-section { padding: 16px 14px 4px; }
+  .eyebrow { font-size: 9px; font-weight: 600; color: var(--muted-2); letter-spacing: 1.2px; padding: 0 4px 6px; }
+  .nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 24px; border-radius: 5px; font-size: 12px; color: var(--muted); position: relative; min-height: 28px; }
+  .nav a:hover { background: var(--surface-muted); color: var(--text-2); }
+  .nav a.active { background: color-mix(in srgb, var(--brand) 10%, white); color: var(--brand-700); font-weight: 600; }
+  .nav a.active::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--brand); }
+  .nav .count { margin-left: auto; font-size: 9px; font-weight: 700; color: var(--brand); background: color-mix(in srgb, var(--brand) 15%, white); padding: 2px 8px; border-radius: 10px; }
+  .nav .count.red { color: #fff; background: var(--red); }
+  .nav .dot { width: 8px; height: 8px; border-radius: 50%; margin-left: auto; }
+  .nav .dot.green { background: var(--green); }
+  .nav .dot.amber { background: var(--amber); }
+
+  .side-divider { height: 1px; background: var(--border-soft); margin: 10px 14px; }
+
+  .sys { padding: 4px 14px 0; }
+  .sys-row { display: flex; align-items: center; gap: 10px; padding: 4px 10px; font-size: 11px; }
+  .sys-row .name { color: var(--muted); }
+  .sys-row .name.ok { color: var(--green-ink); }
+  .sys-row .name.warn { color: var(--amber-ink); }
+  .sys-row .led { width: 8px; height: 8px; border-radius: 50%; }
+  .sys-row .led.ok { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 15%, transparent); }
+  .sys-row .led.warn { background: var(--amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 15%, transparent); }
+  .sys-row .mini { margin-left: auto; font-size: 10px; }
+  .sys-row .mini.ok { color: var(--green); }
+  .sys-row .mini.warn { color: var(--amber); }
+
+  .side-user { margin-top: auto; border-top: 1px solid var(--border); background: var(--surface-muted); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-tint-2); border: 1.5px solid var(--brand); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--brand-700); }
+  .user-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .user-role { font-size: 10px; color: var(--muted-2); }
+
+  /* ===== Topbar ===== */
+  .topbar { height: 60px; background: var(--surface-muted); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 24px; gap: 16px; }
+  .crumb { font-size: 10px; color: var(--muted-2); }
+  .crumb b { color: var(--text-3); font-weight: 500; }
+  .topbar h1 { margin: 0; font-size: 17px; font-weight: 700; color: var(--text); }
+  .topbar .title-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .topbar .spacer { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 10px; font-weight: 500; border: 1px solid transparent; }
+  .pill.ok { background: var(--green-tint); border-color: var(--green-border); color: var(--green); }
+  .pill .led { width: 6px; height: 6px; border-radius: 50%; }
+  .pill.ok .led { background: var(--green); }
+  .icon-btn { width: 32px; height: 30px; border-radius: var(--radius-sm); background: var(--border-soft); border: 1px solid var(--border); display: inline-grid; place-items: center; color: var(--muted); position: relative; }
+  .icon-btn:hover { color: var(--text-3); background: #fff; }
+  .icon-btn .badge { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--red); color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--surface-muted); }
+  .btn { height: 34px; padding: 0 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: background .15s, transform .05s, box-shadow .15s; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-700); }
+  .btn.ghost { background: #fff; color: var(--text-2); border: 1px solid var(--border); }
+  .btn.ghost:hover { background: var(--surface-muted); }
+
+  /* ===== Content ===== */
+  .content { padding: 22px 24px 40px; }
+
+  /* KPI strip */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi { border-radius: var(--radius); padding: 14px 16px; border: 1px solid; position: relative; min-height: 88px; }
+  .kpi.blue { background: var(--brand-tint); border-color: var(--brand-border); }
+  .kpi.red { background: var(--red-tint); border-color: var(--red-border); }
+  .kpi.amber { background: var(--amber-tint); border-color: var(--amber-border); }
+  .kpi.green { background: var(--green-tint); border-color: var(--green-border); }
+  .kpi .glyph { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; margin-bottom: 10px; }
+  .kpi.blue .glyph { background: color-mix(in srgb, var(--brand) 15%, white); color: var(--brand); }
+  .kpi.red .glyph { background: color-mix(in srgb, var(--red) 15%, white); color: var(--red); }
+  .kpi.amber .glyph { background: color-mix(in srgb, var(--amber) 15%, white); color: var(--amber); }
+  .kpi.green .glyph { background: color-mix(in srgb, var(--green) 15%, white); color: var(--green); }
+  .kpi .label { font-size: 11px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+  .kpi .num { font-size: 28px; font-weight: 800; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kpi.blue .num { color: var(--brand); }
+  .kpi.red .num { color: var(--red); }
+  .kpi.amber .num { color: var(--amber); }
+  .kpi.green .num { color: var(--green); }
+  .kpi .delta { position: absolute; right: 16px; top: 16px; font-size: 10px; font-weight: 600; }
+  .kpi.blue .delta { color: var(--brand); }
+  .kpi.red .delta { color: var(--red); }
+  .kpi.amber .delta { color: var(--amber); }
+  .kpi.green .delta { color: var(--green); }
+
+  /* Layout: list + rail */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+
+  /* Toolbar (filters) */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .field { height: 32px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 11px; color: var(--text-3); display: inline-flex; align-items: center; padding: 0 12px; gap: 8px; }
+  .field.search { min-width: 260px; color: var(--muted-2); }
+  .field.search input { border: 0; outline: 0; background: transparent; font: inherit; color: var(--text); width: 100%; }
+  .field.search input::placeholder { color: var(--muted-2); }
+  .field .caret { color: var(--muted-2); font-size: 9px; }
+  .field.active { border-color: var(--brand); color: var(--brand-700); background: var(--brand-tint); }
+  .toolbar .spacer { flex: 1; }
+  .toolbar .count-lbl { font-size: 11px; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+
+  /* Card container */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .card-head { height: 42px; background: var(--surface-muted); border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; padding: 0 16px; display: flex; align-items: center; gap: 12px; }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .card-sub { font-size: 11px; color: var(--muted-2); }
+
+  /* Tabs */
+  .tabs { display: inline-flex; background: var(--border-softer); border-radius: 999px; padding: 3px; gap: 2px; }
+  .tab { height: 24px; padding: 0 12px; border-radius: 999px; font-size: 10px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .tab .c { background: #fff; color: var(--muted); border-radius: 999px; font-size: 9px; padding: 1px 6px; font-weight: 700; }
+  .tab:hover { color: var(--text-2); }
+  .tab.active { background: var(--brand); color: #fff; }
+  .tab.active .c { background: rgba(255,255,255,.2); color: #fff; }
+
+  /* Notification rows */
+  .rows { display: flex; flex-direction: column; }
+  .day-sep { font-size: 9px; font-weight: 600; color: var(--muted-2); letter-spacing: 1.2px; padding: 14px 16px 6px; background: var(--surface); border-bottom: 1px solid var(--border-softer); display: flex; align-items: center; gap: 8px; }
+  .day-sep .count { color: var(--muted-3); font-weight: 500; letter-spacing: 0; }
+
+  .row { display: grid; grid-template-columns: 6px 36px minmax(0,1fr) auto; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border-softer); align-items: start; position: relative; transition: background .12s; }
+  .row:hover { background: var(--surface-alt); }
+  .row:last-child { border-bottom: 0; }
+  .row.unread { background: #fafcff; }
+  .row.unread:hover { background: #f5f9ff; }
+
+  .unread-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); margin-top: 8px; justify-self: center; }
+  .row:not(.unread) .unread-dot { background: transparent; }
+
+  .row .sev { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-size: 16px; border: 1px solid transparent; flex-shrink: 0; }
+  .sev.critical { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
+  .sev.error { background: var(--red-tint); border-color: var(--red-border); color: var(--red); }
+  .sev.warning { background: var(--amber-tint); border-color: var(--amber-border); color: var(--amber); }
+  .sev.info { background: var(--brand-tint); border-color: var(--brand-border); color: var(--brand); }
+  .sev.success { background: var(--green-tint); border-color: var(--green-border); color: var(--green); }
+  .sev.deploy { background: var(--violet-tint); border-color: #DDD6FE; color: var(--violet); }
+
+  .row .body { min-width: 0; }
+  .row .top-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+  .row .title { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.35; }
+  .row:not(.unread) .title { font-weight: 500; color: var(--text-3); }
+  .row .sev-tag { font-size: 9px; font-weight: 700; letter-spacing: .6px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
+  .sev-tag.critical { background: var(--red); color: #fff; }
+  .sev-tag.error { background: var(--red-tint); color: var(--red-ink); border: 1px solid var(--red-border); }
+  .sev-tag.warning { background: var(--amber-tint); color: var(--amber-ink-2); border: 1px solid var(--amber-border); }
+  .sev-tag.info { background: var(--brand-tint); color: var(--brand-700); border: 1px solid var(--brand-border); }
+  .sev-tag.success { background: var(--green-tint); color: var(--green-ink); border: 1px solid var(--green-border); }
+  .sev-tag.deploy { background: var(--violet-tint); color: var(--violet); border: 1px solid #DDD6FE; }
+
+  .server-pill { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; padding: 2px 8px; border-radius: 4px; background: var(--border-soft); color: var(--text-3); border: 1px solid var(--border); }
+  .chip { font-size: 10px; color: var(--muted); padding: 2px 8px; border-radius: 10px; background: var(--border-softer); }
+
+  .row .desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; max-width: 680px; }
+  .row .meta { font-size: 10.5px; color: var(--muted-2); margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .row .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted-3); }
+  .row .meta code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; background: var(--surface-muted); padding: 1px 6px; border-radius: 3px; color: var(--text-3); border: 1px solid var(--border-soft); }
+
+  .row .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; opacity: .6; transition: opacity .12s; }
+  .row:hover .actions { opacity: 1; }
+  .row-btn { height: 26px; padding: 0 10px; border-radius: 5px; font-size: 10.5px; font-weight: 600; color: var(--text-3); border: 1px solid var(--border); background: #fff; display: inline-flex; align-items: center; gap: 5px; }
+  .row-btn:hover { background: var(--surface-muted); border-color: var(--muted-3); }
+  .row-btn.ack { color: var(--brand-700); border-color: var(--brand-border); background: var(--brand-tint); }
+  .row-btn.ack:hover { background: var(--brand-tint-2); }
+  .row-btn.icon { width: 26px; padding: 0; justify-content: center; }
+
+  /* Trend bars for frequency */
+  .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .spark i { width: 3px; background: var(--brand); border-radius: 1px; opacity: .75; }
+
+  /* Footer */
+  .list-foot { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-soft); }
+  .list-foot .page { display: inline-flex; gap: 4px; }
+  .page-btn { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 11px; display: grid; place-items: center; }
+  .page-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 700; }
+
+  /* Right rail */
+  .rail { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 20px; }
+  .rail .card-body { padding: 14px 16px; }
+
+  .noisy { display: flex; flex-direction: column; gap: 10px; }
+  .noisy-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+  .noisy-row .name { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; color: var(--text-2); }
+  .noisy-row .qty { font-size: 11px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .noisy-row .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--border-softer); overflow: hidden; }
+  .noisy-row .bar i { display: block; height: 100%; border-radius: 3px; }
+  .bar.b1 i { background: var(--red); }
+  .bar.b2 i { background: var(--amber); }
+  .bar.b3 i { background: var(--brand); }
+  .bar.b4 i { background: var(--green); }
+  .bar.b5 i { background: var(--muted-2); }
+
+  .rule { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-softer); }
+  .rule:last-child { border-bottom: 0; }
+  .rule .ico { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; flex-shrink: 0; }
+  .rule .ico.a { background: var(--red-tint); color: var(--red); }
+  .rule .ico.b { background: var(--amber-tint); color: var(--amber); }
+  .rule .ico.c { background: var(--brand-tint); color: var(--brand); }
+  .rule .ico.d { background: var(--green-tint); color: var(--green); }
+  .rule .name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .rule .desc { font-size: 10.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .toggle { width: 30px; height: 18px; border-radius: 9px; background: var(--border); position: relative; flex-shrink: 0; margin-left: auto; margin-top: 4px; transition: background .15s; }
+  .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: left .15s; }
+  .toggle.on { background: var(--brand); }
+  .toggle.on::after { left: 14px; }
+
+  .channels { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .ch { font-size: 10px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-3); background: #fff; display: inline-flex; gap: 5px; align-items: center; }
+  .ch .led { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  .ch.off { color: var(--muted-2); }
+  .ch.off .led { background: var(--muted-3); }
+
+  /* Icons via SVG helper style */
+  .i { width: 14px; height: 14px; display: inline-block; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ===== Responsive (tablet) ===== */
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: 1fr; }
+    .rail { position: static; flex-direction: row; flex-wrap: wrap; gap: 16px; }
+    .rail > .card { flex: 1 1 280px; min-width: 260px; }
+  }
+  @media (max-width: 1024px) {
+    .app { grid-template-columns: 72px 1fr; }
+    .side-brand { padding: 0 0 0 18px; }
+    .side-brand > div:last-child { display: none; }
+    .side-section .eyebrow { text-align: center; padding: 0 0 6px; }
+    .nav a { padding: 7px 0; justify-content: center; min-height: 32px; }
+    .nav a span, .nav a .count { display: none; }
+    .nav a.active::before { left: 0; }
+    .sys { display: none; }
+    .side-user { justify-content: center; }
+    .side-user > div { display: none; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .topbar { padding: 0 16px; gap: 10px; flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; }
+    .content { padding: 18px 16px 32px; }
+    .toolbar .field:nth-child(n+4) { display: none; }
+    .row { grid-template-columns: 6px 32px minmax(0,1fr); }
+    .row .actions { grid-column: 2 / -1; padding-top: 6px; opacity: 1; }
+    .row .actions .row-btn:not(.ack):not(.icon) { display: none; }
+  }
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi { min-height: 78px; padding: 12px; }
+    .kpi .num { font-size: 24px; }
+    .toolbar .field:not(.search):not(:nth-child(2)) { display: none; }
+    .field.search { min-width: 0; flex: 1; }
+    .tabs { overflow-x: auto; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14h7l-3 8L20 10h-7l3-8Z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2a2.12 2.12 0 1 0-3-3Z"/><path d="M12 15c-3-3-3-8 1-12 4 1 7 4 8 8-4 4-9 4-12 1Z"/><path d="M9 12H4l2-2h3"/><path d="M12 15v5l2-2v-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9v7l4 2v-9l8-9Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.3a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01"/><path d="M6 17h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M18.6 18.6A2 2 0 0 1 17 19H3s3-2 3-9"/><path d="M8.3 3.9A6 6 0 0 1 18 8c0 2.5.4 4.5.9 6"/><path d="M10 21a2 2 0 0 0 4 0"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-thread" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ========== Sidebar ========== -->
+  <aside class="side">
+    <div class="side-brand">
+      <div class="logo">MC</div>
+      <div>
+        <div class="brand-name">DSO</div>
+        <div class="brand-sub">MCP CONTROLLER</div>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <div class="eyebrow">MAIN</div>
+      <ul class="nav">
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Task Queue <span class="count">59</span></a></li>
+        <li><a href="#">Process Monitor</a></li>
+        <li><a href="#" class="active">Notifications <span class="count red">12</span></a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">Analytics</a></li>
+      </ul>
+    </div>
+
+    <div class="side-divider"></div>
+
+    <div class="side-section">
+      <div class="eyebrow">SETTINGS</div>
+      <ul class="nav">
+        <li><a href="#">General</a></li>
+        <li><a href="#">MCP Servers</a></li>
+        <li><a href="#">Admin</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="#">Roles</a></li>
+      </ul>
+    </div>
+
+    <div class="side-user">
+      <div class="avatar">VN</div>
+      <div>
+        <div class="user-name">Viet Nguyen</div>
+        <div class="user-role">Supervisor</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== Main ========== -->
+  <main>
+    <div class="topbar">
+      <div class="title-wrap">
+        <div class="crumb">Main  ›  <b>Notifications</b></div>
+        <h1>Notifications Center</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="pill ok"><span class="led"></span>System Online</span>
+      <button class="icon-btn" title="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge">12</span></button>
+      <button class="icon-btn" title="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
+      <button class="btn ghost"><svg class="i"><use href="#i-check"/></svg>Mark all read</button>
+    </div>
+
+    <div class="content">
+
+      <!-- KPIs -->
+      <div class="kpis">
+        <div class="kpi blue">
+          <div class="glyph"><svg class="i"><use href="#i-bell"/></svg></div>
+          <div class="label">Total (last 24h)</div>
+          <div class="num">247</div>
+          <div class="delta">↑ 12%</div>
+        </div>
+        <div class="kpi red">
+          <div class="glyph"><svg class="i"><use href="#i-alert"/></svg></div>
+          <div class="label">Critical</div>
+          <div class="num">3</div>
+          <div class="delta">↑ 2 new</div>
+        </div>
+        <div class="kpi amber">
+          <div class="glyph"><svg class="i"><use href="#i-bell"/></svg></div>
+          <div class="label">Unread</div>
+          <div class="num">12</div>
+          <div class="delta">8 warnings</div>
+        </div>
+        <div class="kpi green">
+          <div class="glyph"><svg class="i"><use href="#i-check"/></svg></div>
+          <div class="label">Acknowledged</div>
+          <div class="num">94%</div>
+          <div class="delta">↑ 4%</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="field search">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input placeholder="Search notifications, server IDs, error codes…"/>
+        </div>
+        <div class="field"><svg class="i"><use href="#i-server"/></svg>Server: All <span class="caret">▾</span></div>
+        <div class="field">Severity: All <span class="caret">▾</span></div>
+        <div class="field">Last 24 hours <span class="caret">▾</span></div>
+        <div class="field">Type: All <span class="caret">▾</span></div>
+        <div class="spacer"></div>
+        <span class="count-lbl">Showing 12 of 247</span>
+      </div>
+
+      <!-- Grid: list + rail -->
+      <div class="grid">
+
+        <!-- ========== List ========== -->
+        <section class="card" id="list">
+          <div class="card-head">
+            <div class="tabs" id="tabs">
+              <button class="tab active" data-tab="all">All <span class="c">247</span></button>
+              <button class="tab" data-tab="unread">Unread <span class="c">12</span></button>
+              <button class="tab" data-tab="critical">Critical <span class="c">3</span></button>
+              <button class="tab" data-tab="mentions">Mentions <span class="c">4</span></button>
+              <button class="tab" data-tab="resolved">Resolved <span class="c">89</span></button>
+            </div>
+            <div style="flex:1"></div>
+            <button class="row-btn"><svg class="i"><use href="#i-filter"/></svg>Group by server</button>
+          </div>
+
+          <div class="rows">
+
+            <!-- ===== Today ===== -->
+            <div class="day-sep">TODAY · APR 21 <span class="count">· 8 events</span></div>
+
+            <div class="row unread" data-sev="critical">
+              <div class="unread-dot"></div>
+              <div class="sev critical"><svg class="i" style="width:16px;height:16px"><use href="#i-alert"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag critical">Critical</span>
+                  <span class="server-pill">mcp-bridge-03</span>
+                  <span class="title">Health check failing — 503 responses for 4m32s</span>
+                </div>
+                <div class="desc">Upstream <code>/healthz</code> returned 503 on 14 of the last 15 probes. Auto-failover to <code>mcp-bridge-04</code> triggered at 14:28 UTC+7. Queued tasks redistributed.</div>
+                <div class="meta">
+                  <span>2 min ago · 14:30</span><span class="dot"></span>
+                  <span>Triggered by <b style="color:var(--text-3)">Health Monitor</b></span><span class="dot"></span>
+                  <span>Affects <b style="color:var(--text-3)">12 running processes</b></span><span class="dot"></span>
+                  <span>Rule <code>SRV-HEALTH-001</code></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn ack"><svg class="i"><use href="#i-check"/></svg>Acknowledge</button>
+                <button class="row-btn"><svg class="i"><use href="#i-eye"/></svg>View logs</button>
+                <button class="row-btn icon" title="More"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row unread" data-sev="critical">
+              <div class="unread-dot"></div>
+              <div class="sev critical"><svg class="i" style="width:16px;height:16px"><use href="#i-x-circle"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag critical">Critical</span>
+                  <span class="server-pill">queue-worker-02</span>
+                  <span class="title">Dead letter queue exceeded threshold (148 / 100)</span>
+                </div>
+                <div class="desc">Messages are failing after 3 retries and piling up. Most recent failures reference <code>TimeoutError: upstream=mcp-bridge-03</code>, likely correlated with the health incident above.</div>
+                <div class="meta">
+                  <span>6 min ago · 14:26</span><span class="dot"></span>
+                  <span>Severity ↑ from Warning at 14:22</span><span class="dot"></span>
+                  <span>Linked incident <code>INC-2026-0418</code></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn ack"><svg class="i"><use href="#i-check"/></svg>Acknowledge</button>
+                <button class="row-btn">Drain DLQ</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row unread" data-sev="warning">
+              <div class="unread-dot"></div>
+              <div class="sev warning"><svg class="i" style="width:16px;height:16px"><use href="#i-alert"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag warning">Warning</span>
+                  <span class="server-pill">api-gateway-01</span>
+                  <span class="title">CPU sustained above 85% for 10 minutes</span>
+                </div>
+                <div class="desc">Average 88.4% over the last 10m (peak 94%). Memory stable at 61%. No autoscale triggered — current policy requires 90% for 5m.</div>
+                <div class="meta">
+                  <span>14 min ago · 14:18</span><span class="dot"></span>
+                  <span>Region <b style="color:var(--text-3)">ap-southeast-1</b></span><span class="dot"></span>
+                  <span class="spark" title="10m trend">
+                    <i style="height:40%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:75%"></i><i style="height:88%"></i><i style="height:82%"></i><i style="height:94%"></i>
+                  </span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn ack"><svg class="i"><use href="#i-check"/></svg>Acknowledge</button>
+                <button class="row-btn">Scale up</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row unread" data-sev="deploy">
+              <div class="unread-dot"></div>
+              <div class="sev deploy"><svg class="i" style="width:16px;height:16px"><use href="#i-rocket"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag deploy">Deploy</span>
+                  <span class="server-pill">task-runner-01..04</span>
+                  <span class="title">Deployment <code>v2.14.0</code> rolled out to 4 / 4 instances</span>
+                </div>
+                <div class="desc">Rolling update completed in 3m 42s. Build <code>#4821</code> by <b style="color:var(--text-3)">Anh Tran</b>. Zero failed health checks during cutover.</div>
+                <div class="meta">
+                  <span>27 min ago · 14:05</span><span class="dot"></span>
+                  <span>Pipeline <code>mcp-runner/release</code></span><span class="dot"></span>
+                  <a href="#" style="color:var(--brand)">View changelog →</a>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn ack"><svg class="i"><use href="#i-check"/></svg>Acknowledge</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row unread" data-sev="warning">
+              <div class="unread-dot"></div>
+              <div class="sev warning"><svg class="i" style="width:16px;height:16px"><use href="#i-alert"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag warning">Warning</span>
+                  <span class="server-pill">mcp-bridge-01</span>
+                  <span class="title">TLS certificate expires in 7 days</span>
+                </div>
+                <div class="desc">Certificate <code>CN=mcp-bridge-01.dso.internal</code> expires <b style="color:var(--text-3)">Apr 28, 2026</b>. Auto-renewal is disabled for this host; manual rotation required.</div>
+                <div class="meta">
+                  <span>1h ago · 13:32</span><span class="dot"></span>
+                  <span>Issuer <b style="color:var(--text-3)">DSO Internal CA</b></span><span class="dot"></span>
+                  <span>Rule <code>TLS-EXPIRY-7D</code></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn ack"><svg class="i"><use href="#i-check"/></svg>Acknowledge</button>
+                <button class="row-btn">Rotate cert</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row unread" data-sev="info">
+              <div class="unread-dot"></div>
+              <div class="sev info"><svg class="i" style="width:16px;height:16px"><use href="#i-thread"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag info">Mention</span>
+                  <span class="server-pill">—</span>
+                  <span class="title"><b style="color:var(--text)">Anh Tran</b> mentioned you in incident <code>INC-2026-0418</code></span>
+                </div>
+                <div class="desc">"<span style="color:var(--text-3)">@Viet can you confirm the failover completed cleanly on bridge-03? Logs look fine on my end but the task queue still shows stale workers.</span>"</div>
+                <div class="meta">
+                  <span>1h ago · 13:24</span><span class="dot"></span>
+                  <span>3 replies in thread</span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn ack"><svg class="i"><use href="#i-thread"/></svg>Reply</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row" data-sev="success">
+              <div class="unread-dot"></div>
+              <div class="sev success"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag success">Resolved</span>
+                  <span class="server-pill">queue-worker-02</span>
+                  <span class="title">Queue backlog cleared — 0 pending messages</span>
+                </div>
+                <div class="desc">Backlog of 4,218 messages drained in 9m 14s after worker count was doubled automatically by autoscaler.</div>
+                <div class="meta">
+                  <span>2h ago · 12:48</span><span class="dot"></span>
+                  <span>Auto-resolved by system</span><span class="dot"></span>
+                  <span>Originally alerted 12:21</span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row" data-sev="info">
+              <div class="unread-dot"></div>
+              <div class="sev info"><svg class="i" style="width:16px;height:16px"><use href="#i-info"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag info">Info</span>
+                  <span class="server-pill">analytics-01</span>
+                  <span class="title">Scheduled maintenance window begins in 2h 15m</span>
+                </div>
+                <div class="desc">Read-replica failover maintenance <code>MW-2026-0421-A</code> scheduled 17:00–17:45 UTC+7. Expect up to 90s of elevated query latency.</div>
+                <div class="meta">
+                  <span>3h ago · 11:30</span><span class="dot"></span>
+                  <span>Owner <b style="color:var(--text-3)">Platform SRE</b></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn">Details</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <!-- ===== Yesterday ===== -->
+            <div class="day-sep">YESTERDAY · APR 20 <span class="count">· 4 events</span></div>
+
+            <div class="row" data-sev="error">
+              <div class="unread-dot"></div>
+              <div class="sev error"><svg class="i" style="width:16px;height:16px"><use href="#i-x-circle"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag error">Error</span>
+                  <span class="server-pill">task-runner-03</span>
+                  <span class="title">12 tasks failed with <code>ENOSPC</code> — disk at 97%</span>
+                </div>
+                <div class="desc">Disk usage on <code>/var/lib/mcp/runner</code> reached 97% before cleanup job freed 18GB. Tasks <code>PROC-2793..2804</code> marked failed.</div>
+                <div class="meta">
+                  <span>Yesterday · 22:11</span><span class="dot"></span>
+                  <span>Acknowledged by <b style="color:var(--text-3)">Minh Le</b></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn">Retry failed</button>
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row" data-sev="warning">
+              <div class="unread-dot"></div>
+              <div class="sev warning"><svg class="i" style="width:16px;height:16px"><use href="#i-alert"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag warning">Warning</span>
+                  <span class="server-pill">api-gateway-02</span>
+                  <span class="title">Rate-limit threshold breached by <code>tenant-alpha</code></span>
+                </div>
+                <div class="desc">1,842 requests in 60s against limit of 1,500. 342 requests returned HTTP 429. Client <code>alpha-webhook-prod</code>.</div>
+                <div class="meta">
+                  <span>Yesterday · 18:07</span><span class="dot"></span>
+                  <span>Duration <b style="color:var(--text-3)">3m 12s</b></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row" data-sev="deploy">
+              <div class="unread-dot"></div>
+              <div class="sev deploy"><svg class="i" style="width:16px;height:16px"><use href="#i-rocket"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag deploy">Deploy</span>
+                  <span class="server-pill">api-gateway-01..02</span>
+                  <span class="title">Config change <code>rate-limits.v12</code> applied</span>
+                </div>
+                <div class="desc">Applied by <b style="color:var(--text-3)">Sarah Kim</b> via runbook <code>RB-GW-014</code>. Change window 17:40–17:43.</div>
+                <div class="meta">
+                  <span>Yesterday · 17:43</span><span class="dot"></span>
+                  <a href="#" style="color:var(--brand)">View diff →</a>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="row" data-sev="success">
+              <div class="unread-dot"></div>
+              <div class="sev success"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg></div>
+              <div class="body">
+                <div class="top-line">
+                  <span class="sev-tag success">Resolved</span>
+                  <span class="server-pill">mcp-bridge-02</span>
+                  <span class="title">Connection pool saturation cleared</span>
+                </div>
+                <div class="desc">Pool utilization returned to 42% (from peak 98%). Added 24 connections to the pool; no code change required.</div>
+                <div class="meta">
+                  <span>Yesterday · 10:22</span><span class="dot"></span>
+                  <span>Duration <b style="color:var(--text-3)">47 min</b></span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="row-btn icon"><svg class="i"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="list-foot">
+            <span class="count-lbl">12 of 247 · loaded in 41ms</span>
+            <div class="page">
+              <button class="page-btn" title="Prev">‹</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">…</button>
+              <button class="page-btn">21</button>
+              <button class="page-btn" title="Next">›</button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /grid -->
+    </div><!-- /content -->
+  </main>
+</div>
+
+<script>
+  // Tabs
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.row').forEach(row => {
+      const sev = row.dataset.sev;
+      const unread = row.classList.contains('unread');
+      let show = true;
+      if (tab === 'unread') show = unread;
+      else if (tab === 'critical') show = sev === 'critical';
+      else if (tab === 'mentions') show = row.querySelector('.sev-tag.info')?.textContent === 'Mention';
+      else if (tab === 'resolved') show = sev === 'success';
+      row.style.display = show ? '' : 'none';
+    });
+    // Hide day-sep if its day has no visible rows
+    document.querySelectorAll('.day-sep').forEach(sep => {
+      let next = sep.nextElementSibling;
+      let anyVisible = false;
+      while (next && !next.classList.contains('day-sep')) {
+        if (next.style.display !== 'none') { anyVisible = true; break; }
+        next = next.nextElementSibling;
+      }
+      sep.style.display = anyVisible ? '' : 'none';
+    });
+  });
+
+  // Acknowledge/dismiss: mark row as read (remove unread state)
+  document.querySelectorAll('.row .row-btn.ack').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = btn.closest('.row');
+      row.classList.remove('unread');
+    });
+  });
+
+  // Toggle switches
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => t.classList.toggle('on'));
+  });
+
+  // Mark all read (topbar)
+  document.querySelectorAll('.btn.ghost').forEach(b => {
+    if (b.textContent.trim().startsWith('Mark all read')) {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.row.unread').forEach(r => r.classList.remove('unread'));
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

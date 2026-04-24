@@ -1,0 +1,289 @@
+/* ── Root ── */
+.root { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Page header ── */
+.pageHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.breadcrumb { font-size: 10px; color: var(--color-text-muted); margin-bottom: 4px; }
+.pageTitle  { font-size: 17px; font-weight: 700; color: var(--color-text-primary); }
+.addBtn {
+  padding: 8px 18px; border-radius: 7px;
+  background: #1658D6; color: #fff;
+  font-size: 11px; font-weight: 600; border: none; cursor: pointer; flex-shrink: 0; margin-top: 6px;
+}
+.addBtn:hover { background: #1246B0; }
+
+/* ── Filter bar ── */
+.filterBar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.searchInput {
+  width: 280px; padding: 7px 12px;
+  border-radius: 7px; border: 1px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text-primary);
+  font-size: 11px;
+}
+.filterSelect {
+  padding: 7px 12px; border-radius: 7px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text-secondary);
+  font-size: 11px; cursor: pointer;
+}
+.totalCount { font-size: 11px; color: var(--color-text-muted); margin-left: auto; }
+
+/* ── Table card ── */
+.tableCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px; overflow: hidden;
+}
+.table { width: 100%; border-collapse: collapse; }
+.table thead tr { background: var(--color-bg); }
+.table th {
+  padding: 10px 16px; text-align: left;
+  font-size: 9px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Rows ── */
+.row { border-bottom: 1px solid #EEF2F7; transition: background 0.1s; }
+.row:last-child { border-bottom: none; }
+.row:hover { background: #F8FBFF; }
+.table td { padding: 0 16px; height: 52px; vertical-align: middle; }
+
+.rowBlocked {
+  background: #FFF8F8 !important;
+  border-left: 3px solid #EF4444;
+}
+.rowBlocked td:first-child { padding-left: 13px; }
+
+.rowSelected { background: #F0F7FF !important; }
+
+/* ── User cell ── */
+.userCell { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.avatarYou { border: 1.5px solid #1658D6; }
+.fullName { font-size: 12px; font-weight: 600; color: var(--color-text-primary); }
+.youTag { font-size: 10px; color: var(--color-text-muted); margin-left: 5px; font-weight: 400; }
+.userCode { font-size: 10px; color: var(--color-text-muted); margin-top: 1px; }
+
+/* ── Email ── */
+.emailCell { font-size: 11px; color: #374151; }
+
+/* ── Role badge ── */
+.roleBadge {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 10px;
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+}
+
+/* ── Status badge ── */
+.statusBadge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 10px;
+  font-size: 10px; font-weight: 500;
+}
+.statusDot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Policy badge ── */
+.policyBadge {
+  display: inline-block;
+  padding: 3px 8px; border-radius: 4px;
+  background: #EEF2F7; color: #64748B;
+  font-size: 10px;
+}
+
+/* ── Login cell ── */
+.loginCell { font-size: 11px; color: #64748B; }
+
+/* ── Action buttons ── */
+.actions { display: flex; align-items: center; gap: 6px; }
+.iconBtn {
+  width: 26px; height: 22px; border-radius: 4px;
+  background: #EEF2F7; border: 1px solid #E2E8F0;
+  font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.iconBtn:hover { background: #E2E8F0; }
+.iconBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.editBtn {
+  padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 500;
+  background: #EEF2F7; border: 1px solid #E2E8F0; color: var(--color-text-primary);
+  cursor: pointer; white-space: nowrap;
+}
+.editBtn:hover { background: #E2E8F0; }
+.editBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.deleteBtn {
+  padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 500;
+  background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626;
+  cursor: pointer; white-space: nowrap;
+}
+.deleteBtn:hover { background: #FEE2E2; }
+.deleteBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+
+.menuWrap { position: relative; }
+.dropdown {
+  position: absolute; right: 0; top: 26px; z-index: 200;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  min-width: 130px; overflow: hidden;
+}
+.dropItem {
+  display: block; width: 100%;
+  padding: 9px 14px; text-align: left;
+  font-size: 12px; color: var(--color-text-primary);
+  background: none; border: none; cursor: pointer;
+}
+.dropItem:hover { background: var(--color-bg); }
+.dropItemDanger { color: #EF4444; }
+.dropItemDanger:hover { background: #FEF2F2; }
+.dropItem:disabled { opacity: 0.4; cursor: not-allowed; }
+.dropItem:disabled:hover { background: none; }
+
+/* flip dropdown upward for last row so it doesn't get clipped by tableCard overflow */
+.table tbody tr:last-child .dropdown {
+  top: auto;
+  bottom: 26px;
+}
+
+.policyBtn {
+  padding: 3px 10px; border-radius: 4px;
+  background: #EBF5FF; color: #1D4ED8;
+  font-size: 10px; border: 1px solid #BFDBFE; cursor: pointer;
+  white-space: nowrap;
+}
+.policyBtn:hover { background: #DBEAFE; }
+.policyBtnActive { background: #1658D6; color: #fff; border-color: #1658D6; }
+.policyBtnActive:hover { background: #1246B0; }
+
+/* state cells */
+.stateCell { text-align: center; padding: 28px; font-size: 13px; color: var(--color-text-muted); }
+
+/* ── Policy Configuration card ── */
+.policyCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px; overflow: hidden;
+}
+.policyCardHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.policyCardTitle { font-size: 12px; font-weight: 700; color: var(--color-text-primary); margin-right: 10px; }
+.policyCardSub { font-size: 10px; color: var(--color-text-muted); }
+.policyCardActions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.applyBtn {
+  padding: 5px 16px; border-radius: 4px;
+  background: #1658D6; color: #fff;
+  font-size: 10px; font-weight: 600; border: none; cursor: pointer;
+}
+.applyBtn:hover { background: #1246B0; }
+.applyBtn:disabled { opacity: .5; cursor: not-allowed; }
+.closeBtn {
+  width: 22px; height: 22px; border-radius: 4px;
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  font-size: 11px; color: var(--color-text-muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.closeBtn:hover { background: var(--color-border); }
+
+.policyLoading { padding: 24px; text-align: center; font-size: 12px; color: var(--color-text-muted); }
+
+.policyBody { padding: 16px 20px; display: flex; flex-direction: column; gap: 0; }
+.policyRow { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 12px 0; }
+.policyDivider { height: 1px; background: #EEF2F7; }
+.policyField { display: flex; align-items: center; gap: 16px; }
+.policyLabel { font-size: 11px; font-weight: 600; color: #374151; min-width: 140px; flex-shrink: 0; }
+.policySelect, .policyInput {
+  flex: 1; padding: 6px 10px; border-radius: 5px;
+  border: 1px solid var(--color-border);
+  background: #F1F5F9; color: var(--color-text-primary);
+  font-size: 11px;
+}
+
+/* Toggle switch */
+.toggle {
+  width: 44px; height: 22px; border-radius: 11px;
+  background: #CBD5E1; border: none; cursor: pointer;
+  position: relative; transition: background 0.2s; flex-shrink: 0;
+}
+.toggleOn { background: #1658D6; }
+.toggleThumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: left 0.2s;
+}
+.toggleOn .toggleThumb { left: 25px; }
+
+/* ── Add User Modal ── */
+.modalOverlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(15, 23, 42, 0.4);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px; width: 540px; max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.modalHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+.modalTitle { font-size: 14px; font-weight: 700; color: var(--color-text-primary); }
+.modalBody { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.modalGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fieldGroup { display: flex; flex-direction: column; gap: 5px; }
+.fieldLabel { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); }
+.modalInput {
+  padding: 8px 12px; border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg); color: var(--color-text-primary);
+  font-size: 12px; width: 100%;
+}
+.modalInput:focus { outline: 2px solid #1658D6; border-color: #1658D6; }
+.modalFooter { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
+.cancelBtn {
+  padding: 8px 18px; border-radius: 7px;
+  background: var(--color-bg); color: var(--color-text-secondary);
+  font-size: 12px; font-weight: 600; border: 1px solid var(--color-border); cursor: pointer;
+}
+.submitBtn {
+  padding: 8px 20px; border-radius: 7px;
+  background: #1658D6; color: #fff;
+  font-size: 12px; font-weight: 600; border: none; cursor: pointer;
+}
+.submitBtn:hover   { background: #1246B0; }
+.submitBtn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── Reset Password modal extras ── */
+.resetSubtitle {
+  font-size: 12px; color: var(--color-text-muted);
+  margin: 0 0 16px; line-height: 1.5;
+}
+.passwordWrap { position: relative; display: flex; align-items: center; }
+.passwordWrap .modalInput { padding-right: 34px; width: 100%; }
+.eyeBtn {
+  position: absolute; right: 8px;
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; line-height: 1; padding: 0;
+  color: var(--color-text-muted);
+}
+.resetError {
+  font-size: 12px; color: #DC2626;
+  margin: -4px 0 8px; padding: 8px 12px;
+  background: #FEF2F2; border: 1px solid #FECACA; border-radius: 6px;
+}

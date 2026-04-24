@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+  <rect width="1280" height="800" fill="#F1F5F9"/>
+
+  <rect x="0" y="0" width="220" height="800" fill="#FFFFFF"/>
+  <rect x="219" y="0" width="1" height="800" fill="#E2E8F0"/>
+  <rect x="0" y="0" width="220" height="64" fill="#F8FAFC"/>
+  <rect x="0" y="63" width="220" height="1" fill="#E2E8F0"/>
+  <rect x="18" y="16" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="37" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="31" font-size="13" font-weight="700" fill="#1E40AF">DSO</text>
+  <text x="58" y="46" font-size="10" fill="#94A3B8" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="86" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">MAIN</text>
+  <rect x="10" y="94" width="200" height="28" rx="5" fill="#1658D6" opacity="0.1"/>
+  <rect x="10" y="94" width="3" height="28" rx="1.5" fill="#1658D6"/>
+  <text x="34" y="113" font-size="12" font-weight="600" fill="#1D4ED8">Dashboard</text>
+  <text x="34" y="138" font-size="12" fill="#64748B">Task Queue</text>
+  <rect x="146" y="126" width="28" height="16" rx="8" fill="#1658D6" opacity="0.15"/>
+  <text x="153" y="138" font-size="9" font-weight="600" fill="#3B82F6">59</text>
+  <text x="34" y="162" font-size="12" fill="#64748B">Process Monitor</text>
+  <text x="34" y="186" font-size="12" fill="#64748B">Agents</text>
+  <text x="34" y="210" font-size="12" fill="#64748B">Analytics</text>
+  <rect x="14" y="222" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="240" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SETTINGS</text>
+  <text x="34" y="259" font-size="12" fill="#64748B">General</text>
+  <text x="34" y="282" font-size="12" fill="#64748B">MCP Servers</text>
+  <text x="34" y="305" font-size="12" fill="#64748B">Admin</text>
+  <text x="34" y="328" font-size="12" fill="#64748B">Users</text>
+  <text x="34" y="351" font-size="12" fill="#64748B">Roles</text>
+  <rect x="14" y="364" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="382" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="397" r="4" fill="#10B981"/>
+  <text x="40" y="401" font-size="11" fill="#047857">API Gateway</text>
+  <text x="180" y="401" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="416" r="4" fill="#10B981"/>
+  <text x="40" y="420" font-size="11" fill="#047857">Task Runner</text>
+  <text x="180" y="420" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="435" r="4" fill="#F59E0B"/>
+  <text x="40" y="439" font-size="11" fill="#92400E">Queue Worker</text>
+  <text x="180" y="439" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="454" r="4" fill="#10B981"/>
+  <text x="40" y="458" font-size="11" fill="#047857">MCP Bridge</text>
+  <text x="180" y="458" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="748" width="220" height="52" fill="#F8FAFC"/>
+  <rect x="0" y="748" width="220" height="1" fill="#E2E8F0"/>
+  <circle cx="38" cy="774" r="16" fill="#DBEAFE"/>
+  <circle cx="38" cy="774" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="779" font-size="11" font-weight="700" fill="#1D4ED8">VN</text>
+  <text x="62" y="770" font-size="12" font-weight="600" fill="#1E293B">Viet Nguyen</text>
+  <text x="62" y="784" font-size="10" fill="#94A3B8">Supervisor</text>
+
+  <rect x="220" y="0" width="1060" height="60" fill="#F8FAFC"/>
+  <rect x="220" y="59" width="1060" height="1" fill="#E2E8F0"/>
+  <text x="244" y="22" font-size="10" fill="#94A3B8">Overview  ›  Dashboard</text>
+  <text x="244" y="44" font-size="17" font-weight="700" fill="#1E293B">Control Center</text>
+  <text x="470" y="34" font-size="11" fill="#94A3B8">Sat, Apr 18, 2026  ·  14:32 UTC+7</text>
+  <rect x="810" y="19" width="110" height="22" rx="11" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1"/>
+  <circle cx="825" cy="30" r="4" fill="#10B981"/>
+  <text x="833" y="34" font-size="10" font-weight="500" fill="#10B981">System Online</text>
+  <rect x="940" y="16" width="30" height="28" rx="6" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="948" y="35" font-size="14" fill="#94A3B8">🔔</text>
+  <circle cx="966" cy="20" r="5" fill="#EF4444"/>
+  <text x="963" y="24" font-size="7" font-weight="700" fill="white">3</text>
+  <rect x="982" y="16" width="30" height="28" rx="6" fill="#EEF2F7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="990" y="34" font-size="13" fill="#94A3B8">↻</text>
+  <rect x="1024" y="14" width="110" height="32" rx="7" fill="#1658D6"/>
+  <text x="1052" y="35" font-size="12" font-weight="600" fill="white">＋  New Task</text>
+
+  <rect x="240" y="72" width="1020" height="74" rx="12" fill="url(#wg)"/>
+  <defs>
+    <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1658D6"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="240" y="72" width="1020" height="74" rx="12" fill="url(#wg)"/>
+  <circle cx="1190" cy="72" r="60" fill="#FFFFFF" opacity="0.05"/>
+  <circle cx="1220" cy="130" r="40" fill="#FFFFFF" opacity="0.05"/>
+  <circle cx="260" cy="110" r="30" fill="#FFFFFF" opacity="0.04"/>
+  <text x="270" y="102" font-size="18" font-weight="700" fill="#FFFFFF">Good afternoon, Viet 👋</text>
+  <text x="270" y="126" font-size="12" fill="#BFDBFE">Here's what's on your plate today — Saturday, April 18, 2026</text>
+  <rect x="970" y="88" width="172" height="38" rx="10" fill="#FFFFFF" opacity="0.12"/>
+  <text x="982" y="106" font-size="9" font-weight="600" fill="#BFDBFE" letter-spacing="0.6">CURRENT SPRINT</text>
+  <text x="982" y="122" font-size="12" font-weight="700" fill="#FFFFFF">MCP Alpha Sprint 3</text>
+
+  <rect x="240" y="158" width="240" height="72" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="256" y="174" width="30" height="30" rx="8" fill="#1658D6" opacity="0.15"/>
+  <text x="271" y="195" font-size="14" text-anchor="middle" fill="#1658D6">○</text>
+  <text x="296" y="186" font-size="11" fill="#64748B">Open</text>
+  <text x="296" y="211" font-size="24" font-weight="800" fill="#1658D6">12</text>
+  <text x="464" y="186" font-size="9" fill="#1658D6" text-anchor="end">Jira</text>
+  <rect x="493" y="158" width="240" height="72" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <rect x="509" y="174" width="30" height="30" rx="8" fill="#F59E0B" opacity="0.15"/>
+  <text x="524" y="195" font-size="14" text-anchor="middle" fill="#F59E0B">⟳</text>
+  <text x="549" y="186" font-size="11" fill="#64748B">In Progress</text>
+  <text x="549" y="211" font-size="24" font-weight="800" fill="#F59E0B">5</text>
+  <text x="717" y="186" font-size="9" fill="#F59E0B" text-anchor="end">Jira</text>
+  <rect x="746" y="158" width="240" height="72" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="762" y="174" width="30" height="30" rx="8" fill="#EF4444" opacity="0.15"/>
+  <text x="777" y="195" font-size="14" text-anchor="middle" fill="#EF4444">⊘</text>
+  <text x="802" y="186" font-size="11" fill="#64748B">Blocked</text>
+  <text x="802" y="211" font-size="24" font-weight="800" fill="#EF4444">2</text>
+  <text x="970" y="186" font-size="9" fill="#EF4444" text-anchor="end">Jira</text>
+  <rect x="999" y="158" width="240" height="72" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="1015" y="174" width="30" height="30" rx="8" fill="#10B981" opacity="0.15"/>
+  <text x="1030" y="195" font-size="14" text-anchor="middle" fill="#10B981">✓</text>
+  <text x="1055" y="186" font-size="11" fill="#64748B">Done</text>
+  <text x="1055" y="211" font-size="24" font-weight="800" fill="#10B981">8</text>
+  <text x="1223" y="186" font-size="9" fill="#10B981" text-anchor="end">Jira</text>
+
+  <rect x="240" y="244" width="608" height="496" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="240" y="244" width="608" height="42" rx="10" fill="#F8FAFC"/>
+  <rect x="240" y="270" width="608" height="16" fill="#F8FAFC"/>
+  <rect x="240" y="286" width="608" height="1" fill="#E2E8F0"/>
+  <text x="256" y="270" font-size="13" font-weight="700" fill="#1E293B">My Jira Tasks</text>
+  <rect x="751" y="252" width="77" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="789" y="267" font-size="9" fill="#64748B" text-anchor="middle">Blocked  1</text>
+  <rect x="684" y="252" width="63" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="715" y="267" font-size="9" fill="#64748B" text-anchor="middle">To Do  4</text>
+  <rect x="575" y="252" width="105" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="627" y="267" font-size="9" fill="#64748B" text-anchor="middle">In Progress  3</text>
+  <rect x="522" y="252" width="49" height="22" rx="11" fill="#1658D6"/>
+  <text x="546" y="267" font-size="9" font-weight="600" fill="#FFFFFF" text-anchor="middle">All  7</text>
+  <rect x="241" y="288" width="606" height="60" fill="#FAFBFC"/>
+  <rect x="241" y="347" width="606" height="1" fill="#F1F5F9"/>
+  <rect x="256" y="298" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="311" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1042</text>
+  <text x="336" y="310" font-size="11" font-weight="500" fill="#1E293B">Set up CI pipeline for MCP controller</text>
+  <circle cx="336" cy="328" r="4" fill="#EF4444"/>
+  <text x="346" y="332" font-size="9" fill="#EF4444">High</text>
+  <text x="416" y="332" font-size="9" fill="#94A3B8">Sprint 3</text>
+  <text x="496" y="332" font-size="9" fill="#64748B">Due Apr 20</text>
+  <rect x="742" y="304" width="88" height="20" rx="10" fill="#FFFBEB"/>
+  <text x="786" y="318" font-size="9" font-weight="600" fill="#F59E0B" text-anchor="middle">In Progress</text>
+  <text x="836" y="320" font-size="12" fill="#CBD5E0">›</text>
+  <rect x="241" y="348" width="606" height="60" fill="#FFFFFF"/>
+  <rect x="241" y="407" width="606" height="1" fill="#F1F5F9"/>
+  <rect x="256" y="358" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="371" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1038</text>
+  <text x="336" y="370" font-size="11" font-weight="500" fill="#1E293B">Implement user authentication flow</text>
+  <circle cx="336" cy="388" r="4" fill="#EF4444"/>
+  <text x="346" y="392" font-size="9" fill="#EF4444">High</text>
+  <text x="416" y="392" font-size="9" fill="#94A3B8">Sprint 3</text>
+  <text x="496" y="392" font-size="9" fill="#EF4444">Due Apr 19</text>
+  <rect x="742" y="364" width="88" height="20" rx="10" fill="#EDE9FE"/>
+  <text x="786" y="378" font-size="9" font-weight="600" fill="#8B5CF6" text-anchor="middle">In Review</text>
+  <text x="836" y="380" font-size="12" fill="#CBD5E0">›</text>
+  <rect x="241" y="408" width="606" height="60" fill="#FAFBFC"/>
+  <rect x="241" y="467" width="606" height="1" fill="#F1F5F9"/>
+  <rect x="256" y="418" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="431" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1035</text>
+  <text x="336" y="430" font-size="11" font-weight="500" fill="#1E293B">Dashboard Jira integration UI</text>
+  <circle cx="336" cy="448" r="4" fill="#F59E0B"/>
+  <text x="346" y="452" font-size="9" fill="#F59E0B">Medium</text>
+  <text x="416" y="452" font-size="9" fill="#94A3B8">Sprint 3</text>
+  <text x="496" y="452" font-size="9" fill="#64748B">Due Apr 22</text>
+  <rect x="742" y="424" width="88" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="786" y="438" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">To Do</text>
+  <text x="836" y="440" font-size="12" fill="#CBD5E0">›</text>
+  <rect x="241" y="468" width="606" height="60" fill="#FFFFFF"/>
+  <rect x="241" y="527" width="606" height="1" fill="#F1F5F9"/>
+  <rect x="256" y="478" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="491" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1031</text>
+  <text x="336" y="490" font-size="11" font-weight="500" fill="#9CA3AF">Role permission matrix UI</text>
+  <circle cx="336" cy="508" r="4" fill="#F59E0B"/>
+  <text x="346" y="512" font-size="9" fill="#F59E0B">Medium</text>
+  <text x="416" y="512" font-size="9" fill="#94A3B8">Sprint 3</text>
+  <text x="496" y="512" font-size="9" fill="#64748B">Due Apr 16</text>
+  <rect x="742" y="484" width="88" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="786" y="498" font-size="9" font-weight="600" fill="#10B981" text-anchor="middle">Done</text>
+  <text x="836" y="500" font-size="12" fill="#CBD5E0">›</text>
+  <rect x="241" y="528" width="606" height="60" fill="#FAFBFC"/>
+  <rect x="241" y="587" width="606" height="1" fill="#F1F5F9"/>
+  <rect x="256" y="538" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="551" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1024</text>
+  <text x="336" y="550" font-size="11" font-weight="500" fill="#1E293B">Write unit tests for task runner</text>
+  <circle cx="336" cy="568" r="4" fill="#F59E0B"/>
+  <text x="346" y="572" font-size="9" fill="#F59E0B">Medium</text>
+  <text x="416" y="572" font-size="9" fill="#94A3B8">Sprint 3</text>
+  <text x="496" y="572" font-size="9" fill="#64748B">Due Apr 21</text>
+  <rect x="742" y="544" width="88" height="20" rx="10" fill="#FFFBEB"/>
+  <text x="786" y="558" font-size="9" font-weight="600" fill="#F59E0B" text-anchor="middle">In Progress</text>
+  <text x="836" y="560" font-size="12" fill="#CBD5E0">›</text>
+  <rect x="241" y="588" width="606" height="60" fill="#FFFFFF"/>
+  <rect x="241" y="647" width="606" height="1" fill="#F1F5F9"/>
+  <rect x="256" y="598" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="611" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1019</text>
+  <text x="336" y="610" font-size="11" font-weight="500" fill="#1E293B">Fix session timeout bug on reconnect</text>
+  <circle cx="336" cy="628" r="4" fill="#EF4444"/>
+  <text x="346" y="632" font-size="9" fill="#EF4444">High</text>
+  <text x="416" y="632" font-size="9" fill="#94A3B8">Sprint 3</text>
+  <text x="496" y="632" font-size="9" fill="#EF4444">Due Apr 18</text>
+  <rect x="742" y="604" width="88" height="20" rx="10" fill="#FEF2F2"/>
+  <text x="786" y="618" font-size="9" font-weight="600" fill="#EF4444" text-anchor="middle">Blocked</text>
+  <text x="836" y="620" font-size="12" fill="#CBD5E0">›</text>
+  <rect x="241" y="648" width="606" height="60" fill="#FAFBFC"/>
+  <rect x="256" y="658" width="70" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="291" y="671" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">DSO-1028</text>
+  <text x="336" y="670" font-size="11" font-weight="500" fill="#1E293B">MCP server connection pooling</text>
+  <circle cx="336" cy="688" r="4" fill="#94A3B8"/>
+  <text x="346" y="692" font-size="9" fill="#94A3B8">Low</text>
+  <text x="416" y="692" font-size="9" fill="#94A3B8">Sprint 4</text>
+  <text x="496" y="692" font-size="9" fill="#64748B">Due Apr 28</text>
+  <rect x="742" y="664" width="88" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="786" y="678" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">To Do</text>
+  <text x="836" y="680" font-size="12" fill="#CBD5E0">›</text>
+  <text x="544" y="722" font-size="11" fill="#1658D6" text-anchor="middle">View all in Jira  →</text>
+
+  <rect x="860" y="244" width="400" height="190" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="860" y="244" width="400" height="42" rx="10" fill="#F8FAFC"/>
+  <rect x="860" y="270" width="400" height="16" fill="#F8FAFC"/>
+  <rect x="860" y="286" width="400" height="1" fill="#E2E8F0"/>
+  <text x="876" y="270" font-size="13" font-weight="700" fill="#1E293B">Sprint Overview</text>
+  <rect x="1180" y="254" width="64" height="22" rx="11" fill="#ECFDF5"/>
+  <text x="1212" y="269" font-size="9" font-weight="600" fill="#065F46" text-anchor="middle">Active</text>
+  <text x="876" y="308" font-size="14" font-weight="700" fill="#1E293B">MCP Alpha Sprint 3</text>
+  <text x="876" y="326" font-size="10" fill="#94A3B8">Apr 12 – Apr 25, 2026  ·  7 days remaining</text>
+  <circle cx="1206" cy="354" r="36" fill="none" stroke="#E2E8F0" stroke-width="8"/>
+  <circle cx="1206" cy="354" r="36" fill="none" stroke="#1658D6" stroke-width="8"
+    stroke-dasharray="152 226" stroke-linecap="round" transform="rotate(-90 1206 354)"/>
+  <text x="1206" y="359" font-size="13" font-weight="800" fill="#1658D6" text-anchor="middle">68%</text>
+  <text x="876" y="344" font-size="10" font-weight="600" fill="#374151">Stories</text>
+  <text x="876" y="364" font-size="18" font-weight="800" fill="#10B981">17</text>
+  <text x="876" y="380" font-size="9" fill="#94A3B8">Done</text>
+  <text x="950" y="364" font-size="18" font-weight="800" fill="#F59E0B">5</text>
+  <text x="950" y="380" font-size="9" fill="#94A3B8">In Prog</text>
+  <text x="1024" y="364" font-size="18" font-weight="800" fill="#64748B">3</text>
+  <text x="1024" y="380" font-size="9" fill="#94A3B8">To Do</text>
+  <rect x="876" y="396" width="368" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="876" y="396" width="250" height="8" rx="4" fill="#1658D6"/>
+  <text x="876" y="420" font-size="9" fill="#94A3B8">17 of 25 story points completed</text>
+
+  <rect x="860" y="446" width="400" height="294" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="860" y="446" width="400" height="42" rx="10" fill="#F8FAFC"/>
+  <rect x="860" y="472" width="400" height="16" fill="#F8FAFC"/>
+  <rect x="860" y="488" width="400" height="1" fill="#E2E8F0"/>
+  <text x="876" y="472" font-size="13" font-weight="700" fill="#1E293B">Recent Activity</text>
+  <text x="1244" y="472" font-size="10" fill="#1658D6" text-anchor="end">View all</text>
+  <circle cx="886" cy="514" r="14" fill="#1658D6" opacity="0.15"/>
+  <circle cx="886" cy="514" r="14" fill="none" stroke="#1658D6" stroke-width="1.2"/>
+  <text x="886" y="519" font-size="9" font-weight="700" fill="#1658D6" text-anchor="middle">VN</text>
+  <rect x="885" cy="528" width="2" y="528" height="20" fill="#E2E8F0"/>
+  <text x="908" y="511" font-size="11" font-weight="500" fill="#1E293B">You moved DSO-1042 to In Progress</text>
+  <text x="908" y="526" font-size="9" fill="#94A3B8">2h ago</text>
+  <rect x="861" y="538" width="398" height="1" fill="#F8FAFC"/>
+  <circle cx="886" cy="558" r="14" fill="#8B5CF6" opacity="0.15"/>
+  <circle cx="886" cy="558" r="14" fill="none" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="886" y="563" font-size="9" font-weight="700" fill="#8B5CF6" text-anchor="middle">AT</text>
+  <rect x="885" cy="572" width="2" y="572" height="20" fill="#E2E8F0"/>
+  <text x="908" y="555" font-size="11" font-weight="500" fill="#1E293B">Anh Tran commented on DSO-1038</text>
+  <text x="908" y="570" font-size="9" fill="#94A3B8">3h ago</text>
+  <rect x="861" y="582" width="398" height="1" fill="#F8FAFC"/>
+  <circle cx="886" cy="602" r="14" fill="#10B981" opacity="0.15"/>
+  <circle cx="886" cy="602" r="14" fill="none" stroke="#10B981" stroke-width="1.2"/>
+  <text x="886" y="607" font-size="9" font-weight="700" fill="#10B981" text-anchor="middle">VN</text>
+  <rect x="885" cy="616" width="2" y="616" height="20" fill="#E2E8F0"/>
+  <text x="908" y="599" font-size="11" font-weight="500" fill="#1E293B">DSO-1031 marked as Done</text>
+  <text x="908" y="614" font-size="9" fill="#94A3B8">5h ago</text>
+  <rect x="861" y="626" width="398" height="1" fill="#F8FAFC"/>
+  <circle cx="886" cy="646" r="14" fill="#EF4444" opacity="0.15"/>
+  <circle cx="886" cy="646" r="14" fill="none" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="886" y="651" font-size="9" font-weight="700" fill="#EF4444" text-anchor="middle">ML</text>
+  <rect x="885" cy="660" width="2" y="660" height="20" fill="#E2E8F0"/>
+  <text x="908" y="643" font-size="11" font-weight="500" fill="#1E293B">Minh Le flagged DSO-1019 as Blocked</text>
+  <text x="908" y="658" font-size="9" fill="#94A3B8">Yesterday</text>
+  <rect x="861" y="670" width="398" height="1" fill="#F8FAFC"/>
+  <circle cx="886" cy="690" r="14" fill="#F59E0B" opacity="0.15"/>
+  <circle cx="886" cy="690" r="14" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="886" y="695" font-size="9" font-weight="700" fill="#F59E0B" text-anchor="middle">SK</text>
+  <rect x="885" cy="704" width="2" y="704" height="20" fill="#E2E8F0"/>
+  <text x="908" y="687" font-size="11" font-weight="500" fill="#1E293B">Sarah Kim updated DSO-1035 description</text>
+  <text x="908" y="702" font-size="9" fill="#94A3B8">Yesterday</text>
+  <rect x="861" y="714" width="398" height="1" fill="#F8FAFC"/>
+
+</svg>

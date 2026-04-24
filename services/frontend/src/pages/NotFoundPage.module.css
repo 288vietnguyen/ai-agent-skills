@@ -1,0 +1,43 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 16px;
+}
+
+.code {
+  font-size: 80px;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+  opacity: 0.15;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.homeBtn {
+  margin-top: 8px;
+  padding: 10px 24px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: opacity 0.15s;
+}
+
+.homeBtn:hover {
+  opacity: 0.88;
+}

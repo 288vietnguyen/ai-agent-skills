@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840"
+  viewBox="0 0 1280 840"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+
+  <rect width="1280" height="840" fill="#EDF2F7"/>
+
+  <text x="20" y="26" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.8">SETTINGS — ROLES</text>
+
+  <rect x="0" y="36" width="1280" height="800" fill="#F1F5F9"/>
+
+  <rect x="0" y="36" width="220" height="800" fill="#FFFFFF"/>
+  <rect x="219" y="36" width="1" height="800" fill="#E2E8F0"/>
+  <rect x="0" y="36" width="220" height="64" fill="#F8FAFC"/>
+  <rect x="0" y="99" width="220" height="1" fill="#E2E8F0"/>
+  <rect x="18" y="52" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="73" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="67" font-size="13" font-weight="700" fill="#1E40AF">DSO</text>
+  <text x="58" y="82" font-size="10" fill="#94A3B8" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="122" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">MAIN</text>
+  <text x="38" y="141" font-size="12" fill="#64748B">Dashboard</text>
+  <text x="38" y="164" font-size="12" fill="#64748B">Task Queue</text>
+  <text x="38" y="187" font-size="12" fill="#64748B">Process Monitor</text>
+  <text x="38" y="210" font-size="12" fill="#64748B">Agents</text>
+  <rect x="14" y="222" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="240" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SETTINGS</text>
+  <text x="38" y="259" font-size="12" fill="#64748B">General</text>
+  <text x="38" y="282" font-size="12" fill="#64748B">MCP Servers</text>
+  <rect x="10" y="290" width="200" height="28" rx="5" fill="#EEF2F7"/>
+  <text x="38" y="309" font-size="12" font-weight="600" fill="#374151">Admin</text>
+  <text x="190" y="309" font-size="10" fill="#94A3B8">▾</text>
+  <text x="38" y="330" font-size="11" fill="#64748B">User Control</text>
+  <text x="38" y="352" font-size="12" fill="#64748B">Users</text>
+  <rect x="10" y="360" width="200" height="26" rx="4" fill="#1658D6" opacity="0.1"/>
+  <rect x="10" y="360" width="3" height="26" rx="1.5" fill="#1658D6"/>
+  <text x="38" y="378" font-size="12" font-weight="600" fill="#1D4ED8">Roles</text>
+  <rect x="14" y="394" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="412" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="429" r="4" fill="#10B981"/>
+  <text x="40" y="433" font-size="11" fill="#047857">API Gateway</text>
+  <text x="180" y="433" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="448" r="4" fill="#10B981"/>
+  <text x="40" y="452" font-size="11" fill="#047857">Task Runner</text>
+  <text x="180" y="452" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="467" r="4" fill="#F59E0B"/>
+  <text x="40" y="471" font-size="11" fill="#92400E">Queue Worker</text>
+  <text x="180" y="471" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="486" r="4" fill="#10B981"/>
+  <text x="40" y="490" font-size="11" fill="#047857">MCP Bridge</text>
+  <text x="180" y="490" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="784" width="220" height="52" fill="#F8FAFC"/>
+  <rect x="0" y="784" width="220" height="1" fill="#E2E8F0"/>
+  <circle cx="38" cy="810" r="16" fill="#DBEAFE"/>
+  <circle cx="38" cy="810" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="815" font-size="11" font-weight="700" fill="#1D4ED8">VN</text>
+  <text x="62" y="806" font-size="12" font-weight="600" fill="#1E293B">Viet Nguyen</text>
+  <text x="62" y="820" font-size="10" fill="#94A3B8">Supervisor</text>
+
+  <rect x="220" y="36" width="1060" height="60" fill="#F8FAFC"/>
+  <rect x="220" y="95" width="1060" height="1" fill="#E2E8F0"/>
+  <text x="244" y="58" font-size="10" fill="#94A3B8">Settings  ›  Roles</text>
+  <text x="244" y="80" font-size="17" font-weight="700" fill="#1E293B">Role Management</text>
+  <rect x="1108" y="48" width="120" height="30" rx="7" fill="#1658D6"/>
+  <text x="1120" y="68" font-size="11" font-weight="600" fill="white">+ Create Role</text>
+
+  <rect x="240" y="108" width="278" height="668" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="240" y="108" width="278" height="44" rx="9" fill="#F8FAFC"/>
+  <rect x="240" y="136" width="278" height="16" fill="#F8FAFC"/>
+  <rect x="240" y="152" width="278" height="1" fill="#E2E8F0"/>
+  <text x="260" y="135" font-size="13" font-weight="700" fill="#1E293B">Roles</text>
+  <text x="438" y="135" font-size="10" fill="#94A3B8">4 roles</text>
+  <rect x="241" y="164" width="276" height="72" fill="#EFF6FF"/>
+  <rect x="241" y="164" width="3" height="72" fill="#1658D6"/>
+  <rect x="241" y="235" width="276" height="1" fill="#F1F5F9"/>
+  <circle cx="267" cy="186" r="8" fill="#EF4444" opacity="0.15"/>
+  <circle cx="267" cy="186" r="5" fill="#EF4444"/>
+  <text x="284" y="183" font-size="13" font-weight="700" fill="#1D4ED8">Super Admin</text>
+  <rect x="398" y="172" width="52" height="18" rx="9" fill="#FEE2E2"/>
+  <text x="424" y="185" font-size="9" font-weight="600" fill="#991B1B" text-anchor="middle">2 users</text>
+  <text x="284" y="201" font-size="11" fill="#3B82F6">Full system access</text>
+  <rect x="260" y="211" width="44" height="18" rx="4" fill="#DBEAFE"/>
+  <text x="282" y="224" font-size="9" font-weight="600" fill="#1D4ED8" text-anchor="middle">Edit</text>
+  <rect x="312" y="211" width="52" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="338" y="224" font-size="9" font-weight="600" fill="#DC2626" text-anchor="middle">Delete</text>
+  <text x="497" y="192" font-size="14" fill="#1658D6">›</text>
+  <rect x="241" y="237" width="276" height="72" fill="#FFFFFF"/>
+  <rect x="241" y="308" width="276" height="1" fill="#F1F5F9"/>
+  <circle cx="267" cy="259" r="8" fill="#8B5CF6" opacity="0.15"/>
+  <circle cx="267" cy="259" r="5" fill="#8B5CF6"/>
+  <text x="284" y="256" font-size="13" font-weight="700" fill="#1E293B">Supervisor</text>
+  <rect x="398" y="245" width="52" height="18" rx="9" fill="#EDE9FE"/>
+  <text x="424" y="258" font-size="9" font-weight="600" fill="#5B21B6" text-anchor="middle">5 users</text>
+  <text x="284" y="274" font-size="11" fill="#64748B">Monitor &amp; control tasks</text>
+  <rect x="260" y="284" width="44" height="18" rx="4" fill="#F1F5F9"/>
+  <text x="282" y="297" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">Edit</text>
+  <rect x="312" y="284" width="52" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="338" y="297" font-size="9" font-weight="600" fill="#DC2626" text-anchor="middle">Delete</text>
+  <rect x="241" y="310" width="276" height="72" fill="#FFFFFF"/>
+  <rect x="241" y="381" width="276" height="1" fill="#F1F5F9"/>
+  <circle cx="267" cy="332" r="8" fill="#F59E0B" opacity="0.15"/>
+  <circle cx="267" cy="332" r="5" fill="#F59E0B"/>
+  <text x="284" y="329" font-size="13" font-weight="700" fill="#1E293B">Operator</text>
+  <rect x="398" y="318" width="52" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="424" y="331" font-size="9" font-weight="600" fill="#92400E" text-anchor="middle">8 users</text>
+  <text x="284" y="347" font-size="11" fill="#64748B">Execute &amp; manage tasks</text>
+  <rect x="260" y="357" width="44" height="18" rx="4" fill="#F1F5F9"/>
+  <text x="282" y="370" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">Edit</text>
+  <rect x="312" y="357" width="52" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="338" y="370" font-size="9" font-weight="600" fill="#DC2626" text-anchor="middle">Delete</text>
+  <rect x="241" y="383" width="276" height="72" fill="#FFFFFF"/>
+  <rect x="241" y="454" width="276" height="1" fill="#F1F5F9"/>
+  <circle cx="267" cy="405" r="8" fill="#10B981" opacity="0.15"/>
+  <circle cx="267" cy="405" r="5" fill="#10B981"/>
+  <text x="284" y="402" font-size="13" font-weight="700" fill="#1E293B">Viewer</text>
+  <rect x="398" y="391" width="52" height="18" rx="9" fill="#D1FAE5"/>
+  <text x="424" y="404" font-size="9" font-weight="600" fill="#065F46" text-anchor="middle">12 users</text>
+  <text x="284" y="420" font-size="11" fill="#64748B">Read-only access</text>
+  <rect x="260" y="430" width="44" height="18" rx="4" fill="#F1F5F9"/>
+  <text x="282" y="443" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">Edit</text>
+  <rect x="312" y="430" width="52" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="338" y="443" font-size="9" font-weight="600" fill="#DC2626" text-anchor="middle">Delete</text>
+
+  <rect x="530" y="108" width="728" height="668" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="530" y="108" width="728" height="44" rx="9" fill="#F8FAFC"/>
+  <rect x="530" y="136" width="728" height="16" fill="#F8FAFC"/>
+  <rect x="530" y="152" width="728" height="1" fill="#E2E8F0"/>
+  <text x="550" y="135" font-size="13" font-weight="700" fill="#1E293B">Permissions</text>
+  <rect x="680" y="120" width="100" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="698" cy="131" r="4" fill="#EF4444"/>
+  <text x="707" y="135" font-size="10" font-weight="600" fill="#1D4ED8">Super Admin</text>
+  <text x="1078" y="135" font-size="10" fill="#94A3B8">Click cell to toggle permission</text>
+  <rect x="530" y="153" width="728" height="32" fill="#F8FAFC"/>
+  <text x="546" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">COMPONENT</text>
+  <text x="719" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">VIEW</text>
+  <text x="801" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">CREATE</text>
+  <text x="883" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">UPDATE</text>
+  <text x="965" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">DELETE</text>
+  <text x="1047" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">EXECUTE</text>
+  <text x="1129" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">ADMIN</text>
+  <text x="1211" y="174" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5" text-anchor="middle">GRANT</text>
+  <rect x="530" y="185" width="728" height="1" fill="#E2E8F0"/>
+  <rect x="531" y="186" width="726" height="52" fill="#FAFBFC"/>
+  <rect x="531" y="237" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="217" font-size="12" font-weight="500" fill="#374151">Dashboard</text>
+  <rect x="710" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="203" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="217" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="238" width="726" height="52" fill="#FFFFFF"/>
+  <rect x="531" y="289" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="269" font-size="12" font-weight="500" fill="#374151">Task Queue</text>
+  <rect x="710" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="255" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="269" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="290" width="726" height="52" fill="#FAFBFC"/>
+  <rect x="531" y="341" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="321" font-size="12" font-weight="500" fill="#374151">Process Monitor</text>
+  <rect x="710" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="307" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="321" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="342" width="726" height="52" fill="#FFFFFF"/>
+  <rect x="531" y="393" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="373" font-size="12" font-weight="500" fill="#374151">Agents</text>
+  <rect x="710" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="359" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="373" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="394" width="726" height="52" fill="#FAFBFC"/>
+  <rect x="531" y="445" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="425" font-size="12" font-weight="500" fill="#374151">MCP Servers</text>
+  <rect x="710" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="411" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="425" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="446" width="726" height="52" fill="#FFFFFF"/>
+  <rect x="531" y="497" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="477" font-size="12" font-weight="500" fill="#374151">General Settings</text>
+  <rect x="710" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="463" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="477" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="498" width="726" height="52" fill="#FAFBFC"/>
+  <rect x="531" y="549" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="529" font-size="12" font-weight="500" fill="#374151">Admin Settings</text>
+  <rect x="710" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="515" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="529" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="550" width="726" height="52" fill="#FFFFFF"/>
+  <rect x="531" y="601" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="581" font-size="12" font-weight="500" fill="#374151">User Control</text>
+  <rect x="710" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="567" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="581" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="602" width="726" height="52" fill="#FAFBFC"/>
+  <rect x="531" y="653" width="726" height="1" fill="#F1F5F9"/>
+  <text x="546" y="633" font-size="12" font-weight="500" fill="#374151">Role Permission</text>
+  <rect x="710" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="619" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="633" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="654" width="726" height="52" fill="#FFFFFF"/>
+  <text x="546" y="685" font-size="12" font-weight="500" fill="#374151">Analytics</text>
+  <rect x="710" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="714" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="792" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="796" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="874" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="878" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="956" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="960" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1038" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1042" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1120" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1124" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="1202" y="671" width="18" height="18" rx="4" fill="#1658D6"/>
+  <text x="1206" y="685" font-size="11" font-weight="700" fill="#FFFFFF">✓</text>
+  <rect x="531" y="705" width="726" height="1" fill="#E2E8F0"/>
+  <rect x="550" y="748" width="14" height="14" rx="3" fill="#1658D6"/>
+  <text x="570" y="759" font-size="10" fill="#64748B">Granted</text>
+  <rect x="640" y="748" width="14" height="14" rx="3" fill="#F1F5F9" stroke="#CBD5E0" stroke-width="1.5"/>
+  <text x="660" y="759" font-size="10" fill="#64748B">Denied</text>
+  <text x="1058" y="759" font-size="10" fill="#94A3B8">Last modified: 2026-04-18 by Viet Nguyen</text>
+
+</svg>

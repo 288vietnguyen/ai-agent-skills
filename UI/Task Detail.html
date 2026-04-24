@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>TASK-2847 · Data Pipeline Sync — DSO MCP Controller</title>
+<meta name="viewport" content="width=1280" />
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --surface-alt: #FAFBFC;
+    --border: #E2E8F0;
+    --border-soft: #EEF2F7;
+    --border-softer: #F1F5F9;
+    --text: #1E293B;
+    --text-2: #374151;
+    --text-3: #475569;
+    --muted: #64748B;
+    --muted-2: #94A3B8;
+    --muted-3: #CBD5E0;
+
+    --brand: #1658D6;
+    --brand-700: #1D4ED8;
+    --brand-900: #1E40AF;
+    --brand-tint: #EFF6FF;
+    --brand-tint-2: #DBEAFE;
+    --brand-border: #BFDBFE;
+
+    --green: #10B981;
+    --green-ink: #047857;
+    --green-ink-2: #065F46;
+    --green-tint: #ECFDF5;
+    --green-border: #A7F3D0;
+
+    --amber: #F59E0B;
+    --amber-ink: #92400E;
+    --amber-tint: #FFFBEB;
+    --amber-tint-2: #FEF3C7;
+    --amber-border: #FDE68A;
+
+    --red: #EF4444;
+    --red-600: #DC2626;
+    --red-ink: #B91C1C;
+    --red-tint: #FEF2F2;
+    --red-border: #FECACA;
+
+    --violet: #8B5CF6;
+
+    --ink: #1E293B;
+    --ink-2: #0F172A;
+    --ink-line: #334155;
+
+    --radius: 10px;
+    --radius-sm: 7px;
+    --font: -apple-system, "Segoe UI", BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; }
+
+  .app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+  /* Sidebar */
+  .side { background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+  .side-brand { height: 64px; border-bottom: 1px solid var(--border); background: var(--surface-muted); display: flex; align-items: center; padding: 0 18px; gap: 12px; }
+  .logo { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+  .brand-name { font-size: 13px; font-weight: 700; color: var(--brand-900); line-height: 1; }
+  .brand-sub { font-size: 10px; color: var(--muted-2); letter-spacing: .5px; margin-top: 3px; }
+  .side-section { padding: 16px 14px 4px; }
+  .eyebrow { font-size: 9px; font-weight: 600; color: var(--muted-2); letter-spacing: 1.2px; padding: 0 4px 6px; }
+  .nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 24px; border-radius: 5px; font-size: 12px; color: var(--muted); position: relative; min-height: 28px; }
+  .nav a:hover { background: var(--surface-muted); color: var(--text-2); }
+  .nav a.active { background: color-mix(in srgb, var(--brand) 10%, white); color: var(--brand-700); font-weight: 600; }
+  .nav a.active::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--brand); }
+  .nav .count { margin-left: auto; font-size: 9px; font-weight: 700; color: var(--brand); background: color-mix(in srgb, var(--brand) 15%, white); padding: 2px 8px; border-radius: 10px; }
+  .nav .count.red { color: #fff; background: var(--red); }
+  .side-divider { height: 1px; background: var(--border-soft); margin: 10px 14px; }
+  .side-user { margin-top: auto; border-top: 1px solid var(--border); background: var(--surface-muted); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-tint-2); border: 1.5px solid var(--brand); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--brand-700); }
+  .user-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .user-role { font-size: 10px; color: var(--muted-2); }
+
+  /* Topbar */
+  .topbar { background: var(--surface-muted); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; gap: 14px; }
+  .crumb { font-size: 10px; color: var(--muted-2); }
+  .crumb b { color: var(--text-3); font-weight: 500; }
+  .crumb code { font-family: var(--mono); font-size: 10px; color: var(--text-3); background: var(--border-soft); border: 1px solid var(--border); padding: 1px 6px; border-radius: 3px; }
+  .topbar h1 { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+  .title-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: 11px; font-size: 10px; font-weight: 600; border: 1px solid transparent; }
+  .chip .led { width: 6px; height: 6px; border-radius: 50%; }
+  .chip.running { background: var(--green-tint); color: var(--green-ink-2); border-color: var(--green-border); }
+  .chip.running .led { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); animation: pulse 2s infinite; }
+  .chip.high { background: var(--amber-tint-2); color: var(--amber-ink); border-color: var(--amber-border); }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 10%, transparent); } }
+  .spacer { flex: 1; }
+  .btn { height: 32px; padding: 0 14px; border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; transition: background .15s, border-color .15s; border: 1px solid transparent; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-700); }
+  .btn.danger { background: var(--red-tint); color: var(--red-600); border-color: var(--red-border); }
+  .btn.danger:hover { background: #fde7e7; }
+  .btn.ghost { background: #fff; color: var(--text-2); border-color: var(--border); }
+  .btn.ghost:hover { background: var(--surface-muted); }
+
+  /* Tabs bar */
+  .tabbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; gap: 4px; align-items: stretch; }
+  .tabbar .tab { height: 40px; padding: 0 16px; font-size: 12px; font-weight: 500; color: var(--muted-2); display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabbar .tab:hover { color: var(--text-3); }
+  .tabbar .tab.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+  .tabbar .tab .c { font-size: 10px; color: var(--muted-2); background: var(--border-softer); padding: 1px 6px; border-radius: 8px; font-weight: 700; }
+  .tabbar .tab.active .c { background: var(--brand-tint); color: var(--brand); }
+  .tabbar .spacer { flex: 1; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); align-self: center; padding-right: 4px; }
+  .live .led { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+
+  /* Content grid */
+  .content { padding: 20px 24px 40px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 20px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Card */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 1px 0 rgba(15,23,42,.02); overflow: hidden; }
+  .card-head { height: 42px; background: var(--surface-muted); border-bottom: 1px solid var(--border); padding: 0 16px; display: flex; align-items: center; gap: 12px; }
+  .card-title { font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .card-sub { font-size: 10px; color: var(--muted-2); }
+  .card-body { padding: 16px; }
+
+  /* Metadata grid */
+  .meta-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 24px; padding: 16px; }
+  .meta-cell.full { grid-column: 1 / -1; }
+  .meta-cell.full .v { font-weight: 500; font-size: 12.5px; line-height: 1.55; color: var(--text-2); background: var(--surface-muted); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; display: block; }
+  .meta-cell.full .v code { display: inline; }
+  .meta-cell .k { font-size: 9px; font-weight: 600; color: var(--muted-2); letter-spacing: .6px; text-transform: uppercase; margin-bottom: 4px; }
+  .meta-cell .v { font-size: 12px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .meta-cell .v code { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text); background: var(--border-soft); border: 1px solid var(--border); padding: 1px 6px; border-radius: 3px; }
+  .tag { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 4px; font-size: 10px; font-weight: 500; background: var(--border-softer); color: var(--text-3); }
+  .tag.blue { background: var(--brand-tint); color: var(--brand-700); }
+
+  /* Progress */
+  .progress-card { padding: 14px 16px; }
+  .progress-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-2); }
+  .progress-head .pct { font-size: 12px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .bar { height: 9px; background: var(--border); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--brand); border-radius: 4px; transition: width .4s ease; position: relative; overflow: hidden; }
+  .bar i::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: shimmer 1.8s linear infinite; }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .progress-foot { font-size: 10px; color: var(--muted-2); margin-top: 8px; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 6px 0; max-height: 340px; overflow-y: auto; }
+  .steps::-webkit-scrollbar { width: 8px; }
+  .steps::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .steps::-webkit-scrollbar-thumb:hover { background: var(--muted-3); }
+  .steps::-webkit-scrollbar-track { background: transparent; }
+  .step { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; padding: 8px 16px 8px 16px; position: relative; align-items: center;  }
+  .step + .step { border-top: 1px solid var(--border-softer); }
+  .step.current { background: color-mix(in srgb, var(--brand-tint) 60%, transparent); }
+  .step .bullet { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; justify-self: center; position: relative; z-index: 1; }
+  .step-logs { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; position: relative; align-items: center;  }
+  .step .bullet.done { background: var(--green); }
+  .step .bullet.current { background: var(--brand-tint); border: 2px solid var(--brand); color: var(--brand); }
+  .step .bullet.current::after { content:""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--brand) 30%, transparent); animation: ring 1.6s ease-out infinite; }
+  @keyframes ring { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+  .step .bullet.pending { background: var(--border-softer); border: 1.5px solid var(--muted-3); }
+  .step .bullet.pending::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-3); }
+  .step:last-child::before { display: none; }
+  .step .label { font-size: 11.5px; color: var(--text); }
+  .step.pending .label { color: var(--muted-2); }
+  .step.current .label { font-weight: 600; }
+  .step .dur { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .step.current .dur { color: var(--brand); font-weight: 600; }
+  .step.pending .dur { color: var(--muted-3); }
+
+  /* Agent card */
+  .agent-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .agent-row .avatar { width: 36px; height: 36px; font-size: 11px; }
+  .agent-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .agent-sub { font-size: 10px; color: var(--muted-2); margin-top: 2px; }
+  .agent-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .online-pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 6px; background: var(--green-tint); color: var(--green-ink-2); font-size: 10px; font-weight: 600; }
+  .online-pill .led { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+  /* Log terminal */
+  .term { background: var(--ink); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--ink-line); }
+  .term-head { height: 36px; background: var(--ink-2); border-bottom: 1px solid var(--ink-line); padding: 0 14px; display: flex; align-items: center; gap: 8px; position: relative; }
+  .term-head .dots { display: flex; gap: 6px; }
+  .term-head .dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .term-head .dots i:nth-child(1) { background: #EF4444; }
+  .term-head .dots i:nth-child(2) { background: #F59E0B; }
+  .term-head .dots i:nth-child(3) { background: #10B981; }
+  .term-title { font-size: 11px; color: #64748B; font-family: var(--mono); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .term-actions { margin-left: auto; }
+  .term-actions { display: flex; gap: 4px; }
+  .term-btn { height: 22px; padding: 0 8px; border-radius: 4px; background: #1E293B; border: 1px solid var(--ink-line); color: #94A3B8; font-size: 10px; font-family: var(--mono); }
+  .term-btn:hover { color: #E2E8F0; border-color: #475569; }
+  .term-btn.on { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--ink-line)); background: color-mix(in srgb, var(--green) 10%, var(--ink-2)); }
+  .log { padding: 10px 14px; max-height: 420px; overflow-y: auto; font-family: var(--mono); font-size: 11px; line-height: 1.55; color: #CBD5E1; }
+  .log .ln { display: grid; grid-template-columns: 76px 44px minmax(0, 1fr); gap: 10px; padding: 1px 0; align-items: baseline; }
+  .log .msg { min-width: 0; word-break: break-word; overflow-wrap: anywhere; }
+  @media (max-width: 720px) {
+    .log { padding: 8px 10px; font-size: 10.5px; }
+    .log .ln { grid-template-columns: auto auto minmax(0, 1fr); gap: 6px; padding: 3px 0; }
+    .log .ts { font-size: 10px; }
+    .log .lv { font-size: 10px; }
+  }
+  @media (max-width: 480px) {
+    .log .ln { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 2px; }
+    .log .ts { grid-column: 1; grid-row: 1; }
+    .log .lv { grid-column: 2; grid-row: 1; justify-self: start; }
+    .log .msg { grid-column: 1 / -1; grid-row: 2; padding-left: 0; color: #E2E8F0; }
+  }
+  .log .ts { color: #475569; }
+  .log .lv { font-weight: 700; }
+  .log .lv.info { color: #10B981; }
+  .log .lv.warn { color: #F59E0B; }
+  .log .lv.err  { color: #F87171; }
+  .log .lv.step, .log .lv.step-logs { color: #60A5FA; }
+  .log .lv.live { color: #60A5FA; }
+  .log .msg code { background: #0F172A; border: 1px solid var(--ink-line); border-radius: 3px; padding: 0 5px; color: #E2E8F0; }
+  .log .ln.live .msg::after { content: "▋"; color: #60A5FA; margin-left: 4px; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .log::-webkit-scrollbar { width: 8px; }
+  .log::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  .log::-webkit-scrollbar-track { background: transparent; }
+
+  /* Responsive */
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1024px) {
+    .app { grid-template-columns: 72px 1fr; }
+    .side-brand > div:last-child, .nav a span, .nav a .count, .side-user > div { display: none; }
+    .nav a { justify-content: center; padding: 7px 0; }
+    .content { padding: 16px; }
+    .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .meta-cell.full { grid-column: 1 / -1; }
+  }
+
+  .i { width: 14px; height: 14px; display: inline-block; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22V3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="side-brand">
+      <div class="logo">MC</div>
+      <div>
+        <div class="brand-name">DSO</div>
+        <div class="brand-sub">MCP CONTROLLER</div>
+      </div>
+    </div>
+    <div class="side-section">
+      <div class="eyebrow">MAIN</div>
+      <ul class="nav">
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#" class="active">Task Queue <span class="count">59</span></a></li>
+        <li><a href="#">Process Monitor</a></li>
+        <li><a href="Notifications Center.html">Notifications <span class="count red">12</span></a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">Analytics</a></li>
+      </ul>
+    </div>
+    <div class="side-divider"></div>
+    <div class="side-section">
+      <div class="eyebrow">SETTINGS</div>
+      <ul class="nav">
+        <li><a href="#">General</a></li>
+        <li><a href="#">MCP Servers</a></li>
+        <li><a href="#">Admin</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="#">Roles</a></li>
+      </ul>
+    </div>
+    <div class="side-user">
+      <div class="avatar">VN</div>
+      <div>
+        <div class="user-name">Viet Nguyen</div>
+        <div class="user-role">Supervisor</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main>
+    <div class="topbar">
+      <div class="title-wrap">
+        <div class="crumb">Task Queue  ›  <code>TASK-2847</code></div>
+        <div class="title-row">
+          <h1>Data Pipeline Sync</h1>
+          <span class="chip running"><span class="led"></span>Running</span>
+          <span class="chip high"><svg class="i"><use href="#i-flag"/></svg>High</span>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost"><svg class="i"><use href="#i-copy"/></svg>Copy ID</button>
+      <button class="btn danger"><svg class="i"><use href="#i-stop"/></svg>Stop</button>
+      <button class="btn primary"><svg class="i"><use href="#i-refresh"/></svg>Re-run</button>
+    </div>
+
+    <div class="tabbar">
+      <button class="tab active">Overview</button>
+      <button class="tab">Logs <span class="c">412</span></button>
+      <div class="spacer"></div>
+      <span class="live"><span class="led"></span>Live · updated 2s ago</span>
+    </div>
+
+    <div class="content">
+
+      <!-- Metadata (full-width) -->
+      <section class="card" style="margin-bottom:16px">
+        <div class="card-head">
+          <div class="card-title">Task Metadata</div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <div class="k">TASK ID</div>
+            <div class="v"><code>TASK-2847</code></div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">AGENT</div>
+            <div class="v">Agent-01</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">CREATED</div>
+            <div class="v">2026-04-22 10:23</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">TIMEOUT</div>
+            <div class="v">30 min</div>
+          </div>
+          <div class="meta-cell full">
+            <div class="k">REQUEST</div>
+            <div class="v">Sync the <code>orders</code>, <code>order_items</code>, and <code>customers</code> tables from <code>prod-replica</code> into the analytics staging warehouse. Coerce null <code>closed_at</code> values and run the standard QC suite before publishing.</div>
+          </div>
+          <div class="meta-cell full">
+            <div class="k" style="display:flex;align-items:center;gap:8px">
+              <span>TAGS</span>
+              <span style="flex:1"></span>
+              <button class="btn ghost" style="height:22px;padding:0 8px;font-size:10px;font-weight:600;letter-spacing:0;text-transform:none"><svg class="i" style="width:10px;height:10px"><use href="#i-plus"/></svg>Add tag</button>
+            </div>
+            <div class="v" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:transparent;border:0;padding:0">
+              <span class="tag blue" style="height:22px;padding:0 10px;font-size:11px;border-radius:11px">prod</span>
+              <span class="tag" style="height:22px;padding:0 10px;font-size:11px;border-radius:11px">scheduled</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+
+        <!-- Left column -->
+        <div class="col">
+
+          <!-- Progress -->
+          <section class="card">
+            <div class="progress-card">
+              <div class="progress-head">
+                <span>Overall Progress</span>
+                <span class="pct" id="pctLbl">75%</span>
+              </div>
+              <div class="bar"><i id="barFill" style="width:75%"></i></div>
+              <div class="progress-foot">9 of 12 steps completed  ·  0:14:32 elapsed  ·  ~4 min remaining</div>
+            </div>
+          </section>
+
+          <!-- Execution steps -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Execution Steps</div>
+              <div class="spacer" style="flex:1"></div>
+              <span class="card-sub">12 steps</span>
+            </div>
+            <ul class="steps">
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Initialize Connection</span><span class="dur">0:00:12</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Fetch Source Schema</span><span class="dur">0:00:34</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Validate Schema</span><span class="dur">0:00:08</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Pull Records (batch 1/4)</span><span class="dur">0:01:22</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Pull Records (batch 2/4)</span><span class="dur">0:01:18</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Pull Records (batch 3/4)</span><span class="dur">0:01:31</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Transform Data</span><span class="dur">0:02:14</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Validate Output</span><span class="dur">0:00:44</span></li>
+              <li class="step done"><span class="bullet done"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span><span class="label">Write to Staging DB</span><span class="dur">0:01:15</span></li>
+              <li class="step current"><span class="bullet current"></span><span class="label">Run Quality Checks</span><span class="dur">running…</span></li>
+              <li class="step pending"><span class="bullet pending"></span><span class="label">Sync to Production</span><span class="dur">—</span></li>
+              <li class="step pending"><span class="bullet pending"></span><span class="label">Finalize and Log</span><span class="dur">—</span></li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Right column -->
+        <div class="col">
+
+          <!-- Agent -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Assigned Agent</div>
+            </div>
+            <div class="agent-row">
+              <div class="avatar">A1</div>
+              <div>
+                <div class="agent-name">Agent-01</div>
+                <div class="agent-sub">Active  ·  3 tasks running  ·  ap-southeast-1</div>
+              </div>
+              <div class="agent-actions">
+                <span class="online-pill"><span class="led"></span>Online</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Log terminal -->
+          <section class="term">
+            <div class="term-head">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="term-title">Live Log  ·  TASK-2847</div>
+              <div class="term-actions">
+                <button class="term-btn on">● Tail</button>
+                <button class="term-btn"><svg class="i" style="width:11px;height:11px"><use href="#i-download"/></svg></button>
+                <button class="term-btn"><svg class="i" style="width:11px;height:11px"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <div class="log" id="log">
+              <div class="ln"><span class="ts">[10:23:14]</span><span class="lv info">INFO</span><span class="msg">Initializing task <code>TASK-2847</code></span></div>
+              <div class="ln"><span class="ts">[10:23:26]</span><span class="lv info">INFO</span><span class="msg">Connection established to source DB <code>postgres://prod-replica:5432/ods</code></span></div>
+              <div class="ln"><span class="ts">[10:24:00]</span><span class="lv info">INFO</span><span class="msg">Schema fetched: 42 tables, 318 columns</span></div>
+              <div class="ln"><span class="ts">[10:24:08]</span><span class="lv info">INFO</span><span class="msg">Schema validation passed</span></div>
+              <div class="ln"><span class="ts">[10:25:30]</span><span class="lv info">INFO</span><span class="msg">Batch 1/4 pulled: 12,450 records in 1.3s</span></div>
+              <div class="ln"><span class="ts">[10:26:48]</span><span class="lv info">INFO</span><span class="msg">Batch 2/4 pulled: 12,108 records</span></div>
+              <div class="ln"><span class="ts">[10:28:19]</span><span class="lv info">INFO</span><span class="msg">Batch 3/4 pulled: 11,880 records</span></div>
+              <div class="ln"><span class="ts">[10:29:02]</span><span class="lv warn">WARN</span><span class="msg">Transform: 3 null fields coerced in <code>orders.closed_at</code></span></div>
+              <div class="ln"><span class="ts">[10:29:37]</span><span class="lv info">INFO</span><span class="msg">Batch 4/4 pulled: 11,793 records</span></div>
+              <div class="ln"><span class="ts">[10:31:16]</span><span class="lv info">INFO</span><span class="msg">Staging write complete: 48,231 rows → <code>stg.orders_v2</code></span></div>
+              <div class="ln"><span class="ts">[10:36:02]</span><span class="lv info">INFO</span><span class="msg">Output validation passed (row count ±0.02%)</span></div>
+              <div class="ln"><span class="ts">[10:37:46]</span><span class="lv step-logs">STEP</span><span class="msg">Running quality checks (9/12)…</span></div>
+              <div class="ln live"><span class="ts">[10:37:46]</span><span class="lv live">LIVE</span><span class="msg">Checking row-count integrity</span></div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tabbar .tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tabbar .tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  // ── Config ────────────────────────────────────────────────────────────────
+  const TASK_ID  = new URLSearchParams(location.search).get('task_id') || '';
+  const TOKEN    = localStorage.getItem('access_token') || '';
+  const API_BASE = '/api';
+
+  // ── Helpers ───────────────────────────────────────────────────────────────
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function nowTs() {
+    const d = new Date();
+    return `[${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}]`;
+  }
+
+  const log    = document.getElementById('log');
+  const lvlMap = { INFO: 'info', WARN: 'warn', ERROR: 'error', STEP: 'step-logs', LIVE: 'live', DEBUG: 'info' };
+
+  function appendLog(level, message, isLive = false) {
+    const prev = log.querySelector('.ln.live');
+    if (prev) prev.classList.remove('live');
+    const div = document.createElement('div');
+    div.className = 'ln' + (isLive ? ' live' : '');
+    div.innerHTML = `<span class="ts">${nowTs()}</span><span class="lv ${lvlMap[level] || 'info'}">${level}</span><span class="msg">${message}</span>`;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  if (TASK_ID) {
+    // ── SSE: live logs ──────────────────────────────────────────────────────
+    const es = new EventSource(`${API_BASE}/tasks/${TASK_ID}/logs?stream=1&token=${TOKEN}`);
+    es.onmessage = (e) => {
+      const data = JSON.parse(e.data);
+      if (data.type === 'log') {
+        appendLog(data.level, data.message, data.level === 'LIVE');
+      }
+    };
+    es.onerror = () => appendLog('WARN', 'Log stream disconnected — retrying…');
+
+    // ── WebSocket: state updates ────────────────────────────────────────────
+    const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
+    const ws = new WebSocket(`${wsProto}://${location.host}/ws/tasks/${TASK_ID}?token=${TOKEN}`);
+
+    const statusBadge = document.querySelector('.status-badge');
+    const progressBar = document.querySelector('.progress-fill');
+
+    ws.onmessage = (e) => {
+      const data = JSON.parse(e.data);
+      if (data.type === 'status_changed') {
+        if (statusBadge) statusBadge.textContent = data.status;
+        if (progressBar && data.progress_pct != null) {
+          progressBar.style.width = data.progress_pct + '%';
+        }
+      }
+    };
+    ws.onerror = () => appendLog('WARN', 'State stream disconnected');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840">
+<defs><style>text{font-family:Inter,Arial,sans-serif;}</style></defs>
+<rect x="0" y="0" width="1280" height="840" fill="#F8FAFC" rx="0" />
+<rect x="0" y="0" width="200" height="840" fill="#0F172A" rx="0" />
+<rect x="16" y="16" width="32" height="32" fill="#1658D6" rx="8" />
+<text x="26" y="37" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff">D</text>
+<text x="56" y="30" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">DSO</text>
+<text x="56" y="42" font-family="Inter,Arial,sans-serif" font-size="9" fill="#94A3B8">MCP Controller</text>
+<text x="44" y="105" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Dashboard</text>
+<rect x="0" y="128" width="200" height="40" fill="#1E3A5F" rx="0" />
+<rect x="0" y="128" width="3" height="40" fill="#3B82F6"/>
+<text x="44" y="153" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">Task Queue</text>
+<text x="44" y="201" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Process</text>
+<text x="44" y="249" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Agents</text>
+<text x="16" y="320" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="#475569" letter-spacing="1">SETTINGS</text>
+<text x="44" y="348" font-family="Inter,Arial,sans-serif" font-size="12" fill="#64748B">General</text>
+<text x="44" y="384" font-family="Inter,Arial,sans-serif" font-size="12" fill="#64748B">MCP Servers</text>
+<text x="44" y="420" font-family="Inter,Arial,sans-serif" font-size="12" fill="#64748B">Roles</text>
+<text x="44" y="456" font-family="Inter,Arial,sans-serif" font-size="12" fill="#64748B">Admin</text>
+<rect x="12" y="784" width="36" height="36" fill="#1E3A5F" rx="18" />
+<text x="20" y="807" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#93C5FD">VN</text>
+<text x="56" y="794" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">Viet Nguyen</text>
+<text x="56" y="807" font-family="Inter,Arial,sans-serif" font-size="10" fill="#64748B">Supervisor</text>
+<rect x="200" y="60" width="1080" height="780" fill="#F8FAFC" rx="0" />
+<rect x="200" y="0" width="1080" height="60" fill="#fff" rx="0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="220" y="28" font-family="Inter,Arial,sans-serif" font-size="12" fill="#6B7280">Task Queue</text>
+<text x="296" y="28" font-family="Inter,Arial,sans-serif" font-size="12" fill="#D1D5DB">/</text>
+<text x="308" y="28" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="#111827">Create Task</text>
+<text x="220" y="50" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">Create New Task</text>
+<rect x="1080" y="15" width="80" height="32" fill="#F9FAFB" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<text x="1120" y="36" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="#374151" text-anchor="middle">Cancel</text>
+<rect x="1168" y="15" width="98" height="32" fill="#1658D6" rx="6" />
+<text x="1217" y="36" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Create Task</text>
+<rect x="220" y="76" width="445" height="288" fill="#fff" rx="10" stroke="#E5E7EB" stroke-width="1"/>
+<text x="236" y="98" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#111827">Task Information</text>
+<line x1="220" y1="110" x2="665" y2="110" stroke="#E5E7EB" stroke-width="1"/>
+<text x="236" y="126" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Task Name</text>
+<rect x="236" y="140" width="413" height="36" fill="#fff" rx="6" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="246" y="163" font-family="Inter,Arial,sans-serif" font-size="13" fill="#111827">Deploy staging release v2.1.4</text>
+<text x="236" y="188" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Description</text>
+<rect x="236" y="202" width="413" height="62" fill="#fff" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<text x="246" y="222" font-family="Inter,Arial,sans-serif" font-size="12" fill="#111827">Deploy the latest build to staging</text>
+<text x="246" y="240" font-family="Inter,Arial,sans-serif" font-size="12" fill="#111827">environment and run smoke tests.</text>
+<text x="236" y="276" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Priority</text>
+<rect x="236" y="290" width="78" height="30" fill="#fff" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<circle cx="250" cy="305" r="4" fill="#EF4444"/>
+<text x="258" y="309" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#374151">High</text>
+<rect x="322" y="290" width="78" height="30" fill="#FFFBEB" rx="6" stroke="#1658D6" stroke-width="1.5"/>
+<circle cx="336" cy="305" r="4" fill="#F59E0B"/>
+<text x="344" y="309" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="#1658D6">Medium</text>
+<rect x="408" y="290" width="78" height="30" fill="#fff" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<circle cx="422" cy="305" r="4" fill="#10B981"/>
+<text x="430" y="309" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#374151">Low</text>
+<rect x="220" y="374" width="445" height="158" fill="#fff" rx="10" stroke="#E5E7EB" stroke-width="1"/>
+<text x="236" y="396" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#111827">Assignment &amp; Limits</text>
+<line x1="220" y1="408" x2="665" y2="408" stroke="#E5E7EB" stroke-width="1"/>
+<text x="236" y="424" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Assigned Agent</text>
+<rect x="236" y="436" width="200" height="34" fill="#fff" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<text x="246" y="457" font-family="Inter,Arial,sans-serif" font-size="13" fill="#111827">Agent-01</text>
+<text x="422" y="457" font-family="Arial" font-size="12" fill="#6B7280">▾</text>
+<text x="448" y="424" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Timeout (min)</text>
+<rect x="448" y="436" width="200" height="34" fill="#fff" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<text x="458" y="457" font-family="Inter,Arial,sans-serif" font-size="13" fill="#111827">30</text>
+<text x="236" y="482" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Pipeline</text>
+<rect x="236" y="494" width="413" height="34" fill="#fff" rx="6" stroke="#D1D5DB" stroke-width="1"/>
+<text x="246" y="515" font-family="Inter,Arial,sans-serif" font-size="13" fill="#111827">ci-cd-staging</text>
+<rect x="220" y="542" width="445" height="76" fill="#fff" rx="10" stroke="#E5E7EB" stroke-width="1"/>
+<text x="236" y="564" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#111827">Tags</text>
+<line x1="220" y1="576" x2="665" y2="576" stroke="#E5E7EB" stroke-width="1"/>
+<rect x="236" y="588" width="60" height="22" fill="#EFF6FF" rx="11" stroke="#BFDBFE" stroke-width="1"/>
+<text x="266" y="603" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">deploy</text>
+<rect x="302" y="588" width="67" height="22" fill="#EFF6FF" rx="11" stroke="#BFDBFE" stroke-width="1"/>
+<text x="335" y="603" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">staging</text>
+<rect x="375" y="588" width="60" height="22" fill="#EFF6FF" rx="11" stroke="#BFDBFE" stroke-width="1"/>
+<text x="405" y="603" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#1D4ED8" text-anchor="middle">v2.1.4</text>
+<rect x="441" y="588" width="81" height="22" fill="#F9FAFB" rx="11" stroke="#D1D5DB" stroke-width="1"/>
+<text x="481" y="603" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#6B7280" text-anchor="middle">+ Add tag</text>
+<rect x="690" y="76" width="558" height="520" fill="#fff" rx="10" stroke="#E5E7EB" stroke-width="1"/>
+<text x="706" y="98" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#111827">Label Catalog</text>
+<line x1="690" y1="110" x2="1248" y2="110" stroke="#E5E7EB" stroke-width="1"/>
+<rect x="706" y="122" width="20" height="20" fill="#10B981" rx="10" />
+<text x="716" y="136" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="732" y="136" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#111827">Category</text>
+<rect x="810" y="123" width="74" height="16" fill="#DCFCE7" rx="8" />
+<text x="847" y="135" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="#16A34A" text-anchor="middle">Vault selected</text>
+<rect x="706" y="148" width="129" height="72" fill="#EDE9FE" rx="8" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="770" cy="170" r="14" fill="#7C3AED"/>
+<text x="770" y="198" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">Vault</text>
+<circle cx="826" cy="157" r="7" fill="#7C3AED"/>
+<text x="826" y="161" font-family="Arial" font-size="8" fill="#fff" text-anchor="middle">✓</text>
+<rect x="838" y="148" width="129" height="72" fill="#fff" rx="8" stroke="#E5E7EB" stroke-width="1"/>
+<circle cx="902" cy="170" r="14" fill="#F3F4F6"/>
+<text x="902" y="198" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151" text-anchor="middle">Jenkins</text>
+<rect x="970" y="148" width="129" height="72" fill="#fff" rx="8" stroke="#E5E7EB" stroke-width="1"/>
+<circle cx="1034" cy="170" r="14" fill="#F3F4F6"/>
+<text x="1034" y="198" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151" text-anchor="middle">GitLab</text>
+<rect x="1102" y="148" width="129" height="72" fill="#fff" rx="8" stroke="#E5E7EB" stroke-width="1"/>
+<circle cx="1166" cy="170" r="14" fill="#F3F4F6"/>
+<text x="1166" y="198" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151" text-anchor="middle">Terraform</text>
+<line x1="716" y1="142" x2="716" y2="230" stroke="#BFDBFE" stroke-width="1.5" stroke-dasharray="3,3"/>
+<rect x="706" y="230" width="20" height="20" fill="#1658D6" rx="10" />
+<text x="716" y="244" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="732" y="244" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#111827">Action</text>
+<text x="732" y="257" font-family="Inter,Arial,sans-serif" font-size="10" fill="#6B7280">Select one action per category row — Vault / Create is active</text>
+<rect x="706" y="268" width="526" height="46" fill="#F5F3FF" rx="8" stroke="#7C3AED" stroke-width="1.5"/>
+<rect x="712" y="277" width="82" height="28" fill="#7C3AED" rx="6" />
+<text x="736" y="295" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">Vault</text>
+<rect x="804" y="279" width="66" height="24" fill="#7C3AED" rx="12" stroke="#7C3AED" stroke-width="1.5"/>
+<circle cx="815" cy="291" r="3.5" fill="#fff"/>
+<text x="821" y="295" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">Create</text>
+<rect x="876" y="279" width="62" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="886" y="295" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#7C3AED">Update</text>
+<rect x="706" y="320" width="526" height="46" fill="#FAFAFA" rx="8" stroke="#E5E7EB" stroke-width="1"/>
+<rect x="712" y="329" width="82" height="28" fill="#059669" rx="6" />
+<text x="736" y="347" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">Terraform</text>
+<rect x="804" y="331" width="62" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="814" y="347" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Create</text>
+<rect x="872" y="331" width="83" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="882" y="347" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">CR Report</text>
+<rect x="961" y="331" width="62" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="971" y="347" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Review</text>
+<rect x="706" y="372" width="526" height="46" fill="#FAFAFA" rx="8" stroke="#E5E7EB" stroke-width="1"/>
+<rect x="712" y="381" width="82" height="28" fill="#EA580C" rx="6" />
+<text x="736" y="399" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">GitLab</text>
+<rect x="804" y="383" width="132" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="814" y="399" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Grant Permission</text>
+<rect x="942" y="383" width="83" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="952" y="399" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Review MR</text>
+<rect x="1031" y="383" width="125" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="1041" y="399" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Create MR Rules</text>
+<rect x="706" y="424" width="526" height="46" fill="#FAFAFA" rx="8" stroke="#E5E7EB" stroke-width="1"/>
+<rect x="712" y="433" width="82" height="28" fill="#D97706" rx="6" />
+<text x="736" y="451" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">Jenkins</text>
+<rect x="804" y="435" width="55" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="814" y="451" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Build</text>
+<rect x="865" y="435" width="69" height="24" fill="#EFF6FF" rx="12" stroke="#D1D5DB" stroke-width="1"/>
+<text x="875" y="451" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="#374151">Trigger</text>
+<rect x="690" y="606" width="558" height="60" fill="#fff" rx="10" stroke="#E5E7EB" stroke-width="1"/>
+<text x="706" y="626" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Active Selection</text>
+<rect x="706" y="633" width="60" height="22" fill="#EDE9FE" rx="11" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="736" y="647" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#7C3AED" text-anchor="middle">Vault</text>
+<text x="769" y="647" font-family="Arial" font-size="11" fill="#9CA3AF">→</text>
+<rect x="782" y="633" width="68" height="22" fill="#EFF6FF" rx="11" stroke="#1658D6" stroke-width="1.5"/>
+<text x="816" y="647" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#1658D6" text-anchor="middle">Create</text>
+<text x="1234" y="647" font-family="'Courier New',monospace" font-size="11" fill="#94A3B8" text-anchor="end">task.labels: ["vault", "create"]</text>
+<text x="1234" y="626" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6B7280" text-anchor="end" text-decoration="underline">Clear</text>
+<rect x="690" y="676" width="558" height="154" fill="#fff" rx="10" stroke="#E5E7EB" stroke-width="1"/>
+<text x="706" y="696" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Full Label Map</text>
+<line x1="690" y1="704" x2="1248" y2="704" stroke="#E5E7EB" stroke-width="1"/>
+<circle cx="712" cy="718" r="5" fill="#7C3AED"/>
+<text x="724" y="723" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Vault</text>
+<text x="798" y="723" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6B7280">Create · Update</text>
+<circle cx="712" cy="738" r="5" fill="#059669"/>
+<text x="724" y="743" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Terraform</text>
+<text x="798" y="743" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6B7280">Create · CR Report · Review</text>
+<circle cx="712" cy="758" r="5" fill="#EA580C"/>
+<text x="724" y="763" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">GitLab</text>
+<text x="798" y="763" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6B7280">Grant Permission · Review MR · Create MR Rules</text>
+<circle cx="712" cy="778" r="5" fill="#D97706"/>
+<text x="724" y="783" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#374151">Jenkins</text>
+<text x="798" y="783" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6B7280">Build · Trigger</text>
+</svg>

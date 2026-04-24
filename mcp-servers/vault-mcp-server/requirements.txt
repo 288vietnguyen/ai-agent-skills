@@ -1,0 +1,6 @@
+hvac
+uvicorn[standard]
+fastapi
+pyyaml
+pydantic
+logging

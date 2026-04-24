@@ -1,0 +1,264 @@
+/* ── Root ── */
+.root { display: flex; flex-direction: column; gap: 20px; }
+.loading { padding: 60px; text-align: center; color: var(--color-text-muted); font-size: 13px; }
+
+/* ── Page header ── */
+.pageHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.breadcrumb { font-size: 10px; color: var(--color-text-muted); margin-bottom: 4px; }
+.pageTitle  { font-size: 17px; font-weight: 700; color: var(--color-text-primary); }
+.headerActions { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+.cancelBtn {
+  padding: 7px 20px; border-radius: 7px;
+  background: #F1F5F9; color: #64748B;
+  font-size: 12px; border: 1px solid #E2E8F0; cursor: pointer;
+}
+.cancelBtn:hover { background: #E2E8F0; }
+.saveBtn {
+  padding: 7px 20px; border-radius: 7px;
+  background: #1658D6; color: #fff;
+  font-size: 12px; font-weight: 600; border: none; cursor: pointer;
+}
+.saveBtn:hover    { background: #1246B0; }
+.saveBtn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Left profile card ── */
+.profileCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  padding: 28px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+}
+
+/* Avatar */
+.avatarWrap { position: relative; margin-bottom: 14px; }
+.avatarCircle {
+  width: 104px; height: 104px; border-radius: 50%;
+  background: #DBEAFE; border: 2px solid #BFDBFE;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; font-weight: 800; color: #1D4ED8;
+}
+.avatarEditBtn {
+  position: absolute; bottom: 2px; right: 2px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #1658D6; color: #fff;
+  font-size: 12px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatarEditBtn:hover { background: #1246B0; }
+
+.profileName { font-size: 16px; font-weight: 700; color: var(--color-text-primary); text-align: center; }
+.profileRole { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; text-align: center; }
+
+/* Badges */
+.profileBadges { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+.statusBadge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 11px;
+  font-size: 9px; font-weight: 600;
+}
+.statusDot { width: 7px; height: 7px; border-radius: 50%; }
+.twofaBadge {
+  padding: 4px 10px; border-radius: 11px;
+  background: #EFF6FF; color: #1658D6;
+  font-size: 9px; font-weight: 600;
+}
+
+/* Divider */
+.profileDivider { width: 100%; height: 1px; background: #EEF2F7; margin: 16px 0; }
+
+/* Meta items (centered) */
+.profileMeta { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.metaItem { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.metaLabel { font-size: 9px; font-weight: 600; color: var(--color-text-muted); letter-spacing: 0.5px; }
+.metaValue { font-size: 11px; font-weight: 600; color: #374151; }
+
+/* Danger zone */
+.dangerZoneLabel { font-size: 10px; font-weight: 600; color: #374151; margin-bottom: 10px; }
+.resetPasswordBtn {
+  width: 100%; padding: 9px; border-radius: 7px;
+  background: #FEF2F2; color: #DC2626;
+  font-size: 11px; font-weight: 600;
+  border: 1px solid #FECACA; cursor: pointer; margin-bottom: 8px;
+}
+.resetPasswordBtn:hover { background: #FEE2E2; }
+
+/* ── Right column ── */
+.rightCol { display: flex; flex-direction: column; gap: 0; }
+
+/* Sections */
+.section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 9px; overflow: hidden; }
+.sectionDivider { height: 16px; }
+
+.sectionHeader {
+  padding: 14px 20px 12px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.sectionTitle { display: block; font-size: 13px; font-weight: 700; color: var(--color-text-primary); }
+.sectionSub   { display: block; font-size: 10px; color: var(--color-text-muted); margin-top: 2px; }
+
+/* Profile fields */
+.fields { padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.fieldLabel { font-size: 11px; font-weight: 600; color: #374151; }
+
+.inputWrap { position: relative; display: flex; align-items: center; }
+.textInput {
+  width: 340px; padding: 9px 12px; border-radius: 7px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text-primary);
+  font-size: 12px;
+}
+.textInput:focus { outline: none; border-color: #1658D6; }
+.textInputIcon  { padding-left: 30px; }
+.textInputReadonly {
+  background: #F8FAFC; color: #64748B;
+  font-family: monospace; font-size: 12px;
+}
+.inputIcon {
+  position: absolute; left: 10px;
+  font-size: 12px; color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Verified badge (inline next to email) */
+.verifiedBadge {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 10px; padding: 3px 10px; border-radius: 11px;
+  background: #ECFDF5; border: 1px solid #A7F3D0;
+  font-size: 9px; font-weight: 600; color: #065F46; white-space: nowrap;
+}
+.verifiedDot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+
+/* Copy button (inline next to User ID) */
+.copyBtn {
+  margin-left: 8px; padding: 4px 12px; border-radius: 5px;
+  background: #EEF2F7; color: #64748B;
+  font-size: 9px; border: none; cursor: pointer; white-space: nowrap;
+}
+.copyBtn:hover { background: #E2E8F0; }
+
+/* ── Token table ── */
+.tokenTable { width: 100%; }
+.tokenHead {
+  display: grid;
+  grid-template-columns: 1fr 340px 140px;
+  padding: 8px 20px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.tokenColService, .tokenColToken, .tokenColActions {
+  font-size: 9px; font-weight: 600;
+  color: var(--color-text-muted); letter-spacing: 0.8px; text-transform: uppercase;
+}
+
+.tokenRow {
+  display: grid;
+  grid-template-columns: 1fr 340px 140px;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #EEF2F7;
+}
+.tokenRow:last-of-type { border-bottom: none; }
+
+.tokenService { display: flex; align-items: center; gap: 10px; }
+.tokenIcon {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.tokenName { font-size: 11px; font-weight: 600; color: var(--color-text-primary); }
+.tokenDesc { font-size: 9px; color: var(--color-text-muted); margin-top: 1px; }
+
+.tokenValue {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 6px;
+  background: #F8FAFC; border: 1.5px solid var(--color-border);
+  overflow-x: auto;
+}
+.tokenMasked { font-family: monospace; font-size: 11px; color: #64748B; flex: 1; }
+.tokenEye { font-size: 12px; background: none; border: none; cursor: pointer; color: var(--color-text-muted); }
+
+.tokenActions { display: flex; gap: 6px; padding-left: 10px; }
+.copyTokenBtn {
+  padding: 4px 14px; border-radius: 5px;
+  background: #EEF2F7; color: #475569;
+  font-size: 9px; font-weight: 600; border: none; cursor: pointer;
+}
+.copyTokenBtn:hover { background: #E2E8F0; }
+.rotateBtn {
+  padding: 4px 14px; border-radius: 5px;
+  background: #EBF5FF; color: #1D4ED8;
+  font-size: 9px; font-weight: 600; border: none; cursor: pointer;
+}
+.rotateBtn:hover { background: #DBEAFE; }
+
+.tokenEmpty { padding: 14px 20px; font-size: 11px; color: var(--color-text-muted); }
+
+.removeTokenBtn {
+  padding: 4px 8px; border-radius: 5px;
+  background: #FEF2F2; color: #DC2626;
+  font-size: 9px; font-weight: 600; border: none; cursor: pointer;
+}
+.removeTokenBtn:hover { background: #FEE2E2; }
+
+.addTokenRow { padding: 10px 20px; border-top: 1px solid #EEF2F7; }
+.addTokenBtn {
+  padding: 6px 16px; border-radius: 6px;
+  background: #F1F5F9; color: #64748B;
+  font-size: 11px; border: 1px solid #E2E8F0; cursor: pointer;
+}
+.addTokenBtn:hover { background: #E2E8F0; }
+
+/* ── Token modal ── */
+.modalOverlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+  display: flex; align-items: center; justify-content: center; z-index: 200;
+}
+.modal {
+  background: #fff; border-radius: 12px; padding: 28px 32px;
+  width: 420px; box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.modalTitle { font-size: 14px; font-weight: 700; color: var(--color-text-primary); }
+.modalField { display: flex; flex-direction: column; gap: 6px; }
+.modalSelect {
+  width: 100%; padding: 8px 12px; border-radius: 7px;
+  border: 1.5px solid var(--color-border); font-size: 12px;
+  background: var(--color-bg); color: var(--color-text-primary); outline: none;
+}
+.modalSelect:focus { border-color: var(--color-primary); }
+.modalActions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ── Change-password modal ── */
+.pwInputWrap { position: relative; display: flex; align-items: center; }
+.pwInputWrap .textInput { width: 100%; }
+.pwEyeBtn {
+  position: absolute; right: 8px;
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; padding: 0; color: var(--color-text-muted);
+}
+.pwError {
+  font-size: 11px; color: #DC2626;
+  padding: 8px 12px; border-radius: 6px;
+  background: #FEF2F2; border: 1px solid #FECACA;
+}
+
+/* ── Security notice ── */
+.securityNotice {
+  background: #FFFBEB; border: 1px solid #FCD34D;
+  border-radius: 9px; padding: 14px 20px;
+}
+.noticeTitle { font-size: 11px; font-weight: 600; color: #92400E; margin-bottom: 6px; }
+.noticeText  { font-size: 10px; color: #92400E; }

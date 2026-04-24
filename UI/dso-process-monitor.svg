@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840"
+  viewBox="0 0 1280 840"
+  font-family="-apple-system, 'Segoe UI', BlinkMacSystemFont, sans-serif">
+  <rect width="1280" height="840" fill="#EDF2F7"/>
+  <text x="20" y="26" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.8">MAIN — PROCESS MONITOR</text>
+  <rect x="0" y="36" width="1280" height="800" fill="#F1F5F9"/>
+  <rect x="0" y="36" width="220" height="800" fill="#FFFFFF"/>
+  <rect x="219" y="36" width="1" height="800" fill="#E2E8F0"/>
+  <rect x="0" y="36" width="220" height="64" fill="#F8FAFC"/>
+  <rect x="0" y="99" width="220" height="1" fill="#E2E8F0"/>
+  <rect x="18" y="52" width="32" height="32" rx="8" fill="#1658D6"/>
+  <text x="25" y="73" font-size="13" font-weight="800" fill="#FFFFFF">MC</text>
+  <text x="58" y="67" font-size="13" font-weight="700" fill="#1E40AF">DSO</text>
+  <text x="58" y="82" font-size="10" fill="#94A3B8" letter-spacing="0.5">MCP CONTROLLER</text>
+  <text x="18" y="122" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">MAIN</text>
+  <text x="38" y="141" font-size="12" fill="#64748B">Dashboard</text>
+  <text x="38" y="164" font-size="12" fill="#64748B">Task Queue</text>
+  <rect x="10" y="173" width="200" height="22" rx="4" fill="#1658D6" opacity="0.1"/>
+  <rect x="10" y="173" width="3" height="22" rx="1.5" fill="#1658D6"/>
+  <text x="38" y="187" font-size="12" font-weight="600" fill="#1D4ED8">Process Monitor</text>
+  <text x="38" y="210" font-size="12" fill="#64748B">Agents</text>
+  <rect x="14" y="222" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="240" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SETTINGS</text>
+  <text x="38" y="259" font-size="12" fill="#64748B">General</text>
+  <text x="38" y="282" font-size="12" fill="#64748B">MCP Servers</text>
+  <rect x="10" y="290" width="200" height="28" rx="5" fill="#EEF2F7"/>
+  <text x="38" y="309" font-size="12" font-weight="600" fill="#374151">Admin</text>
+  <text x="190" y="309" font-size="10" fill="#94A3B8">▾</text>
+  <text x="38" y="330" font-size="11" fill="#64748B">User Control</text>
+  <text x="38" y="352" font-size="11" fill="#64748B">Role Permission</text>
+  <text x="38" y="374" font-size="12" fill="#64748B">Users</text>
+  <text x="38" y="396" font-size="12" fill="#64748B">Roles</text>
+  <rect x="14" y="408" width="192" height="1" fill="#EEF2F7"/>
+  <text x="18" y="426" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="1.2">SYSTEM</text>
+  <circle cx="28" cy="441" r="4" fill="#10B981"/>
+  <text x="40" y="445" font-size="11" fill="#047857">API Gateway</text>
+  <text x="180" y="445" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="460" r="4" fill="#10B981"/>
+  <text x="40" y="464" font-size="11" fill="#047857">Task Runner</text>
+  <text x="180" y="464" font-size="10" fill="#10B981">●</text>
+  <circle cx="28" cy="479" r="4" fill="#F59E0B"/>
+  <text x="40" y="483" font-size="11" fill="#92400E">Queue Worker</text>
+  <text x="180" y="483" font-size="10" fill="#F59E0B">●</text>
+  <circle cx="28" cy="498" r="4" fill="#10B981"/>
+  <text x="40" y="502" font-size="11" fill="#047857">MCP Bridge</text>
+  <text x="180" y="502" font-size="10" fill="#10B981">●</text>
+  <rect x="0" y="784" width="220" height="52" fill="#F8FAFC"/>
+  <rect x="0" y="784" width="220" height="1" fill="#E2E8F0"/>
+  <circle cx="38" cy="810" r="16" fill="#DBEAFE"/>
+  <circle cx="38" cy="810" r="16" fill="none" stroke="#1658D6" stroke-width="1.5"/>
+  <text x="30" y="815" font-size="11" font-weight="700" fill="#1D4ED8">VN</text>
+  <text x="62" y="806" font-size="12" font-weight="600" fill="#1E293B">Viet Nguyen</text>
+  <text x="62" y="820" font-size="10" fill="#94A3B8">Supervisor</text>
+  <rect x="220" y="36" width="1060" height="60" fill="#F8FAFC"/>
+  <rect x="220" y="95" width="1060" height="1" fill="#E2E8F0"/>
+  <text x="244" y="58" font-size="10" fill="#94A3B8">Main  ›  Process Monitor</text>
+  <text x="244" y="80" font-size="17" font-weight="700" fill="#1E293B">Process Monitor</text>
+  <rect x="1106" y="48" width="130" height="30" rx="7" fill="#1658D6"/>
+  <text x="1120" y="68" font-size="11" font-weight="600" fill="white">⟳  Refresh All</text>
+  <rect x="240" y="108" width="238" height="76" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <rect x="256" y="124" width="32" height="32" rx="8" fill="#1658D6" opacity="0.15"/>
+  <circle cx="272" cy="140" r="8" fill="#1658D6"/>
+  <text x="300" y="135" font-size="11" fill="#64748B">Total Processes</text>
+  <text x="300" y="158" font-size="22" font-weight="800" fill="#1658D6">12</text>
+  <text x="440" y="158" font-size="10" fill="#1658D6">↑</text>
+  <rect x="498" y="108" width="238" height="76" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="514" y="124" width="32" height="32" rx="8" fill="#10B981" opacity="0.15"/>
+  <circle cx="530" cy="140" r="8" fill="#10B981"/>
+  <text x="558" y="135" font-size="11" fill="#64748B">Running Processes</text>
+  <text x="558" y="158" font-size="22" font-weight="800" fill="#10B981">8</text>
+  <text x="698" y="158" font-size="10" fill="#10B981">↑</text>
+  <rect x="756" y="108" width="238" height="76" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <rect x="772" y="124" width="32" height="32" rx="8" fill="#F59E0B" opacity="0.15"/>
+  <circle cx="788" cy="140" r="8" fill="#F59E0B"/>
+  <text x="816" y="135" font-size="11" fill="#64748B">Paused Processes</text>
+  <text x="816" y="158" font-size="22" font-weight="800" fill="#F59E0B">3</text>
+  <text x="956" y="158" font-size="10" fill="#F59E0B">→</text>
+  <rect x="1014" y="108" width="238" height="76" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <rect x="1030" y="124" width="32" height="32" rx="8" fill="#EF4444" opacity="0.15"/>
+  <circle cx="1046" cy="140" r="8" fill="#EF4444"/>
+  <text x="1074" y="135" font-size="11" fill="#64748B">Failed Processes</text>
+  <text x="1074" y="158" font-size="22" font-weight="800" fill="#EF4444">1</text>
+  <text x="1214" y="158" font-size="10" fill="#EF4444">→</text>
+  <rect x="240" y="196" width="200" height="30" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="256" y="216" font-size="11" fill="#94A3B8">🔍  Search processes...</text>
+  <rect x="450" y="196" width="140" height="30" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="466" y="216" font-size="11" fill="#64748B">Status: All  ▾</text>
+  <rect x="600" y="196" width="140" height="30" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="616" y="216" font-size="11" fill="#64748B">Agent: All  ▾</text>
+  <text x="1160" y="216" font-size="11" fill="#94A3B8">6 processes</text>
+  <rect x="240" y="238" width="1020" height="540" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="240" y="238" width="1020" height="36" rx="10" fill="#F8FAFC"/>
+  <rect x="240" y="258" width="1020" height="16" fill="#F8FAFC"/>
+  <rect x="240" y="274" width="1020" height="1" fill="#E2E8F0"/>
+  <text x="264" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">PROCESS</text>
+  <text x="490" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">AGENT</text>
+  <text x="580" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">STATUS</text>
+  <text x="680" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">PROGRESS</text>
+  <text x="810" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">STEPS</text>
+  <text x="880" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">STARTED</text>
+  <text x="980" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">DURATION</text>
+  <text x="1100" y="260" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.8">ACTIONS</text>
+  <rect x="241" y="275" width="1018" height="62" fill="#FAFBFC"/>
+  <rect x="241" y="336" width="1018" height="1" fill="#F1F5F9"/>
+  <rect x="258" y="289" width="28" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="272" y="308" font-size="13" text-anchor="middle">⚙</text>
+  <text x="294" y="301" font-size="12" font-weight="600" fill="#1E293B">Data Pipeline Sync</text>
+  <text x="294" y="317" font-size="10" fill="#94A3B8">ID: PROC-2840</text>
+  <rect x="480" y="293" width="72" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="516" y="307" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Agent-01</text>
+  <rect x="572" y="293" width="76" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="610" y="307" font-size="10" font-weight="600" fill="#10B981" text-anchor="middle">Running</text>
+  <rect x="672" y="299" width="108" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="672" y="299" width="81" height="8" rx="4" fill="#10B981"/>
+  <text x="786" y="308" font-size="10" font-weight="600" fill="#10B981">75%</text>
+  <text x="810" y="305" font-size="11" fill="#374151">9/12</text>
+  <text x="880" y="305" font-size="11" fill="#374151">10:23 AM</text>
+  <text x="980" y="305" font-size="11" fill="#374151">0:14:32</text>
+  <rect x="1090" y="293" width="88" height="24" rx="6" fill="#FFF7ED"/>
+  <text x="1134" y="309" font-size="10" font-weight="600" fill="#C2410C" text-anchor="middle">⏸  Pause</text>
+  <text x="1184" y="309" font-size="10" fill="#1658D6">›</text>
+  <rect x="241" y="337" width="1018" height="62" fill="#FFFFFF"/>
+  <rect x="241" y="398" width="1018" height="1" fill="#F1F5F9"/>
+  <rect x="258" y="351" width="28" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="272" y="370" font-size="13" text-anchor="middle">⚙</text>
+  <text x="294" y="363" font-size="12" font-weight="600" fill="#1E293B">Model Inference Job</text>
+  <text x="294" y="379" font-size="10" fill="#94A3B8">ID: PROC-2841</text>
+  <rect x="480" y="355" width="72" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="516" y="369" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Agent-02</text>
+  <rect x="572" y="355" width="76" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="610" y="369" font-size="10" font-weight="600" fill="#10B981" text-anchor="middle">Running</text>
+  <rect x="672" y="361" width="108" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="672" y="361" width="43" height="8" rx="4" fill="#10B981"/>
+  <text x="786" y="370" font-size="10" font-weight="600" fill="#10B981">40%</text>
+  <text x="810" y="367" font-size="11" fill="#374151">4/10</text>
+  <text x="880" y="367" font-size="11" fill="#374151">10:30 AM</text>
+  <text x="980" y="367" font-size="11" fill="#374151">0:07:18</text>
+  <rect x="1090" y="355" width="88" height="24" rx="6" fill="#FFF7ED"/>
+  <text x="1134" y="371" font-size="10" font-weight="600" fill="#C2410C" text-anchor="middle">⏸  Pause</text>
+  <text x="1184" y="371" font-size="10" fill="#1658D6">›</text>
+  <rect x="241" y="399" width="1018" height="62" fill="#FAFBFC"/>
+  <rect x="241" y="460" width="1018" height="1" fill="#F1F5F9"/>
+  <rect x="258" y="413" width="28" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="272" y="432" font-size="13" text-anchor="middle">⚙</text>
+  <text x="294" y="425" font-size="12" font-weight="600" fill="#1E293B">API Health Check</text>
+  <text x="294" y="441" font-size="10" fill="#94A3B8">ID: PROC-2842</text>
+  <rect x="480" y="417" width="72" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="516" y="431" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Agent-03</text>
+  <rect x="572" y="417" width="76" height="20" rx="10" fill="#EFF6FF"/>
+  <text x="610" y="431" font-size="10" font-weight="600" fill="#1658D6" text-anchor="middle">Completed</text>
+  <rect x="672" y="423" width="108" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="672" y="423" width="108" height="8" rx="4" fill="#1658D6"/>
+  <text x="786" y="432" font-size="10" font-weight="600" fill="#1658D6">100%</text>
+  <text x="810" y="429" font-size="11" fill="#374151">8/8</text>
+  <text x="880" y="429" font-size="11" fill="#374151">09:45 AM</text>
+  <text x="980" y="429" font-size="11" fill="#374151">0:02:11</text>
+  <rect x="1090" y="417" width="88" height="24" rx="6" fill="#EFF6FF"/>
+  <text x="1134" y="433" font-size="10" font-weight="600" fill="#1D4ED8" text-anchor="middle">↺  Re-run</text>
+  <text x="1184" y="433" font-size="10" fill="#1658D6">›</text>
+  <rect x="241" y="461" width="1018" height="62" fill="#FFFFFF"/>
+  <rect x="241" y="522" width="1018" height="1" fill="#F1F5F9"/>
+  <rect x="258" y="475" width="28" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="272" y="494" font-size="13" text-anchor="middle">⚙</text>
+  <text x="294" y="487" font-size="12" font-weight="600" fill="#1E293B">Report Generation</text>
+  <text x="294" y="503" font-size="10" fill="#94A3B8">ID: PROC-2843</text>
+  <rect x="480" y="479" width="72" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="516" y="493" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Agent-01</text>
+  <rect x="572" y="479" width="76" height="20" rx="10" fill="#FFFBEB"/>
+  <text x="610" y="493" font-size="10" font-weight="600" fill="#F59E0B" text-anchor="middle">Paused</text>
+  <rect x="672" y="485" width="108" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="672" y="485" width="64" height="8" rx="4" fill="#F59E0B"/>
+  <text x="786" y="494" font-size="10" font-weight="600" fill="#F59E0B">60%</text>
+  <text x="810" y="491" font-size="11" fill="#374151">6/10</text>
+  <text x="880" y="491" font-size="11" fill="#374151">10:15 AM</text>
+  <text x="980" y="491" font-size="11" fill="#374151">0:22:05</text>
+  <rect x="1090" y="479" width="88" height="24" rx="6" fill="#ECFDF5"/>
+  <text x="1134" y="495" font-size="10" font-weight="600" fill="#065F46" text-anchor="middle">▶  Resume</text>
+  <text x="1184" y="495" font-size="10" fill="#1658D6">›</text>
+  <rect x="241" y="523" width="1018" height="62" fill="#FAFBFC"/>
+  <rect x="241" y="584" width="1018" height="1" fill="#F1F5F9"/>
+  <rect x="258" y="537" width="28" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="272" y="556" font-size="13" text-anchor="middle">⚙</text>
+  <text x="294" y="549" font-size="12" font-weight="600" fill="#1E293B">Config Sync Task</text>
+  <text x="294" y="565" font-size="10" fill="#94A3B8">ID: PROC-2844</text>
+  <rect x="480" y="541" width="72" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="516" y="555" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Agent-04</text>
+  <rect x="572" y="541" width="76" height="20" rx="10" fill="#FEF2F2"/>
+  <text x="610" y="555" font-size="10" font-weight="600" fill="#EF4444" text-anchor="middle">Failed</text>
+  <rect x="672" y="547" width="108" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="672" y="547" width="32" height="8" rx="4" fill="#EF4444"/>
+  <text x="786" y="556" font-size="10" font-weight="600" fill="#EF4444">30%</text>
+  <text x="810" y="553" font-size="11" fill="#374151">3/10</text>
+  <text x="880" y="553" font-size="11" fill="#374151">10:05 AM</text>
+  <text x="980" y="553" font-size="11" fill="#374151">0:05:33</text>
+  <rect x="1090" y="541" width="88" height="24" rx="6" fill="#FEF2F2"/>
+  <text x="1134" y="557" font-size="10" font-weight="600" fill="#B91C1C" text-anchor="middle">↺  Retry</text>
+  <text x="1184" y="557" font-size="10" fill="#1658D6">›</text>
+  <rect x="241" y="585" width="1018" height="62" fill="#FFFFFF"/>
+  <rect x="258" y="599" width="28" height="28" rx="7" fill="#EFF6FF"/>
+  <text x="272" y="618" font-size="13" text-anchor="middle">⚙</text>
+  <text x="294" y="611" font-size="12" font-weight="600" fill="#1E293B">Backup Routine</text>
+  <text x="294" y="627" font-size="10" fill="#94A3B8">ID: PROC-2845</text>
+  <rect x="480" y="603" width="72" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="516" y="617" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Agent-02</text>
+  <rect x="572" y="603" width="76" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="610" y="617" font-size="10" font-weight="600" fill="#10B981" text-anchor="middle">Running</text>
+  <rect x="672" y="609" width="108" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="672" y="609" width="21" height="8" rx="4" fill="#10B981"/>
+  <text x="786" y="618" font-size="10" font-weight="600" fill="#10B981">20%</text>
+  <text x="810" y="615" font-size="11" fill="#374151">2/10</text>
+  <text x="880" y="615" font-size="11" fill="#374151">10:35 AM</text>
+  <text x="980" y="615" font-size="11" fill="#374151">0:02:44</text>
+  <rect x="1090" y="603" width="88" height="24" rx="6" fill="#FFF7ED"/>
+  <text x="1134" y="619" font-size="10" font-weight="600" fill="#C2410C" text-anchor="middle">⏸  Pause</text>
+  <text x="1184" y="619" font-size="10" fill="#1658D6">›</text>
+</svg>

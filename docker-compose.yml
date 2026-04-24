@@ -1,0 +1,298 @@
+services:
+
+  # ── PostgreSQL 15 ────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: dso-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB:-dso}
+      POSTGRES_USER:     ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dso_postgres_2026}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-dso}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── PgBouncer (connection pooler) ───────────────────────────────
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: dso-pgbouncer
+    restart: unless-stopped
+    environment:
+      DB_USER:     ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-dso_postgres_2026}
+      DB_HOST:     postgres
+      DB_PORT:     5432
+      DB_NAME:     ${POSTGRES_DB:-dso}
+      POOL_MODE:         transaction
+      MAX_CLIENT_CONN:   1000
+      DEFAULT_POOL_SIZE: 25
+      AUTH_TYPE:         scram-sha-256
+      SERVER_RESET_QUERY: DISCARD ALL
+    ports:
+      - "${PGBOUNCER_PORT:-6432}:5432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dso-network
+
+  # ── Redis ────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: dso-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD:-dso_redis_2026}
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-dso_redis_2026}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── RabbitMQ ─────────────────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: dso-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER:  ${RABBITMQ_USER:-dso}
+      RABBITMQ_DEFAULT_PASS:  ${RABBITMQ_PASSWORD:-dso_rabbit_2026}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-dso}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── HashiCorp Vault (dev mode) ───────────────────────────────────
+  # In-memory dev server — data is lost on restart, no TLS, always unsealed.
+  # For production replace with a persistent Vault setup.
+  vault:
+    image: hashicorp/vault:latest
+    container_name: vault
+    restart: unless-stopped
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID:  ${VAULT_TOKEN:-dso_vault_token_dev}
+      SKIP_SETCAP: true
+      SKIP_CHOWN: true
+    ports:
+      - "8200:8200"
+    # networks:
+    #   - dso-network
+
+  # ── DSO Vault MCP ────────────────────────────────────────────────
+  # Single image: official vault-mcp-server binary + Python inspector.
+  # Binary runs internally on port 8080; inspector REST API on port 8090.
+  dso-vault-mcp:
+    image: localhost/dso-vault-mcp:0.1
+    container_name: dso-vault-mcp
+    restart: unless-stopped
+    environment:
+      VAULT_ADDR:              http://vault:8200
+      VAULT_TOKEN:             ${VAULT_TOKEN:-dso_vault_token_dev}
+      VAULT_NAMESPACE:         ${VAULT_NAMESPACE:-}
+      VAULT_MCP_INTERNAL_PORT: 8080
+      HOST:                    0.0.0.0
+      PORT:                    8090
+      LOG_LEVEL:               ${LOG_LEVEL:-INFO}
+      MCP_CONNECT_TIMEOUT:     10
+    ports:
+      - "${VAULT_MCP_PORT:-8090}:8090"
+    depends_on:
+      vault:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8090/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - dso-network
+
+  # ── Auth Service ─────────────────────────────────────────────────
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    container_name: dso-auth-service
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      PGBOUNCER_HOST: pgbouncer
+      REDIS_HOST: redis
+    volumes:
+      - ./services/auth-service/keys:/app/keys:ro
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8001/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── Supervisor Service ───────────────────────────────────────────
+  supervisor-service:
+    build:
+      context: ./services/supervisor-service
+      dockerfile: Dockerfile
+    container_name: dso-supervisor
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    environment:
+      PGBOUNCER_HOST: pgbouncer
+      REDIS_HOST: redis
+      AUTH_SERVICE_URL: http://auth-service:8001
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8002/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── General Services ─────────────────────────────────────────────
+  general-services:
+    build:
+      context: ./services/general-services
+      dockerfile: Dockerfile
+    container_name: dso-general-services
+    restart: unless-stopped
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+    environment:
+      PGBOUNCER_HOST: pgbouncer
+      REDIS_HOST: redis
+      AUTH_SERVICE_URL: http://auth-service:8001
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8003/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── User Control Service ─────────────────────────────────────────
+  user-control-service:
+    build:
+      context: ./services/user-control-service
+      dockerfile: Dockerfile
+    container_name: dso-user-control
+    restart: unless-stopped
+    ports:
+      - "8004:8004"
+    env_file:
+      - .env
+    environment:
+      PGBOUNCER_HOST: pgbouncer
+      REDIS_HOST: redis
+      AUTH_SERVICE_URL: http://auth-service:8001
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8004/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+  # ── MCP Service ──────────────────────────────────────────────────
+  mcp-service:
+    build:
+      context: ./services/mcp-service
+      dockerfile: Dockerfile
+    container_name: dso-mcp-service
+    restart: unless-stopped
+    ports:
+      - "8005:8005"
+    env_file:
+      - .env
+    environment:
+      PGBOUNCER_HOST:   pgbouncer
+      REDIS_HOST:       redis
+      AUTH_SERVICE_URL: http://auth-service:8001
+      VAULT_MCP_URL:    http://dso-vault-mcp:8090
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      dso-vault-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8005/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dso-network
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+
+networks:
+  dso-network:
+    driver: bridge
