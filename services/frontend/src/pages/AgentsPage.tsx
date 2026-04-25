@@ -1,6 +1,15 @@
-import { useEffect, useState } from 'react'
-import { taskService, Agent } from '@/services/taskService'
+import { useState } from 'react'
 import styles from './AgentsPage.module.css'
+
+interface Agent {
+  id: string
+  name: string
+  status: 'online' | 'offline' | 'busy'
+  max_concurrent_tasks: number
+  active_task_count: number
+  last_heartbeat_at: string | null
+  created_at: string
+}
 
 const MOCK_AGENTS: Agent[] = [
   { id: '1', name: 'Agent-01', status: 'online', max_concurrent_tasks: 5, active_task_count: 3, last_heartbeat_at: new Date().toISOString(), created_at: '2026-01-01T00:00:00Z' },
@@ -16,11 +25,8 @@ const STATUS_MAP: Record<string, { bg: string; color: string; dot: string }> = {
 }
 
 export default function AgentsPage() {
-  const [agents, setAgents] = useState<Agent[]>(MOCK_AGENTS)
+  const agents = MOCK_AGENTS
 
-  useEffect(() => {
-    taskService.agents().then(setAgents).catch(() => {})
-  }, [])
 
   const online    = agents.filter((a) => a.status === 'online').length
   const busy      = agents.filter((a) => a.status === 'busy').length

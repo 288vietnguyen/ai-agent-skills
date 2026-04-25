@@ -5,12 +5,12 @@ import { usePermissionStore } from '@/store/permissionStore'
 import styles from './TaskQueuePage.module.css'
 
 const MOCK_TASKS: Task[] = [
-  { id: '1', task_code: 'TASK-2847', name: 'Data Pipeline Sync',  status: 'running',   priority: 'high',   agent_name: 'Agent-01', pipeline: 'Data Sync',   tags: ['prod', 'scheduled'], timeout_minutes: 30, progress_pct: 75,  steps_completed: 9,  steps_total: 12, elapsed: '14m 32s', created_at: '2026-04-19T10:23:00Z' },
-  { id: '2', task_code: 'TASK-2848', name: 'Model Inference Job', status: 'running',   priority: 'medium', agent_name: 'Agent-02', pipeline: 'ML Inference', tags: ['ml'],              timeout_minutes: 60, progress_pct: 40,  steps_completed: 4,  steps_total: 10, elapsed: '7m 18s',  created_at: '2026-04-19T10:30:00Z' },
-  { id: '3', task_code: 'TASK-2849', name: 'API Health Check',    status: 'completed', priority: 'low',    agent_name: 'Agent-03', pipeline: 'Health',      tags: ['monitor'],         timeout_minutes: 5,  progress_pct: 100, steps_completed: 8,  steps_total: 8,  elapsed: '2m 11s',  created_at: '2026-04-19T09:45:00Z' },
-  { id: '4', task_code: 'TASK-2850', name: 'Report Generation',   status: 'paused',    priority: 'medium', agent_name: 'Agent-01', pipeline: 'Reports',     tags: ['weekly'],          timeout_minutes: 45, progress_pct: 60,  steps_completed: 6,  steps_total: 10, elapsed: '22m 5s',  created_at: '2026-04-19T10:15:00Z' },
-  { id: '5', task_code: 'TASK-2851', name: 'Config Sync Task',    status: 'failed',    priority: 'high',   agent_name: 'Agent-04', pipeline: 'Config',      tags: ['infra'],           timeout_minutes: 10, progress_pct: 30,  steps_completed: 3,  steps_total: 10, elapsed: '5m 33s',  created_at: '2026-04-19T10:05:00Z' },
-  { id: '6', task_code: 'TASK-2852', name: 'Backup Routine',      status: 'queued',    priority: 'low',    agent_name: '—',        pipeline: 'Backup',      tags: ['nightly'],         timeout_minutes: 20, progress_pct: 0,   steps_completed: 0,  steps_total: 8,  elapsed: undefined, created_at: '2026-04-19T10:40:00Z' },
+  { id: '1', task_code: 'TASK-2847', name: 'Data Pipeline Sync',  status: 'running',   priority: 'high',   pipeline: 'Data Sync',   tags: ['prod', 'scheduled'], timeout_minutes: 30, progress_pct: 75,  steps_completed: 9,  steps_total: 12, elapsed: '14m 32s', created_at: '2026-04-19T10:23:00Z' },
+  { id: '2', task_code: 'TASK-2848', name: 'Model Inference Job', status: 'running',   priority: 'medium', pipeline: 'ML Inference', tags: ['ml'],              timeout_minutes: 60, progress_pct: 40,  steps_completed: 4,  steps_total: 10, elapsed: '7m 18s',  created_at: '2026-04-19T10:30:00Z' },
+  { id: '3', task_code: 'TASK-2849', name: 'API Health Check',    status: 'completed', priority: 'low',    pipeline: 'Health',      tags: ['monitor'],         timeout_minutes: 5,  progress_pct: 100, steps_completed: 8,  steps_total: 8,  elapsed: '2m 11s',  created_at: '2026-04-19T09:45:00Z' },
+  { id: '4', task_code: 'TASK-2850', name: 'Report Generation',   status: 'paused',    priority: 'medium', pipeline: 'Reports',     tags: ['weekly'],          timeout_minutes: 45, progress_pct: 60,  steps_completed: 6,  steps_total: 10, elapsed: '22m 5s',  created_at: '2026-04-19T10:15:00Z' },
+  { id: '5', task_code: 'TASK-2851', name: 'Config Sync Task',    status: 'failed',    priority: 'high',   pipeline: 'Config',      tags: ['infra'],           timeout_minutes: 10, progress_pct: 30,  steps_completed: 3,  steps_total: 10, elapsed: '5m 33s',  created_at: '2026-04-19T10:05:00Z' },
+  { id: '6', task_code: 'TASK-2852', name: 'Backup Routine',      status: 'queued',    priority: 'low',    pipeline: 'Backup',      tags: ['nightly'],         timeout_minutes: 20, progress_pct: 0,   steps_completed: 0,  steps_total: 8,  elapsed: undefined, created_at: '2026-04-19T10:40:00Z' },
 ]
 
 const STATUS_FILTERS: { label: string; value: TaskStatus | 'all' }[] = [
@@ -101,7 +101,6 @@ export default function TaskQueuePage() {
                 </td>
                 <td><PriorityBadge p={task.priority} /></td>
                 <td><StatusBadge s={task.status} /></td>
-                <td><span className={styles.agentPill}>{task.agent_name}</span></td>
                 <td>
                   <div className={styles.progressCell}>
                     <div className={styles.progressTrack}>

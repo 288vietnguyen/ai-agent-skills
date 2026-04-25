@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.redis_client import init_redis, close_redis
-from app.routers import tasks, agents, process_monitor, websocket, health, execute
+from app.routers import tasks, process_monitor, websocket, health, execute
 
 logging.basicConfig(
     level=settings.log_level.upper(),
@@ -37,7 +37,6 @@ app.add_middleware(
 
 app.include_router(tasks.router)
 app.include_router(execute.router)
-app.include_router(agents.router)
 app.include_router(process_monitor.router)
 app.include_router(websocket.router)
 app.include_router(health.router)

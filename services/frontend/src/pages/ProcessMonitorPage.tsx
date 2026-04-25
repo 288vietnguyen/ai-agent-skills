@@ -4,12 +4,12 @@ import { taskService, Task, TaskStatus } from '@/services/taskService'
 import styles from './ProcessMonitorPage.module.css'
 
 const MOCK_PROCESSES: Task[] = [
-  { id: '1', task_code: 'PROC-2840', name: 'Data Pipeline Sync',  status: 'running',   priority: 'high',   agent_name: 'Agent-01', timeout_minutes: 30, progress_pct: 75,  steps_completed: 9,  steps_total: 12, elapsed: '0:14:32', created_at: '2026-04-19T10:23:00Z' },
-  { id: '2', task_code: 'PROC-2841', name: 'Model Inference Job', status: 'running',   priority: 'medium', agent_name: 'Agent-02', timeout_minutes: 60, progress_pct: 40,  steps_completed: 4,  steps_total: 10, elapsed: '0:07:18', created_at: '2026-04-19T10:30:00Z' },
-  { id: '3', task_code: 'PROC-2842', name: 'API Health Check',    status: 'completed', priority: 'low',    agent_name: 'Agent-03', timeout_minutes: 5,  progress_pct: 100, steps_completed: 8,  steps_total: 8,  elapsed: '0:02:11', created_at: '2026-04-19T09:45:00Z' },
-  { id: '4', task_code: 'PROC-2843', name: 'Report Generation',   status: 'paused',    priority: 'medium', agent_name: 'Agent-01', timeout_minutes: 45, progress_pct: 60,  steps_completed: 6,  steps_total: 10, elapsed: '0:22:05', created_at: '2026-04-19T10:15:00Z' },
-  { id: '5', task_code: 'PROC-2844', name: 'Config Sync Task',    status: 'failed',    priority: 'high',   agent_name: 'Agent-04', timeout_minutes: 10, progress_pct: 30,  steps_completed: 3,  steps_total: 10, elapsed: '0:05:33', created_at: '2026-04-19T10:05:00Z' },
-  { id: '6', task_code: 'PROC-2845', name: 'Backup Routine',      status: 'running',   priority: 'low',    agent_name: 'Agent-02', timeout_minutes: 20, progress_pct: 20,  steps_completed: 2,  steps_total: 10, elapsed: '0:02:44', created_at: '2026-04-19T10:35:00Z' },
+  { id: '1', task_code: 'PROC-2840', name: 'Data Pipeline Sync',  status: 'running',   priority: 'high',   timeout_minutes: 30, progress_pct: 75,  steps_completed: 9,  steps_total: 12, elapsed: '0:14:32', created_at: '2026-04-19T10:23:00Z' },
+  { id: '2', task_code: 'PROC-2841', name: 'Model Inference Job', status: 'running',   priority: 'medium', timeout_minutes: 60, progress_pct: 40,  steps_completed: 4,  steps_total: 10, elapsed: '0:07:18', created_at: '2026-04-19T10:30:00Z' },
+  { id: '3', task_code: 'PROC-2842', name: 'API Health Check',    status: 'completed', priority: 'low',    timeout_minutes: 5,  progress_pct: 100, steps_completed: 8,  steps_total: 8,  elapsed: '0:02:11', created_at: '2026-04-19T09:45:00Z' },
+  { id: '4', task_code: 'PROC-2843', name: 'Report Generation',   status: 'paused',    priority: 'medium', timeout_minutes: 45, progress_pct: 60,  steps_completed: 6,  steps_total: 10, elapsed: '0:22:05', created_at: '2026-04-19T10:15:00Z' },
+  { id: '5', task_code: 'PROC-2844', name: 'Config Sync Task',    status: 'failed',    priority: 'high',   timeout_minutes: 10, progress_pct: 30,  steps_completed: 3,  steps_total: 10, elapsed: '0:05:33', created_at: '2026-04-19T10:05:00Z' },
+  { id: '6', task_code: 'PROC-2845', name: 'Backup Routine',      status: 'running',   priority: 'low',    timeout_minutes: 20, progress_pct: 20,  steps_completed: 2,  steps_total: 10, elapsed: '0:02:44', created_at: '2026-04-19T10:35:00Z' },
 ]
 
 type ActionType = 'pause' | 'resume' | 'retry' | 'rerun'
@@ -27,8 +27,6 @@ export default function ProcessMonitorPage() {
   const [processes, setProcesses] = useState<Task[]>(MOCK_PROCESSES)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
-  const [agentFilter, setAgentFilter] = useState('all')
-
   useEffect(() => {
     taskService.processMonitor()
       .then((data) => setProcesses(data.tasks))
@@ -42,13 +40,10 @@ export default function ProcessMonitorPage() {
     failed: processes.filter(p => p.status === 'failed').length,
   }
 
-  const agents = [...new Set(processes.map(p => p.agent_name))].filter(Boolean)
-
   const filtered = processes.filter((p) => {
     const matchStatus = statusFilter === 'all' || p.status === statusFilter
-    const matchAgent = agentFilter === 'all' || p.agent_name === agentFilter
     const matchSearch = !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.task_code.toLowerCase().includes(search.toLowerCase())
-    return matchStatus && matchAgent && matchSearch
+    return matchStatus && matchSearch
   })
 
   const handleAction = async (process: Task, type: ActionType) => {
@@ -80,10 +75,6 @@ export default function ProcessMonitorPage() {
           <option value="failed">Failed</option>
           <option value="queued">Queued</option>
         </select>
-        <select className={styles.select} value={agentFilter} onChange={(e) => setAgentFilter(e.target.value)}>
-          <option value="all">Agent: All</option>
-          {agents.map((a) => <option key={a}>{a}</option>)}
-        </select>
         <span className={styles.countLabel}>{filtered.length} processes</span>
         <button className={styles.refreshBtn}>⟳ Refresh All</button>
       </div>
@@ -94,7 +85,6 @@ export default function ProcessMonitorPage() {
           <thead>
             <tr>
               <th>Process</th>
-              <th>Agent</th>
               <th>Status</th>
               <th>Progress</th>
               <th>Steps</th>
@@ -115,7 +105,6 @@ export default function ProcessMonitorPage() {
                       <div className={styles.processCode}>ID: {p.task_code}</div>
                     </div>
                   </td>
-                  <td><span className={styles.agentPill}>{p.agent_name}</span></td>
                   <td><StatusBadge status={p.status} /></td>
                   <td>
                     <div className={styles.progressCell}>

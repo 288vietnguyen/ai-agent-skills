@@ -39,7 +39,3 @@ async def get_public_key():
     return pub_key
 
 
-def invalidate_cache() -> None:
-    global _cached_key, _cached_at
-    _cached_key = None
-    _cached_at = 0.0

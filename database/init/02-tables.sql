@@ -119,47 +119,33 @@ CREATE TABLE rbac.user_policies (
   updated_by           UUID        REFERENCES auth.users(id) ON DELETE SET NULL
 );
 
--- ── Infrastructure (agents before tasks FK) ──────────────────────
-
-CREATE TABLE tasks.agents (
-  id                   UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
-  name                 VARCHAR(50) UNIQUE NOT NULL,
-  status               VARCHAR(10) DEFAULT 'offline'
-                       CHECK (status IN ('online','offline','busy')),
-  max_concurrent_tasks INT         DEFAULT 5,
-  created_at           TIMESTAMP   DEFAULT NOW(),
-  last_heartbeat_at    TIMESTAMP
-);
-
 -- ── Tasks ────────────────────────────────────────────────────────
 
 CREATE TABLE tasks.tasks (
-  id                UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
-  task_code         VARCHAR(20) UNIQUE NOT NULL,
-  name              VARCHAR(200) NOT NULL,
-  description       TEXT,
-  status            VARCHAR(15) DEFAULT 'queued'
-                    CHECK (status IN ('queued','running','paused','completed','failed','cancelled')),
-  priority          VARCHAR(10) DEFAULT 'medium'
-                    CHECK (priority IN ('high','medium','low')),
-  pipeline          VARCHAR(100),
-  assigned_agent_id UUID        REFERENCES tasks.agents(id) ON DELETE SET NULL,
-  created_by        UUID        REFERENCES auth.users(id) ON DELETE SET NULL,
-  tags              TEXT[],
-  labels            JSONB,
-  timeout_minutes   INT         DEFAULT 30,
-  progress_pct      SMALLINT    DEFAULT 0 CHECK (progress_pct BETWEEN 0 AND 100),
-  created_at        TIMESTAMP   DEFAULT NOW(),
-  started_at        TIMESTAMP,
-  completed_at      TIMESTAMP,
-  error_message     TEXT,
-  metadata          JSONB
+  id              UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+  task_code       VARCHAR(20) UNIQUE NOT NULL,
+  name            VARCHAR(200) NOT NULL,
+  description     TEXT,
+  status          VARCHAR(15) DEFAULT 'queued'
+                  CHECK (status IN ('queued','running','paused','completed','failed','cancelled')),
+  priority        VARCHAR(10) DEFAULT 'medium'
+                  CHECK (priority IN ('high','medium','low')),
+  pipeline        VARCHAR(100),
+  created_by      UUID,
+  tags            TEXT[],
+  labels          JSONB,
+  timeout_minutes INT         DEFAULT 30,
+  progress_pct    SMALLINT    DEFAULT 0 CHECK (progress_pct BETWEEN 0 AND 100),
+  created_at      TIMESTAMPTZ DEFAULT NOW(),
+  started_at      TIMESTAMPTZ,
+  completed_at    TIMESTAMPTZ,
+  error_message   TEXT,
+  metadata        JSONB
 );
 
-CREATE INDEX idx_tasks_status         ON tasks.tasks(status);
-CREATE INDEX idx_tasks_assigned_agent ON tasks.tasks(assigned_agent_id);
-CREATE INDEX idx_tasks_created_by     ON tasks.tasks(created_by);
-CREATE INDEX idx_tasks_created_at     ON tasks.tasks(created_at DESC);
+CREATE INDEX idx_tasks_status     ON tasks.tasks(status);
+CREATE INDEX idx_tasks_created_by ON tasks.tasks(created_by);
+CREATE INDEX idx_tasks_created_at ON tasks.tasks(created_at DESC);
 
 CREATE TABLE tasks.task_steps (
   id            UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -168,8 +154,8 @@ CREATE TABLE tasks.task_steps (
   name          VARCHAR(200) NOT NULL,
   status        VARCHAR(10) DEFAULT 'pending'
                 CHECK (status IN ('pending','running','completed','failed','skipped')),
-  started_at    TIMESTAMP,
-  completed_at  TIMESTAMP,
+  started_at    TIMESTAMPTZ,
+  completed_at  TIMESTAMPTZ,
   duration_ms   INT,
   error_message TEXT,
   UNIQUE (task_id, step_order)
@@ -181,7 +167,7 @@ CREATE TABLE tasks.task_logs (
   id        BIGSERIAL   PRIMARY KEY,
   task_id   UUID        NOT NULL REFERENCES tasks.tasks(id) ON DELETE CASCADE,
   step_id   UUID        REFERENCES tasks.task_steps(id) ON DELETE SET NULL,
-  logged_at TIMESTAMP   DEFAULT NOW(),
+  logged_at TIMESTAMPTZ DEFAULT NOW(),
   level     VARCHAR(5)  NOT NULL
             CHECK (level IN ('INFO','WARN','ERROR','STEP','LIVE','DEBUG')),
   message   TEXT        NOT NULL
@@ -189,19 +175,6 @@ CREATE TABLE tasks.task_logs (
 
 CREATE INDEX idx_task_logs_task_id   ON tasks.task_logs(task_id);
 CREATE INDEX idx_task_logs_logged_at ON tasks.task_logs(logged_at DESC);
-
-CREATE TABLE tasks.task_resources (
-  id           BIGSERIAL    PRIMARY KEY,
-  task_id      UUID         NOT NULL REFERENCES tasks.tasks(id) ON DELETE CASCADE,
-  recorded_at  TIMESTAMP    DEFAULT NOW(),
-  cpu_pct      SMALLINT     CHECK (cpu_pct BETWEEN 0 AND 100),
-  memory_pct   SMALLINT     CHECK (memory_pct BETWEEN 0 AND 100),
-  disk_io_mbps NUMERIC(8,2),
-  network_mbps NUMERIC(8,2)
-);
-
-CREATE INDEX idx_task_resources_task_id     ON tasks.task_resources(task_id);
-CREATE INDEX idx_task_resources_recorded_at ON tasks.task_resources(recorded_at DESC);
 
 -- ── MCP ──────────────────────────────────────────────────────────
 

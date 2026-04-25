@@ -1,7 +1,7 @@
 import asyncio
 import json
 import uuid
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import StreamingResponse
@@ -9,13 +9,16 @@ from sqlalchemy import select, func, and_
 from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import get_db
+from app.database import get_db, AsyncSessionLocal
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from app.deps import require_auth, require_permission, ws_auth
-from app.models.supervisor import Agent, Task, TaskStep, TaskLog, TaskResource
+
+_bearer_opt = HTTPBearer(auto_error=False)
+from app.models.supervisor import Task, TaskStep, TaskLog
 from app.redis_client import get_redis
 from app.schemas.supervisor import (
     TaskOut, TaskDetailOut, TaskCreate, TaskUpdate,
-    TaskLogCreate, TaskLogOut, TaskStepOut, TaskStepUpdate, TaskResourcesOut,
+    TaskLogCreate, TaskLogOut, TaskStepOut, TaskStepUpdate,
 )
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
@@ -26,7 +29,7 @@ TASK_EVENTS_CHANNEL = "tasks:events:{task_id}"
 def _elapsed(started_at: datetime | None) -> str | None:
     if not started_at:
         return None
-    delta = datetime.utcnow() - started_at
+    delta = datetime.now(timezone.utc) - started_at
     s = int(delta.total_seconds())
     return f"{s // 60}m {s % 60}s" if s >= 60 else f"{s}s"
 
@@ -41,8 +44,6 @@ def _to_task_out(task: Task) -> TaskOut:
         status=task.status,
         priority=task.priority,
         pipeline=task.pipeline,
-        assigned_agent_id=task.assigned_agent_id,
-        agent_name=task.agent.name if task.agent else None,
         tags=task.tags,
         timeout_minutes=task.timeout_minutes,
         progress_pct=task.progress_pct,
@@ -65,7 +66,6 @@ def _generate_task_code() -> str:
 @router.get("", response_model=list[TaskOut])
 async def list_tasks(
     status_filter: str | None = Query(None, alias="status"),
-    agent_id: uuid.UUID | None = Query(None),
     search: str | None = Query(None),
     limit: int = Query(50, le=200),
     offset: int = Query(0),
@@ -74,7 +74,7 @@ async def list_tasks(
 ):
     q = (
         select(Task)
-        .options(selectinload(Task.agent), selectinload(Task.steps))
+        .options(selectinload(Task.steps))
         .order_by(Task.created_at.desc())
         .limit(limit)
         .offset(offset)
@@ -82,8 +82,6 @@ async def list_tasks(
     conditions = []
     if status_filter:
         conditions.append(Task.status == status_filter)
-    if agent_id:
-        conditions.append(Task.assigned_agent_id == agent_id)
     if search:
         conditions.append(Task.name.ilike(f"%{search}%"))
     if conditions:
@@ -106,7 +104,6 @@ async def create_task(
         description=body.description,
         priority=body.priority,
         pipeline=body.pipeline,
-        assigned_agent_id=body.assigned_agent_id,
         created_by=uuid.UUID(payload["sub"]),
         tags=body.tags,
         labels=body.labels,
@@ -122,14 +119,10 @@ async def create_task(
     await db.commit()
     await db.refresh(task)
 
-    # reload with relationships
     result = await db.execute(
-        select(Task)
-        .options(selectinload(Task.agent), selectinload(Task.steps))
-        .where(Task.id == task.id)
+        select(Task).options(selectinload(Task.steps)).where(Task.id == task.id)
     )
-    task = result.scalar_one()
-    return _to_task_out(task)
+    return _to_task_out(result.scalar_one())
 
 
 @router.get("/{task_id}", response_model=TaskDetailOut)
@@ -139,28 +132,11 @@ async def get_task(
     _: dict = Depends(require_auth),
 ):
     result = await db.execute(
-        select(Task)
-        .options(
-            selectinload(Task.agent),
-            selectinload(Task.steps),
-            selectinload(Task.resources),
-        )
-        .where(Task.id == task_id)
+        select(Task).options(selectinload(Task.steps)).where(Task.id == task_id)
     )
     task = result.scalar_one_or_none()
     if not task:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
-
-    latest_res = sorted(task.resources, key=lambda r: r.recorded_at, reverse=True)
-    resources = None
-    if latest_res:
-        r = latest_res[0]
-        resources = TaskResourcesOut(
-            cpu_pct=float(r.cpu_pct) if r.cpu_pct is not None else None,
-            mem_pct=float(r.memory_pct) if r.memory_pct is not None else None,
-            disk_io_mbps=float(r.disk_io_mbps) if r.disk_io_mbps is not None else None,
-            net_mbps=float(r.network_mbps) if r.network_mbps is not None else None,
-        )
 
     steps_completed = sum(1 for s in task.steps if s.status == "completed")
 
@@ -172,8 +148,6 @@ async def get_task(
         status=task.status,
         priority=task.priority,
         pipeline=task.pipeline,
-        assigned_agent_id=task.assigned_agent_id,
-        agent_name=task.agent.name if task.agent else None,
         tags=task.tags,
         labels=task.labels,
         timeout_minutes=task.timeout_minutes,
@@ -186,7 +160,6 @@ async def get_task(
         completed_at=task.completed_at,
         error_message=task.error_message,
         steps=[TaskStepOut.model_validate(s) for s in task.steps],
-        resources=resources,
     )
 
 
@@ -198,9 +171,7 @@ async def update_task(
     _: dict = Depends(require_auth),
 ):
     result = await db.execute(
-        select(Task)
-        .options(selectinload(Task.agent), selectinload(Task.steps))
-        .where(Task.id == task_id)
+        select(Task).options(selectinload(Task.steps)).where(Task.id == task_id)
     )
     task = result.scalar_one_or_none()
     if not task:
@@ -208,15 +179,13 @@ async def update_task(
 
     if body.status is not None:
         if body.status == "running" and task.started_at is None:
-            task.started_at = datetime.utcnow()
+            task.started_at = datetime.now(timezone.utc)
         elif body.status in ("completed", "failed", "cancelled"):
-            task.completed_at = datetime.utcnow()
+            task.completed_at = datetime.now(timezone.utc)
         task.status = body.status
 
     if body.priority is not None:
         task.priority = body.priority
-    if body.assigned_agent_id is not None:
-        task.assigned_agent_id = body.assigned_agent_id
     if body.progress_pct is not None:
         task.progress_pct = body.progress_pct
     if body.error_message is not None:
@@ -226,9 +195,7 @@ async def update_task(
     await db.refresh(task)
 
     result = await db.execute(
-        select(Task)
-        .options(selectinload(Task.agent), selectinload(Task.steps))
-        .where(Task.id == task_id)
+        select(Task).options(selectinload(Task.steps)).where(Task.id == task_id)
     )
     refreshed = result.scalar_one()
 
@@ -268,7 +235,6 @@ async def clone_task(
         description=original.description,
         priority=original.priority,
         pipeline=original.pipeline,
-        assigned_agent_id=original.assigned_agent_id,
         created_by=uuid.UUID(payload["sub"]),
         tags=original.tags,
         labels=original.labels,
@@ -294,12 +260,21 @@ async def clone_task(
 async def get_task_logs(
     task_id: uuid.UUID,
     stream: bool = Query(False),
+    token: str | None = Query(default=None),
     limit: int = Query(200, le=1000),
     offset: int = Query(0),
     db: AsyncSession = Depends(get_db),
     request: Request = None,
-    _: dict = Depends(require_auth),
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_opt),
 ):
+    # Auth: Bearer header (normal REST) OR query param token (EventSource can't set headers)
+    if credentials:
+        await require_auth(credentials)
+    elif token:
+        await ws_auth(token)
+    else:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
+
     if stream:
         return await _stream_logs(task_id, request)
 
@@ -314,19 +289,48 @@ async def get_task_logs(
 
 
 async def _stream_logs(task_id: uuid.UUID, request: Request):
-    """SSE stream of live task logs via Redis pub/sub."""
+    """SSE: subscribe Redis first, replay DB history, stream live, close on task end."""
     redis = get_redis()
     channel = TASK_EVENTS_CHANNEL.format(task_id=str(task_id))
 
     async def event_generator():
+        # Subscribe before reading history to avoid missing events published during replay
         pubsub = redis.pubsub()
         await pubsub.subscribe(channel)
+
         try:
+            async with AsyncSessionLocal() as db:
+                task_res = await db.execute(select(Task).where(Task.id == task_id))
+                task = task_res.scalar_one_or_none()
+
+                log_res = await db.execute(
+                    select(TaskLog)
+                    .where(TaskLog.task_id == task_id)
+                    .order_by(TaskLog.logged_at)
+                    .limit(1000)
+                )
+                for log in log_res.scalars().all():
+                    yield f"data: {json.dumps({'type': 'log', 'level': log.level, 'message': log.message, 'logged_at': log.logged_at.isoformat()})}\n\n"
+
+                # Task already finished — send done and close
+                if task and task.status in ("completed", "failed", "cancelled"):
+                    yield f"data: {json.dumps({'type': 'done'})}\n\n"
+                    return
+
+            # Stream live until task ends or client disconnects
             async for message in pubsub.listen():
                 if await request.is_disconnected():
                     break
-                if message["type"] == "message":
-                    yield f"data: {message['data']}\n\n"
+                if message["type"] != "message":
+                    continue
+                yield f"data: {message['data']}\n\n"
+                try:
+                    parsed = json.loads(message["data"])
+                    if parsed.get("type") == "status_changed" and parsed.get("status") in ("completed", "failed", "cancelled"):
+                        yield f"data: {json.dumps({'type': 'done'})}\n\n"
+                        break
+                except (json.JSONDecodeError, KeyError):
+                    pass
         finally:
             await pubsub.unsubscribe(channel)
             await pubsub.aclose()
@@ -378,9 +382,9 @@ async def update_task_step(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Step not found")
 
     if body.status == "running":
-        step.started_at = datetime.utcnow()
+        step.started_at = datetime.now(timezone.utc)
     elif body.status in ("completed", "failed", "skipped"):
-        step.completed_at = datetime.utcnow()
+        step.completed_at = datetime.now(timezone.utc)
         if step.started_at:
             delta = step.completed_at - step.started_at
             step.duration_ms = int(delta.total_seconds() * 1000)

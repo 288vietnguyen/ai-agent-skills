@@ -4,24 +4,6 @@ from typing import Optional
 from pydantic import BaseModel, ConfigDict
 
 
-# ── Agents ───────────────────────────────────────────────────────────────────
-
-class AgentOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: uuid.UUID
-    name: str
-    status: str
-    max_concurrent_tasks: int
-    created_at: datetime
-    last_heartbeat_at: Optional[datetime] = None
-    active_task_count: int = 0
-
-
-class AgentHeartbeatIn(BaseModel):
-    status: str = "online"
-
-
 # ── Task Steps ────────────────────────────────────────────────────────────────
 
 class TaskStepOut(BaseModel):
@@ -48,15 +30,6 @@ class TaskStepUpdate(BaseModel):
     status: str
 
 
-# ── Task Resources ────────────────────────────────────────────────────────────
-
-class TaskResourcesOut(BaseModel):
-    cpu_pct: Optional[float] = None
-    mem_pct: Optional[float] = None
-    disk_io_mbps: Optional[float] = None
-    net_mbps: Optional[float] = None
-
-
 # ── Tasks ─────────────────────────────────────────────────────────────────────
 
 class TaskOut(BaseModel):
@@ -68,8 +41,6 @@ class TaskOut(BaseModel):
     status: str
     priority: str
     pipeline: Optional[str] = None
-    assigned_agent_id: Optional[uuid.UUID] = None
-    agent_name: Optional[str] = None
     tags: Optional[list[str]] = None
     timeout_minutes: int
     progress_pct: int
@@ -85,7 +56,6 @@ class TaskOut(BaseModel):
 class TaskDetailOut(TaskOut):
     description: Optional[str] = None
     steps: list[TaskStepOut] = []
-    resources: Optional[TaskResourcesOut] = None
     labels: Optional[dict] = None
 
 
@@ -94,7 +64,6 @@ class TaskCreate(BaseModel):
     description: Optional[str] = None
     priority: str = "medium"
     pipeline: Optional[str] = None
-    assigned_agent_id: Optional[uuid.UUID] = None
     tags: Optional[list[str]] = None
     labels: Optional[dict] = None
     timeout_minutes: int = 30
@@ -104,7 +73,6 @@ class TaskCreate(BaseModel):
 class TaskUpdate(BaseModel):
     status: Optional[str] = None
     priority: Optional[str] = None
-    assigned_agent_id: Optional[uuid.UUID] = None
     progress_pct: Optional[int] = None
     error_message: Optional[str] = None
 
@@ -131,7 +99,4 @@ class TaskLogOut(BaseModel):
 
 class ProcessMonitorOut(BaseModel):
     stats: dict
-    agents: list[AgentOut]
     tasks: list[TaskOut]
-
-

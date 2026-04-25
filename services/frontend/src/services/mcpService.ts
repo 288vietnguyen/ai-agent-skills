@@ -37,5 +37,6 @@ export const mcpService = {
     delete: (id: string) => api.delete(`/mcp-servers/${id}`),
     tools: (id: string) => api.get<MCPTool[]>(`/mcp-servers/${id}/tools`).then((r) => r.data),
     ping: (id: string) => api.post<{ status: string; latency_ms: number | null; message: string }>(`/mcp-servers/${id}/ping`).then((r) => r.data),
+    syncTools: (id: string) => api.post<MCPTool[]>(`/mcp-servers/${id}/sync-tools`).then((r) => r.data),
   },
 }

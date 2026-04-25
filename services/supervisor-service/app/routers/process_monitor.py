@@ -5,10 +5,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.deps import require_auth
-from app.models.supervisor import Agent, Task
+from app.models.supervisor import Task
 from app.routers.tasks import _to_task_out
-from app.routers.agents import _agent_with_load
-from app.schemas.supervisor import ProcessMonitorOut, TaskOut, AgentOut
+from app.schemas.supervisor import ProcessMonitorOut
 
 router = APIRouter(prefix="/process-monitor", tags=["process-monitor"])
 
@@ -18,10 +17,8 @@ async def process_monitor(
     db: AsyncSession = Depends(get_db),
     _: dict = Depends(require_auth),
 ):
-    # Aggregate task stats
     stats_result = await db.execute(
-        select(Task.status, func.count().label("count"))
-        .group_by(Task.status)
+        select(Task.status, func.count().label("count")).group_by(Task.status)
     )
     rows = stats_result.all()
     stats = {row.status: row.count for row in rows}
@@ -35,23 +32,13 @@ async def process_monitor(
         "cancelled": stats.get("cancelled", 0),
     }
 
-    # Agents
-    agent_result = await db.execute(select(Agent).order_by(Agent.name))
-    agents = agent_result.scalars().all()
-    agents_out = [await _agent_with_load(db, a) for a in agents]
-
-    # Active tasks
     task_result = await db.execute(
         select(Task)
-        .options(selectinload(Task.agent), selectinload(Task.steps))
+        .options(selectinload(Task.steps))
         .where(Task.status.in_(["running", "queued", "paused"]))
         .order_by(Task.created_at.desc())
         .limit(100)
     )
     tasks = task_result.scalars().all()
 
-    return ProcessMonitorOut(
-        stats=summary,
-        agents=agents_out,
-        tasks=[_to_task_out(t) for t in tasks],
-    )
+    return ProcessMonitorOut(stats=summary, tasks=[_to_task_out(t) for t in tasks])

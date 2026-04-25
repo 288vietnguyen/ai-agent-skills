@@ -3,12 +3,16 @@ import { useAuthStore } from '@/store/authStore'
 import type { TaskStatus } from '@/services/taskService'
 
 export interface TaskWsEvent {
-  type: 'status' | 'step' | 'progress'
+  type: string
+  // status_changed
   status?: TaskStatus
-  step_order?: number
-  step_status?: string
   progress_pct?: number
   steps_completed?: number
+  // step_update
+  step_id?: string
+  step_order?: number
+  name?: string
+  step_status?: string
 }
 
 export function useTaskWebSocket(taskId: string) {
@@ -24,7 +28,23 @@ export function useTaskWebSocket(taskId: string) {
 
     ws.current.onmessage = (e) => {
       try {
-        setEvent(JSON.parse(e.data) as TaskWsEvent)
+        const data = JSON.parse(e.data) as Record<string, unknown>
+        if (data.type === 'step_update') {
+          setEvent({
+            type: 'step_update',
+            step_id: data.step_id as string,
+            step_order: data.step_order as number,
+            name: data.name as string,
+            step_status: data.status as string,
+          })
+        } else if (data.type === 'status_changed') {
+          setEvent({
+            type: 'status_changed',
+            status: data.status as TaskStatus,
+            progress_pct: data.progress_pct as number,
+            steps_completed: data.steps_completed as number,
+          })
+        }
       } catch {
         // ignore malformed frames
       }

@@ -4,9 +4,10 @@ Flow:
   run_task(task_id)
     → resolve skill from task.labels["category"] / task.pipeline
     → summarize_context via LLM + memory palace
-    → _spawn_agent(task, skill, context_summary)
-        → skill.execute(task, context_summary, db, publish_log)
-            → step-by-step execution with live log/state streaming
+    → docker_agent.spawn_container(skill_name, task, context_summary)
+        → docker run dso-skill-runner (isolated container)
+            → runner.py loads skill, connects to DB, executes steps
+            → streams JSON log lines to stdout → supervisor publishes to Redis
     → append result to memory palace
     → mark task completed / failed
 """
@@ -21,10 +22,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
-from app.models.supervisor import Task, TaskLog
+from app.models.supervisor import Task, TaskLog, TaskStep
 from app.redis_client import get_redis
 from app.services import llm_service, memory_service
+from app.services.docker_agent import spawn_container
 from app.services.skills import resolve_skill
+from app.services.skills.registry import resolve_action
 
 logger = logging.getLogger("supervisor.orchestrator")
 
@@ -104,39 +107,100 @@ async def run_task(task_id: uuid.UUID) -> None:
         task.started_at = datetime.now(timezone.utc)
         await db.commit()
         await _publish_state(task_id, "running", 0)
+        logger.info("[%s] execution started", task.task_code)
         await pub("INFO", f"Task {task.task_code} execution started")
 
         try:
-            # 1. Resolve skill from category label or pipeline field
-            category = (task.labels or {}).get("category") or task.pipeline or ""
-            skill = resolve_skill(category)
+            # 1. Resolve skill — prefer action registry (tags), fall back to category label
+            labels = task.labels or {}
+            tags = labels.get("tags", [])
+            action_def = resolve_action(tags) if tags else None
+
+            if action_def:
+                skill_name = action_def["skill"]
+                step_names = action_def["steps"]
+                logger.info("[%s] action=%s tags=%s", task.task_code, action_def["action"], tags)
+                await pub("INFO", f"Action resolved: {action_def['action']} (tags={tags})")
+            else:
+                category = labels.get("category") or task.pipeline or ""
+                skill_name = category
+                step_names = None
+                logger.info("[%s] category=%s (no tags)", task.task_code, category)
+                await pub("INFO", f"Skill resolved from category: '{category}'")
+
+            skill = resolve_skill(skill_name)
             if not skill:
                 available = ["vault", "terraform", "gitlab"]
                 raise ValueError(
-                    f"Unknown skill category: '{category}'. "
-                    f"Set task.labels.category to one of: {available}"
+                    f"Unknown skill: '{skill_name}'. "
+                    f"Set labels.tags or labels.category to one of: {available}"
                 )
 
-            await pub("INFO", f"Skill resolved: {skill.name} (category='{category}')")
+            # Pre-create steps so frontend sees them before the container starts
+            if not task.steps:
+                names = step_names or skill.default_step_names or ["Prepare", "Execute", "Verify"]
+                for i, name in enumerate(names, 1):
+                    db.add(TaskStep(task_id=task_id, step_order=i, name=name, status="pending"))
+                await db.commit()
+                await db.refresh(task)
+
             await _publish_state(task_id, "running", 10)
 
-            # 2. Load memory context + LLM summarization
+            # 2. LLM processing — action path: format raw input → structured JSON
+            #                      category path: summarize context
             await pub("INFO", "Loading memory palace context...")
             memory_ctx = await memory_service.read_context(skill.name)
 
-            await pub("INFO", "Summarizing task context via LLM...")
-            context_summary = await llm_service.summarize_context(
-                task_name=task.name,
-                description=task.description or "",
-                memory_ctx=memory_ctx,
-                skill_name=skill.name,
-            )
-            await pub("INFO", f"Context: {context_summary[:400]}")
+            if action_def:
+                await pub("INFO", f"Formatting skill input via LLM (action={action_def['action']})...")
+                skill_input = await llm_service.format_skill_input(
+                    raw_input=task.description or "",
+                    action_def=action_def,
+                )
+                context_summary = f"Action: {action_def['action']}"
+                logger.info("[%s] skill_input=%s", task.task_code, skill_input)
+                await pub("INFO", f"Skill input formatted: {skill_input}")
+            else:
+                skill_input = None
+                await pub("INFO", "Summarizing task context via LLM...")
+                context_summary = await llm_service.summarize_context(
+                    task_name=task.name,
+                    description=task.description or "",
+                    memory_ctx=memory_ctx,
+                    skill_name=skill.name,
+                    task_labels=labels,
+                )
+                await pub("INFO", f"Context: {context_summary[:400]}")
+
             await _publish_state(task_id, "running", 25)
 
-            # 3. Spawn subagent
-            await pub("INFO", f"Spawning subagent — skill={skill.name}")
-            result_summary = await _spawn_agent(task, skill, context_summary, task_id)
+            # 3. Spawn subagent as Podman container
+            logger.info("[%s] spawning podman container skill=%s", task.task_code, skill.name)
+            await pub("INFO", f"Spawning Podman subagent — skill={skill.name}")
+
+            async def pub_step(step_id: uuid.UUID, step_order: int, name: str, status: str) -> None:
+                try:
+                    redis = get_redis()
+                    channel = TASK_EVENTS_CHANNEL.format(task_id=str(task_id))
+                    await redis.publish(channel, json.dumps({
+                        "type": "step_update",
+                        "step_id": str(step_id),
+                        "step_order": step_order,
+                        "name": name,
+                        "status": status,
+                    }))
+                except Exception as exc:
+                    logger.warning("Redis step publish failed: %s", exc)
+
+            result_summary = await spawn_container(
+                skill_name=skill.name,
+                task=task,
+                context_summary=context_summary,
+                task_id=task_id,
+                skill_input=skill_input,
+                publish_log=pub,
+                publish_step=pub_step,
+            )
             await _publish_state(task_id, "running", 90)
 
             # 4. Persist result to memory palace
@@ -149,10 +213,11 @@ async def run_task(task_id: uuid.UUID) -> None:
             task.progress_pct = 100
             await db.commit()
             await _publish_state(task_id, "completed", 100)
+            logger.info("[%s] completed — %s", task.task_code, result_summary)
             await pub("INFO", f"Task {task.task_code} completed — {result_summary}")
 
         except Exception as exc:
-            logger.exception("run_task %s failed", task_id)
+            logger.exception("[%s] run_task failed: %s", task_id, exc)
             task.status = "failed"
             task.error_message = str(exc)
             task.completed_at = datetime.now(timezone.utc)
@@ -161,20 +226,3 @@ async def run_task(task_id: uuid.UUID) -> None:
             await pub("ERROR", f"Execution failed: {exc}")
 
 
-async def _spawn_agent(
-    task: Task,
-    skill,
-    context_summary: str,
-    task_id: uuid.UUID,
-) -> str:
-    """Run the skill as a subagent with a bound publish_log callback."""
-    async def pub(level: str, msg: str, step_id: uuid.UUID | None = None) -> None:
-        await _publish_log(task_id, level, msg, step_id)
-
-    await pub("INFO", f"[SubAgent:{skill.name}] Initializing")
-
-    async with AsyncSessionLocal() as db:
-        result = await skill.execute(task, context_summary, db, pub)
-
-    await pub("INFO", f"[SubAgent:{skill.name}] Finished — {result}")
-    return result

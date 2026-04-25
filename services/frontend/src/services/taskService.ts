@@ -11,8 +11,6 @@ export interface Task {
   description?: string
   status: TaskStatus
   priority: TaskPriority
-  assigned_agent_id?: string
-  agent_name?: string
   pipeline?: string
   tags?: string[]
   timeout_minutes: number
@@ -39,12 +37,6 @@ export interface TaskStep {
 
 export interface TaskDetail extends Task {
   steps: TaskStep[]
-  resources?: {
-    cpu_pct?: number
-    mem_pct?: number
-    disk_io_mbps?: number
-    net_mbps?: number
-  } | null
   labels?: Record<string, string>
 }
 
@@ -52,22 +44,11 @@ export interface CreateTaskPayload {
   name: string
   description?: string
   priority: TaskPriority
-  assigned_agent_id?: string
   timeout_minutes: number
   pipeline?: string
   tags?: string[]
   labels?: Record<string, string>
   steps?: string[]
-}
-
-export interface Agent {
-  id: string
-  name: string
-  status: string
-  max_concurrent_tasks: number
-  active_task_count: number
-  last_heartbeat_at?: string | null
-  created_at: string
 }
 
 export interface ProcessMonitorData {
@@ -80,12 +61,11 @@ export interface ProcessMonitorData {
     failed: number
     cancelled: number
   }
-  agents: Agent[]
   tasks: Task[]
 }
 
 export const taskService = {
-  list: (params?: { status?: string; agent_id?: string; search?: string }) =>
+  list: (params?: { status?: string; search?: string }) =>
     api.get<Task[]>('/tasks', { params }).then((r) => r.data),
 
   get: (id: string) =>
@@ -109,6 +89,9 @@ export const taskService = {
   retry: (id: string) =>
     api.patch(`/tasks/${id}`, { status: 'queued' }),
 
+  execute: (id: string) =>
+    api.post<TaskDetail>(`/tasks/${id}/execute`).then((r) => r.data),
+
   rerun: (id: string) =>
     api.post<Task>(`/tasks/${id}/clone`).then((r) => r.data),
 
@@ -117,8 +100,4 @@ export const taskService = {
 
   processMonitor: () =>
     api.get<ProcessMonitorData>('/process-monitor').then((r) => r.data),
-
-  agents: () =>
-    api.get<Agent[]>('/agents').then((r) => r.data),
-
 }

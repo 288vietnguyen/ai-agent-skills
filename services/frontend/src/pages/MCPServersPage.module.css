@@ -213,6 +213,21 @@
 .actionDisconnect:hover { background: #FEE2E2; }
 .actionDisconnect:disabled { opacity: 0.5; cursor: default; }
 .actionTest:disabled { opacity: 0.6; cursor: default; }
+.actionSync {
+  padding: 8px 18px; border-radius: 8px;
+  background: #3B82F6; color: #fff;
+  font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer;
+}
+.actionSync:hover { background: #2563EB; }
+.actionSync:disabled { opacity: 0.6; cursor: default; }
+
+.syncCountdown {
+  margin: 0 20px 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
 
 .pingResult {
   margin: 0 20px 14px;

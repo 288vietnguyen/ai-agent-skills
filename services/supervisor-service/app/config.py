@@ -19,11 +19,21 @@ class Settings(BaseSettings):
     jwt_issuer: str = "dso-mcp-controller"
 
     # LLM
-    llm_provider: str = "anthropic"          # "anthropic" | "bedrock"
+    llm_provider: str = "anthropic"          # "anthropic" | "bedrock" | "custom"
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-sonnet-4-6"
     bedrock_region: str = "us-east-1"
     bedrock_model_id: str = "anthropic.claude-3-5-sonnet-20241022-v2:0"
+    custom_llm_endpoint: str = ""            # full URL e.g. http://localhost:11434/v1/chat/completions
+    custom_llm_model: str = "llama3"         # model name sent to custom endpoint
+
+    # Vault
+    vault_addr: str = "http://localhost:8200"
+    vault_token: str = "dso_vault_token_dev"
+
+    @property
+    def effective_vault_token(self) -> str:
+        return self.vault_token or "dso_vault_token_dev"
 
     # Memory palace
     memory_palace_dir: str = "./memory"

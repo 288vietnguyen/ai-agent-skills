@@ -20,7 +20,6 @@ export default function CreateTaskPage() {
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [priority, setPriority] = useState<TaskPriority>('medium')
-  const [agentId, setAgentId] = useState('Agent-01')
   const [timeout, setTimeout_] = useState(30)
   const [pipeline, setPipeline] = useState('')
   const [tags, setTags] = useState<string[]>([])
@@ -45,7 +44,6 @@ export default function CreateTaskPage() {
     setLoading(true)
     const payload: CreateTaskPayload = {
       name, description, priority,
-      assigned_agent_id: agentId || undefined,
       timeout_minutes: timeout, pipeline: pipeline || undefined, tags,
       labels: selection ? { category: selection.category, action: selection.action } : undefined,
     }
@@ -105,23 +103,12 @@ export default function CreateTaskPage() {
             </div>
           </section>
 
-          {/* Assignment & Limits */}
+          {/* Limits */}
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Assignment &amp; Limits</h2>
-            <div className={styles.fieldRow}>
-              <div className={styles.field}>
-                <label>Assigned Agent</label>
-                <select value={agentId} onChange={(e) => setAgentId(e.target.value)}>
-                  <option>Agent-01</option>
-                  <option>Agent-02</option>
-                  <option>Agent-03</option>
-                  <option>Agent-04</option>
-                </select>
-              </div>
-              <div className={styles.field}>
-                <label>Timeout (min)</label>
-                <input type="number" min={1} max={480} value={timeout} onChange={(e) => setTimeout_(Number(e.target.value))} />
-              </div>
+            <h2 className={styles.sectionTitle}>Configuration</h2>
+            <div className={styles.field}>
+              <label>Timeout (min)</label>
+              <input type="number" min={1} max={480} value={timeout} onChange={(e) => setTimeout_(Number(e.target.value))} />
             </div>
             <div className={styles.field}>
               <label>Pipeline</label>

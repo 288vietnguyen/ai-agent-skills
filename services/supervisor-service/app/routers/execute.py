@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -9,15 +10,17 @@ from sqlalchemy.orm import selectinload
 from app.database import get_db
 from app.deps import require_permission
 from app.models.supervisor import Task, TaskStep
-from app.schemas.supervisor import TaskOut
+from app.schemas.supervisor import TaskOut, TaskDetailOut, TaskStepOut
 from app.routers.tasks import _to_task_out
 from app.services.supervisor import run_task
-from app.services.skills import list_skills
+from app.services.skills import list_skills, resolve_skill
+
+logger = logging.getLogger("supervisor.execute")
 
 router = APIRouter(prefix="/tasks", tags=["execute"])
 
 
-@router.post("/{task_id}/execute", response_model=TaskOut, status_code=status.HTTP_202_ACCEPTED)
+@router.post("/{task_id}/execute", response_model=TaskDetailOut, status_code=status.HTTP_202_ACCEPTED)
 async def execute_task(
     task_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
@@ -25,7 +28,7 @@ async def execute_task(
 ):
     result = await db.execute(
         select(Task)
-        .options(selectinload(Task.steps), selectinload(Task.agent))
+        .options(selectinload(Task.steps))
         .where(Task.id == task_id)
     )
     task = result.scalar_one_or_none()
@@ -61,7 +64,32 @@ async def execute_task(
         await db.commit()
         await db.refresh(task)
 
-    # Fire background execution — non-blocking
-    asyncio.create_task(run_task(task_id))
+    # Pre-create default steps synchronously so the frontend sees them immediately
+    if not task.steps:
+        skill = resolve_skill(category)
+        step_names = (skill.default_step_names if skill else None) or ["Prepare", "Execute", "Verify"]
+        for i, name in enumerate(step_names, 1):
+            db.add(TaskStep(task_id=task_id, step_order=i, name=name, status="pending"))
+        await db.commit()
+        await db.refresh(task)
 
-    return _to_task_out(task)
+    # Fire background execution — non-blocking
+    async def _run_with_log():
+        try:
+            await run_task(task_id)
+        except Exception:
+            logger.exception("Background run_task %s crashed", task_id)
+
+    asyncio.create_task(_run_with_log())
+    logger.info("execute dispatched task_id=%s category=%s", task_id, category)
+
+    steps_completed = sum(1 for s in task.steps if s.status == "completed")
+    steps_total = len(task.steps)
+    return TaskDetailOut(
+        **_to_task_out(task).model_dump(),
+        description=task.description,
+        steps=[TaskStepOut.model_validate(s) for s in task.steps],
+        labels=task.labels,
+        steps_completed=steps_completed,
+        steps_total=steps_total,
+    )

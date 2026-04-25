@@ -5,194 +5,231 @@ import { useTaskWebSocket } from '@/hooks/useTaskWebSocket'
 import { useTaskLogs, LogEntry, LogLevel } from '@/hooks/useTaskLogs'
 import styles from './TaskDetailPage.module.css'
 
-type Tab = 'overview' | 'logs' | 'artifacts' | 'configuration'
+type Tab = 'overview' | 'logs'
 
-const MOCK_DETAIL: TaskDetail = {
-  id: '1', task_code: 'TASK-2847', name: 'Data Pipeline Sync', description: 'Syncs data from source DB to staging.',
-  status: 'running', priority: 'high', assigned_agent_id: 'a1', agent_name: 'Agent-01',
-  pipeline: 'Data Sync', tags: ['prod', 'scheduled'], timeout_minutes: 30,
-  progress_pct: 75, steps_completed: 9, steps_total: 12,
-  elapsed: '0:14:32', created_at: '2026-04-19T10:23:00Z', started_at: '2026-04-19T10:23:14Z',
-  steps: [
-    { id: '1',  step_order: 1,  name: 'Initialize Connection',   status: 'completed', duration_ms: 12000 },
-    { id: '2',  step_order: 2,  name: 'Fetch Source Schema',      status: 'completed', duration_ms: 34000 },
-    { id: '3',  step_order: 3,  name: 'Validate Schema',          status: 'completed', duration_ms: 8000  },
-    { id: '4',  step_order: 4,  name: 'Pull Records (batch 1/4)', status: 'completed', duration_ms: 82000 },
-    { id: '5',  step_order: 5,  name: 'Pull Records (batch 2/4)', status: 'completed', duration_ms: 78000 },
-    { id: '6',  step_order: 6,  name: 'Pull Records (batch 3/4)', status: 'completed', duration_ms: 91000 },
-    { id: '7',  step_order: 7,  name: 'Transform Data',           status: 'completed', duration_ms: 134000},
-    { id: '8',  step_order: 8,  name: 'Validate Output',          status: 'completed', duration_ms: 44000 },
-    { id: '9',  step_order: 9,  name: 'Write to Staging DB',      status: 'completed', duration_ms: 75000 },
-    { id: '10', step_order: 10, name: 'Run Quality Checks',       status: 'running',   duration_ms: null  },
-    { id: '11', step_order: 11, name: 'Sync to Production',       status: 'pending',   duration_ms: null  },
-    { id: '12', step_order: 12, name: 'Finalize and Log',         status: 'pending',   duration_ms: null  },
-  ],
-  resources: { cpu_pct: 58, mem_pct: 67, disk_io_mbps: 12.4, net_mbps: 3.2 },
+const EMPTY: TaskDetail = {
+  id: '', task_code: '…', name: 'Loading…', description: '',
+  status: 'queued', priority: 'medium', pipeline: '', tags: [], timeout_minutes: 30,
+  progress_pct: 0, steps_completed: 0, steps_total: 0,
+  created_at: new Date().toISOString(), steps: [],
 }
 
-const MOCK_LOGS: LogEntry[] = [
-  { timestamp: '10:23:14', level: 'INFO', message: 'Initializing task TASK-2847' },
-  { timestamp: '10:23:26', level: 'INFO', message: 'Connection established to source DB' },
-  { timestamp: '10:24:00', level: 'INFO', message: 'Schema fetched: 42 tables' },
-  { timestamp: '10:24:08', level: 'INFO', message: 'Schema validation passed' },
-  { timestamp: '10:25:30', level: 'INFO', message: 'Batch 1/4 pulled: 12,450 records' },
-  { timestamp: '10:26:48', level: 'INFO', message: 'Batch 3/4 pulled: 11,880 records' },
-  { timestamp: '10:29:02', level: 'WARN', message: 'Transform: 3 null fields coerced' },
-  { timestamp: '10:31:16', level: 'INFO', message: 'Staging write complete (48,231 rows)' },
-  { timestamp: '10:37:46', level: 'STEP', message: 'Running quality checks...' },
-  { timestamp: '10:37:46', level: 'LIVE', message: 'Checking row count integrity  █' },
-]
-
 export default function TaskDetailPage() {
-  const { id = '1' } = useParams()
+  const { id = '' } = useParams()
   const navigate = useNavigate()
-  const [task, setTask] = useState<TaskDetail>(MOCK_DETAIL)
+  const [task, setTask] = useState<TaskDetail>(EMPTY)
   const [tab, setTab] = useState<Tab>('overview')
-  const logRef = useRef<HTMLDivElement>(null)
+  const [tailing, setTailing] = useState(true)
+  const logBodyRef = useRef<HTMLDivElement>(null)
 
   const wsEvent = useTaskWebSocket(id)
-  const streamLogs = useTaskLogs(id, tab === 'logs')
-  const logs = streamLogs.length > 0 ? streamLogs : MOCK_LOGS
+  const logs = useTaskLogs(id, true)
 
+  useEffect(() => { taskService.get(id).then(setTask).catch(() => {}) }, [id])
+
+  // Poll every 3s while running — catches step updates WebSocket may miss
   useEffect(() => {
-    taskService.get(id).then(setTask).catch(() => {})
-  }, [id])
+    if (task.status !== 'running') return
+    const poll = setInterval(() => {
+      taskService.get(id).then(setTask).catch(() => {})
+    }, 3000)
+    return () => clearInterval(poll)
+  }, [id, task.status])
 
   useEffect(() => {
     if (!wsEvent) return
-    setTask((prev) => ({
-      ...prev,
-      status: wsEvent.status ?? prev.status,
-      progress_pct: wsEvent.progress_pct ?? prev.progress_pct,
-      steps_completed: wsEvent.steps_completed ?? prev.steps_completed,
-    }))
-  }, [wsEvent])
+    if (wsEvent.type === 'status_changed') {
+      // Re-fetch full task when it starts running so we get pre-created steps
+      if (wsEvent.status === 'running') {
+        taskService.get(id).then(setTask).catch(() => {})
+      } else {
+        setTask((prev) => ({
+          ...prev,
+          status:          wsEvent.status          ?? prev.status,
+          progress_pct:    wsEvent.progress_pct    ?? prev.progress_pct,
+          steps_completed: wsEvent.steps_completed ?? prev.steps_completed,
+        }))
+      }
+    } else if (wsEvent.type === 'step_update' && wsEvent.step_id) {
+      setTask((prev) => ({
+        ...prev,
+        steps: prev.steps.map((s) =>
+          s.id === wsEvent.step_id
+            ? { ...s, status: (wsEvent.step_status ?? s.status) as typeof s.status }
+            : s
+        ),
+      }))
+    }
+  }, [wsEvent, id])
 
   useEffect(() => {
-    if (tab === 'logs') logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' })
-  }, [logs, tab])
+    if (tailing) logBodyRef.current?.scrollTo({ top: logBodyRef.current.scrollHeight })
+  }, [logs, tailing])
 
+  const handleExecute = async () => {
+    const updated = await taskService.execute(id).catch(() => null)
+    if (updated) setTask(updated as unknown as TaskDetail)
+  }
   const handleStop = async () => {
     await taskService.stop(id).catch(() => {})
     setTask((prev) => ({ ...prev, status: 'cancelled' }))
   }
-
   const handleRerun = async () => {
     const newTask = await taskService.rerun(id).catch(() => null)
     if (newTask) navigate(`/tasks/${newTask.id}`)
   }
+  const handleCopyId = () => navigator.clipboard.writeText(task.task_code).catch(() => {})
+
+  const isLive = task.status === 'running'
 
   return (
     <div className={styles.root}>
-      {/* ── Page header ─────────────────────────────────────── */}
-      <div className={styles.header}>
-        <div className={styles.headerLeft}>
-          <p className={styles.breadcrumb}>
-            <Link to="/tasks">Task Queue</Link>  ›  {task.task_code}
-          </p>
+
+      {/* ── Topbar ──────────────────────────────────────────── */}
+      <div className={styles.topbar}>
+        <div className={styles.titleWrap}>
+          <div className={styles.crumb}>
+            <Link to="/tasks">Task Queue</Link>{'  ›  '}
+            <code>{task.task_code}</code>
+          </div>
           <div className={styles.titleRow}>
             <h1 className={styles.title}>{task.name}</h1>
-            <StatusBadge status={task.status} />
-            <PriorityBadge priority={task.priority} />
+            <StatusChip status={task.status} />
+            <PriorityChip priority={task.priority} />
           </div>
         </div>
+        <div className={styles.spacer} />
         <div className={styles.headerActions}>
-          {(task.status === 'running' || task.status === 'queued') && (
-            <button className={styles.btnStop} onClick={handleStop}>⏹ Stop</button>
+          <button className={styles.btnGhost} onClick={handleCopyId}>
+            <CopyIcon /> Copy ID
+          </button>
+          {(task.status === 'queued' || task.status === 'failed') && (
+            <button className={styles.btnExecute} onClick={handleExecute}>▶ Execute</button>
           )}
-          <button className={styles.btnRerun} onClick={handleRerun}>↺ Re-run</button>
+          {(task.status === 'running' || task.status === 'paused') && (
+            <button className={styles.btnDanger} onClick={handleStop}>
+              <StopIcon /> Stop
+            </button>
+          )}
+          <button className={styles.btnPrimary} onClick={handleRerun}>
+            <RefreshIcon /> Re-run
+          </button>
         </div>
       </div>
 
       {/* ── Tab bar ─────────────────────────────────────────── */}
-      <div className={styles.tabBar}>
-        {(['overview', 'logs', 'artifacts', 'configuration'] as Tab[]).map((t) => (
+      <div className={styles.tabbar}>
+        {(['overview', 'logs'] as Tab[]).map((t) => (
           <button
             key={t}
             className={`${styles.tab} ${tab === t ? styles.tabActive : ''}`}
             onClick={() => setTab(t)}
           >
-            {t.charAt(0).toUpperCase() + t.slice(1)}
+            {t === 'logs' ? (
+              <>Logs {logs.length > 0 && <span className={`${styles.tabCount} ${tab === 'logs' ? styles.tabCountActive : ''}`}>{logs.length}</span>}</>
+            ) : 'Overview'}
           </button>
         ))}
+        <div className={styles.spacer} />
+        {isLive && (
+          <span className={styles.liveIndicator}>
+            <span className={styles.liveDot} /> Live · streaming
+          </span>
+        )}
       </div>
 
-      {/* ── Content ─────────────────────────────────────────── */}
+      {/* ── Overview ────────────────────────────────────────── */}
       {tab === 'overview' && (
-        <div className={styles.overviewGrid}>
-          {/* Left column */}
-          <div className={styles.leftCol}>
-            <MetaCard task={task} />
-            <ProgressCard task={task} />
-            <StepsCard steps={task.steps} />
-          </div>
+        <div className={styles.content}>
+          {/* Full-width metadata card */}
+          <section className={styles.card} style={{ marginBottom: 16 }}>
+            <div className={styles.cardHead}>
+              <span className={styles.cardTitle}>Task Metadata</span>
+            </div>
+            <div className={styles.metaGrid}>
+              <div className={styles.metaCell}>
+                <div className={styles.metaKey}>TASK ID</div>
+                <div className={styles.metaVal}><code>{task.task_code}</code></div>
+              </div>
+              <div className={styles.metaCell}>
+                <div className={styles.metaKey}>PIPELINE</div>
+                <div className={styles.metaVal}>{task.pipeline || '—'}</div>
+              </div>
+              <div className={styles.metaCell}>
+                <div className={styles.metaKey}>CREATED</div>
+                <div className={styles.metaVal}>{fmtDate(task.created_at)}</div>
+              </div>
+              <div className={styles.metaCell}>
+                <div className={styles.metaKey}>TIMEOUT</div>
+                <div className={styles.metaVal}>{task.timeout_minutes} min</div>
+              </div>
+              <div className={styles.metaCell}>
+                <div className={styles.metaKey}>PRIORITY</div>
+                <div className={styles.metaVal}>{task.priority}</div>
+              </div>
+              {task.description && (
+                <div className={`${styles.metaCell} ${styles.metaCellFull}`}>
+                  <div className={styles.metaKey}>REQUEST</div>
+                  <div className={`${styles.metaVal} ${styles.metaValBlock}`}>{task.description}</div>
+                </div>
+              )}
+              {(task.tags ?? []).length > 0 && (
+                <div className={`${styles.metaCell} ${styles.metaCellFull}`}>
+                  <div className={styles.metaKey}>TAGS</div>
+                  <div className={`${styles.metaVal} ${styles.metaValTags}`}>
+                    {(task.tags ?? []).map((tag) => (
+                      <span key={tag} className={styles.tagPill}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
 
-          {/* Right column */}
-          <div className={styles.rightCol}>
-            <AgentCard agentName={task.agent_name} />
-            <ResourceCard resources={task.resources} />
-            <LogTerminal logs={MOCK_LOGS} ref={logRef} />
+          {/* Two-column grid */}
+          <div className={styles.grid}>
+            <div className={styles.col}>
+              <ProgressCard task={task} />
+              <StepsCard steps={task.steps} />
+            </div>
+            <div className={styles.col}>
+              <LogTerminal
+                logs={logs}
+                taskCode={task.task_code}
+                tailing={tailing}
+                onToggleTail={() => setTailing((v) => !v)}
+                bodyRef={logBodyRef}
+              />
+            </div>
           </div>
         </div>
       )}
 
+      {/* ── Logs tab (full terminal) ─────────────────────────── */}
       {tab === 'logs' && (
-        <div className={styles.logsFullPage}>
-          <LogTerminal logs={logs} ref={logRef} fullPage />
+        <div className={styles.logsPage}>
+          <LogTerminal
+            logs={logs}
+            taskCode={task.task_code}
+            tailing={tailing}
+            onToggleTail={() => setTailing((v) => !v)}
+            bodyRef={logBodyRef}
+            full
+          />
         </div>
       )}
-
-      {tab === 'artifacts' && <PlaceholderTab label="Artifacts" />}
-      {tab === 'configuration' && <PlaceholderTab label="Configuration" />}
     </div>
   )
 }
 
-/* ── Sub-components ─────────────────────────────────────────── */
+/* ── Helpers ────────────────────────────────────────────────── */
 
-function MetaCard({ task }: { task: TaskDetail }) {
-  return (
-    <div className={styles.card}>
-      <div className={styles.cardHeader}>Task Metadata</div>
-      <div className={styles.metaGrid}>
-        <MetaItem label="TASK ID" value={task.task_code} />
-        <MetaItem label="AGENT" value={task.agent_name ?? '—'} />
-        <MetaItem label="PIPELINE" value={task.pipeline ?? '—'} />
-        <MetaItem label="CREATED" value={new Date(task.created_at).toLocaleString()} />
-        <MetaItem label="TIMEOUT" value={`${task.timeout_minutes} min`} />
-        <MetaItem label="TAGS" value={(task.tags ?? []).join(', ') || '—'} />
-      </div>
-    </div>
-  )
+function fmtDate(iso: string) {
+  const d = new Date(iso)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
-function MetaItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className={styles.metaItem}>
-      <span className={styles.metaLabel}>{label}</span>
-      <span className={styles.metaValue}>{value}</span>
-    </div>
-  )
-}
-
-function ProgressCard({ task }: { task: TaskDetail }) {
-  return (
-    <div className={styles.card}>
-      <div className={styles.progressHeader}>
-        <span className={styles.cardHeaderText}>Overall Progress</span>
-        <span className={styles.progressPct}>{task.progress_pct}%</span>
-      </div>
-      <div className={styles.progressTrack}>
-        <div className={styles.progressFill} style={{ width: `${task.progress_pct}%` }} />
-      </div>
-      <p className={styles.progressMeta}>
-        {task.steps_completed} of {task.steps_total} steps completed · {task.elapsed} elapsed
-      </p>
-    </div>
-  )
-}
-
-function fmtDuration(ms: number): string {
+function fmtDuration(ms: number) {
   const s = Math.round(ms / 1000)
   const h = Math.floor(s / 3600)
   const m = Math.floor((s % 3600) / 60)
@@ -200,32 +237,118 @@ function fmtDuration(ms: number): string {
   return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
 }
 
+/* ── Sub-components ─────────────────────────────────────────── */
+
+function ProgressCard({ task }: { task: TaskDetail }) {
+  return (
+    <section className={styles.card}>
+      <div className={styles.progressWrap}>
+        <div className={styles.progressHead}>
+          <span>Overall Progress</span>
+          <span className={styles.progressPct}>{task.progress_pct}%</span>
+        </div>
+        <div className={styles.bar}>
+          <i style={{ width: `${task.progress_pct}%` }} />
+        </div>
+        <div className={styles.progressFoot}>
+          {task.steps_completed} of {task.steps_total} steps completed
+          {task.elapsed ? `  ·  ${task.elapsed} elapsed` : ''}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function StepsCard({ steps }: { steps: TaskStep[] }) {
   return (
-    <div className={`${styles.card} ${styles.stepsCard}`}>
-      <div className={styles.cardHeader}>
-        Execution Steps
-        <span className={styles.stepsCount}>{steps.length} steps</span>
+    <section className={styles.card}>
+      <div className={styles.cardHead}>
+        <span className={styles.cardTitle}>Execution Steps</span>
+        <div className={styles.spacer} />
+        <span className={styles.cardSub}>{steps.length} steps</span>
       </div>
-      <div className={styles.stepsList}>
-        {steps.map((step, i) => {
-          const durationLabel = step.duration_ms != null ? fmtDuration(step.duration_ms) : '—'
-          const isRunning = step.status === 'running'
+      <ul className={styles.steps}>
+        {steps.map((step) => {
+          const cls = step.status === 'completed' ? styles.stepDone
+            : step.status === 'running'   ? styles.stepCurrent
+            : step.status === 'failed'    ? styles.stepFailed
+            : styles.stepPending
+          const dur = step.duration_ms != null ? fmtDuration(step.duration_ms)
+            : step.status === 'running'   ? 'running…'
+            : '—'
           return (
-            <div
-              key={step.step_order}
-              className={`${styles.stepRow} ${isRunning ? styles.stepRowActive : ''}`}
-            >
-              <div className={styles.stepConnector}>
-                <StepIcon status={step.status} />
-                {i < steps.length - 1 && <div className={styles.connectorLine} />}
-              </div>
-              <span className={`${styles.stepName} ${step.status === 'pending' ? styles.stepPending : ''} ${isRunning ? styles.stepRunning : ''}`}>
-                {step.name}
-              </span>
-              <span className={`${styles.stepDuration} ${isRunning ? styles.stepDurationRunning : ''}`}>
-                {isRunning ? 'running…' : durationLabel}
-              </span>
+            <li key={step.id} className={`${styles.step} ${cls}`}>
+              <StepBullet status={step.status} />
+              <span className={styles.stepLabel}>{step.name}</span>
+              <span className={styles.stepDur}>{dur}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function StepBullet({ status }: { status: string }) {
+  if (status === 'completed') return (
+    <span className={`${styles.bullet} ${styles.bulletDone}`}>
+      <CheckIcon />
+    </span>
+  )
+  if (status === 'running') return (
+    <span className={`${styles.bullet} ${styles.bulletCurrent}`} />
+  )
+  if (status === 'failed') return (
+    <span className={`${styles.bullet} ${styles.bulletFailed}`}>✗</span>
+  )
+  return <span className={`${styles.bullet} ${styles.bulletPending}`}><span className={styles.bulletDot} /></span>
+}
+
+const LOG_LEVEL_CLASS: Record<LogLevel, string> = {
+  INFO:  'info',
+  WARN:  'warn',
+  ERROR: 'err',
+  STEP:  'step',
+  LIVE:  'live',
+}
+
+function LogTerminal({
+  logs, taskCode, tailing, onToggleTail, bodyRef, full,
+}: {
+  logs: LogEntry[]
+  taskCode: string
+  tailing: boolean
+  onToggleTail: () => void
+  bodyRef: React.RefObject<HTMLDivElement>
+  full?: boolean
+}) {
+  return (
+    <div className={`${styles.term} ${full ? styles.termFull : ''}`}>
+      <div className={styles.termHead}>
+        <div className={styles.termDots}>
+          <i style={{ background: '#EF4444' }} />
+          <i style={{ background: '#F59E0B' }} />
+          <i style={{ background: '#10B981' }} />
+        </div>
+        <div className={styles.termTitle}>Live Log  ·  {taskCode}</div>
+        <div className={styles.termActions}>
+          <button
+            className={`${styles.termBtn} ${tailing ? styles.termBtnOn : ''}`}
+            onClick={onToggleTail}
+          >
+            ● Tail
+          </button>
+        </div>
+      </div>
+      <div className={`${styles.log} ${full ? styles.logFull : ''}`} ref={bodyRef}>
+        {logs.map((entry, i) => {
+          const lvCls = LOG_LEVEL_CLASS[entry.level] ?? 'info'
+          const isLive = entry.level === 'LIVE'
+          return (
+            <div key={i} className={`${styles.ln} ${isLive ? styles.lnLive : ''}`}>
+              <span className={styles.logTs}>[{entry.timestamp}]</span>
+              <span className={`${styles.logLv} ${styles['lv_' + lvCls]}`}>{entry.level}</span>
+              <span className={styles.logMsg}>{entry.message}</span>
             </div>
           )
         })}
@@ -234,136 +357,52 @@ function StepsCard({ steps }: { steps: TaskStep[] }) {
   )
 }
 
-function StepIcon({ status }: { status: string }) {
-  if (status === 'completed') return <div className={`${styles.stepIcon} ${styles.stepIconDone}`}>✓</div>
-  if (status === 'running')   return <div className={`${styles.stepIcon} ${styles.stepIconRunning}`}><span className={styles.dot} /></div>
-  if (status === 'failed')    return <div className={`${styles.stepIcon} ${styles.stepIconFailed}`}>✗</div>
-  return <div className={`${styles.stepIcon} ${styles.stepIconPending}`} />
-}
+/* ── Status / Priority chips ────────────────────────────────── */
 
-function AgentCard({ agentName }: { agentName?: string }) {
-  const name = agentName ?? '—'
-  const initials = name !== '—' ? name.slice(0, 2).toUpperCase() : '??'
-  return (
-    <div className={styles.card}>
-      <div className={styles.cardHeader}>Assigned Agent</div>
-      <div className={styles.agentRow}>
-        <div className={styles.agentAvatar}>{initials}</div>
-        <div>
-          <div className={styles.agentName}>{name}</div>
-          <div className={styles.agentMeta}>Active · 3 tasks running</div>
-        </div>
-        <span className={styles.onlineBadge}>● Online</span>
-      </div>
-    </div>
-  )
-}
-
-function ResourceCard({ resources }: { resources: TaskDetail['resources'] }) {
-  const cpuBars = [11, 10, 15, 17, 13, 14, 18, 19, 17, 16]
-  const memBars = [18, 18, 18, 18, 18, 18, 19, 19, 18, 18]
-  const r = resources ?? {}
-  return (
-    <div className={styles.card}>
-      <div className={styles.resourceHeader}>
-        <span className={styles.cardHeaderText}>Resource Usage</span>
-        <span className={styles.liveTag}>Live</span>
-      </div>
-      <div className={styles.resourceRow}>
-        <span className={styles.resourceLabel}>CPU</span>
-        <div className={styles.miniBarChart}>
-          {cpuBars.map((h, i) => <div key={i} className={styles.miniBar} style={{ height: h, background: '#1658D6' }} />)}
-        </div>
-        <span className={styles.resourceVal} style={{ color: '#1658D6' }}>{r.cpu_pct ?? '—'}%</span>
-      </div>
-      <div className={styles.resourceRow}>
-        <span className={styles.resourceLabel}>MEM</span>
-        <div className={styles.miniBarChart}>
-          {memBars.map((h, i) => <div key={i} className={styles.miniBar} style={{ height: h, background: '#8B5CF6' }} />)}
-        </div>
-        <span className={styles.resourceVal} style={{ color: '#8B5CF6' }}>{r.mem_pct ?? '—'}%</span>
-      </div>
-      <div className={styles.resourceStats}>
-        <div className={styles.resourceStat}>
-          <span className={styles.resourceStatLabel}>DISK I/O</span>
-          <span className={styles.resourceStatVal}>{r.disk_io_mbps ?? '—'} MB/s</span>
-        </div>
-        <div className={styles.resourceStat}>
-          <span className={styles.resourceStatLabel}>NETWORK</span>
-          <span className={styles.resourceStatVal}>{r.net_mbps ?? '—'} MB/s</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const LOG_COLORS: Record<LogLevel, string> = {
-  INFO:  '#10B981',
-  WARN:  '#F59E0B',
-  ERROR: '#EF4444',
-  STEP:  '#60A5FA',
-  LIVE:  '#60A5FA',
-}
-
-const LogTerminal = ({ logs, fullPage }: { logs: LogEntry[]; fullPage?: boolean; ref?: React.Ref<HTMLDivElement> }) => {
-  const ref = useRef<HTMLDivElement>(null)
-  return (
-    <div className={`${styles.terminal} ${fullPage ? styles.terminalFull : ''}`}>
-      <div className={styles.terminalBar}>
-        <span className={styles.terminalDot} style={{ background: '#EF4444' }} />
-        <span className={styles.terminalDot} style={{ background: '#F59E0B' }} />
-        <span className={styles.terminalDot} style={{ background: '#10B981' }} />
-        <span className={styles.terminalTitle}>Live Log · TASK-2847</span>
-      </div>
-      <div className={styles.terminalBody} ref={ref}>
-        {logs.map((log, i) => (
-          <div key={i} className={styles.logLine}>
-            <span className={styles.logTs}>[{log.timestamp}]</span>
-            <span className={styles.logLevel} style={{ color: LOG_COLORS[log.level] }}>{log.level}</span>
-            <span className={styles.logMsg}>{log.message}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function PlaceholderTab({ label }: { label: string }) {
-  return (
-    <div className={styles.placeholder}>
-      <p>{label} content coming soon.</p>
-    </div>
-  )
-}
-
-function StatusBadge({ status }: { status: string }) {
-  const map: Record<string, { bg: string; color: string; dot?: string }> = {
-    running:   { bg: '#ECFDF5', color: '#065F46', dot: '#10B981' },
-    queued:    { bg: '#EFF6FF', color: '#1D4ED8' },
-    paused:    { bg: '#FFFBEB', color: '#92400E' },
-    completed: { bg: '#EFF6FF', color: '#1D4ED8' },
-    failed:    { bg: '#FEF2F2', color: '#DC2626' },
-    cancelled: { bg: '#F1F5F9', color: '#475569' },
+function StatusChip({ status }: { status: string }) {
+  const isRunning = status === 'running'
+  const map: Record<string, { bg: string; color: string; border: string }> = {
+    running:   { bg: '#ECFDF5', color: '#065F46', border: '#A7F3D0' },
+    queued:    { bg: '#EFF6FF', color: '#1D4ED8', border: '#BFDBFE' },
+    paused:    { bg: '#FFFBEB', color: '#92400E', border: '#FDE68A' },
+    completed: { bg: '#EFF6FF', color: '#1D4ED8', border: '#BFDBFE' },
+    failed:    { bg: '#FEF2F2', color: '#B91C1C', border: '#FECACA' },
+    cancelled: { bg: '#F1F5F9', color: '#475569', border: '#E2E8F0' },
   }
-  const { bg, color, dot } = map[status] ?? { bg: '#F1F5F9', color: '#475569' }
+  const { bg, color, border } = map[status] ?? map.cancelled
   return (
-    <span style={{ background: bg, color, padding: '4px 12px', borderRadius: 11, fontSize: 10, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-      {dot && <span style={{ width: 8, height: 8, borderRadius: '50%', background: dot, display: 'inline-block' }} />}
+    <span className={styles.chip} style={{ background: bg, color, borderColor: border }}>
+      {isRunning && <span className={styles.chipLed} />}
       {status.charAt(0).toUpperCase() + status.slice(1)}
     </span>
   )
 }
 
-function PriorityBadge({ priority }: { priority: string }) {
-  const map: Record<string, { bg: string; color: string }> = {
-    high:   { bg: '#FEF3C7', color: '#92400E' },
-    medium: { bg: '#FFFBEB', color: '#92400E' },
-    low:    { bg: '#ECFDF5', color: '#065F46' },
+function PriorityChip({ priority }: { priority: string }) {
+  const map: Record<string, { bg: string; color: string; border: string }> = {
+    high:   { bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
+    medium: { bg: '#FFFBEB', color: '#92400E', border: '#FDE68A' },
+    low:    { bg: '#ECFDF5', color: '#065F46', border: '#A7F3D0' },
   }
-  const { bg, color } = map[priority] ?? { bg: '#F1F5F9', color: '#475569' }
+  const { bg, color, border } = map[priority] ?? map.medium
   return (
-    <span style={{ background: bg, color, padding: '4px 12px', borderRadius: 11, fontSize: 10, fontWeight: 600 }}>
-      ⚑  {priority.charAt(0).toUpperCase() + priority.slice(1)}
+    <span className={styles.chip} style={{ background: bg, color, borderColor: border }}>
+      ⚑ {priority.charAt(0).toUpperCase() + priority.slice(1)}
     </span>
   )
+}
+
+/* ── Inline SVG icons ───────────────────────────────────────── */
+
+function StopIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: -1 }}><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+}
+function RefreshIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: -1 }}><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+}
+function CopyIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: -1 }}><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+}
+function CheckIcon() {
+  return <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
 }

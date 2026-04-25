@@ -5,7 +5,7 @@ from typing import Annotated
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select, func
+from sqlalchemy import select, func, delete
 from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -68,8 +68,8 @@ async def _health_vault_mcp() -> PingResult:
             resp.raise_for_status()
             data = resp.json()
         process_up      = data.get("vault_mcp") == "running"
-        vault_connected = data.get("vault_connected") == "connected"
-        if process_up and vault_connected:
+        vault_server = data.get("vault_server") == "connected"
+        if process_up and vault_server:
             return PingResult(status="online",   latency_ms=latency_ms, message="Vault MCP connected")
         if process_up:
             return PingResult(status="degraded", latency_ms=latency_ms, message="Vault MCP running — Vault not connected (check VAULT_TOKEN)")
@@ -83,23 +83,30 @@ async def _health_vault_mcp() -> PingResult:
 
 
 async def _upsert_tools(db: AsyncSession, server_id: uuid.UUID, tools: list[dict]) -> None:
-    """Upsert tool rows returned by dso-vault-mcp /inspect into the DB."""
+    """Upsert tool rows returned from MCP server into the DB."""
     existing_result = await db.execute(
         select(MCPServerTool).where(MCPServerTool.server_id == server_id)
     )
     existing: dict[str, MCPServerTool] = {t.name: t for t in existing_result.scalars().all()}
     incoming_names = {t["name"] for t in tools}
 
-    for name, tool in existing.items():
-        if name not in incoming_names:
-            tool.is_enabled = False
+    # Hard delete tools that are no longer in MCP server
+    names_to_delete = set(existing.keys()) - incoming_names
+    if names_to_delete:
+        await db.execute(
+            delete(MCPServerTool).where(
+                (MCPServerTool.server_id == server_id) &
+                (MCPServerTool.name.in_(names_to_delete))
+            )
+        )
+        logger.info("Deleted %d tool(s) for server id=%s", len(names_to_delete), server_id)
 
+    # Update or create tools
     for t in tools:
         name = t["name"]
         if name in existing:
             existing[name].description = t.get("description")
             existing[name].inputSchema = t.get("inputSchema")
-            existing[name].is_enabled = True
         else:
             db.add(MCPServerTool(
                 server_id=server_id,
@@ -250,34 +257,27 @@ async def sync_tools(
     _: Annotated[dict, Depends(require_auth)],
 ):
     """
-    Re-connect to the registered MCP server via dso-vault-mcp,
-    fetch the current tool list, and upsert into the DB.
+    Fetch current tool list from MCP server and upsert into the DB.
     """
     result = await db.execute(select(MCPServer).where(MCPServer.id == server_id))
     server = result.scalar_one_or_none()
     if not server:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "MCP server not found")
 
-    inspect_result = await _call_vault_mcp("/inspect", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
-    if not inspect_result or inspect_result.get("jsonrpc") != "2.0":
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Inspector service unavailable")
+    tools_response = await _call_vault_mcp("/mcp/tools", {})
+    if not tools_response:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "MCP server unavailable")
 
-    result = inspect_result.get("result", {})
-    new_status = result.get("status", "offline")
-    tools = result.get("tools", [])
-
-    server.status = new_status
+    tools = tools_response.get("tools", [])
+    server.status = "online" if tools else "offline"
     server.updated_at = datetime.utcnow()
 
-    if tools:
-        await _upsert_tools(db, server_id, tools)
-    else:
-        await db.commit()
+    await _upsert_tools(db, server_id, tools)
 
     refreshed = await db.execute(
         select(MCPServerTool).where(MCPServerTool.server_id == server_id).order_by(MCPServerTool.name)
     )
-    logger.info("Synced tools for server id=%s status=%s count=%d", server_id, new_status, len(tools))
+    logger.info("Synced tools for server id=%s count=%d", server_id, len(tools))
     return [MCPToolOut.model_validate(t) for t in refreshed.scalars().all()]
 
 

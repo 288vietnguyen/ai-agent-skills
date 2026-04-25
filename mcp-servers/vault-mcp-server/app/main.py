@@ -167,7 +167,7 @@ def health_check():
     "vault_server": "connected" if VAULT_AUTH_OK else "disconnected"
   }
 
-@app.get("/mcp/tools")
+@app.post("/mcp/tools")
 def list_mcp_tools():
   """List all MCP tools."""
   return {"tools": _list_tools()}

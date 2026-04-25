@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MCPServer, mcpService, MCPTool } from '@/services/mcpService'
 import { taskService } from '@/services/taskService'
 import styles from './MCPServersPage.module.css'
@@ -74,6 +74,11 @@ export default function MCPServersPage() {
   const [toolsExpanded, setToolsExpanded] = useState(false)
   const [search,        setSearch]        = useState('')
   const [pinging,       setPinging]       = useState(false)
+  const [syncing,       setSyncing]       = useState(false)
+  const [nextAutoSync,  setNextAutoSync]  = useState<Date | null>(null)
+  const [syncCountdown, setSyncCountdown] = useState<string | null>(null)
+  const autoSyncRef   = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const countdownRef  = useRef<ReturnType<typeof setInterval> | null>(null)
 
   // Modal state
   const [modal,       setModal]       = useState<'register' | 'edit' | null>(null)
@@ -85,6 +90,13 @@ export default function MCPServersPage() {
     mcpService.mcpServers.list()
       .then((data) => setServers(data.map(toServerRow)))
       .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (autoSyncRef.current)   clearTimeout(autoSyncRef.current)
+      if (countdownRef.current)  clearInterval(countdownRef.current)
+    }
   }, [])
 
   const handleInspect = (server: ServerRow) => {
@@ -181,6 +193,42 @@ export default function MCPServersPage() {
       setPingMessage({ text: 'Could not reach MCP service — check service logs', ok: false })
     } finally {
       setPinging(false)
+    }
+  }
+
+  const handleSyncTools = async (): Promise<void> => {
+    if (!selected || syncing) return
+    setSyncing(true)
+
+    if (autoSyncRef.current)  clearTimeout(autoSyncRef.current)
+    if (countdownRef.current) clearInterval(countdownRef.current)
+    setSyncCountdown(null)
+
+    try {
+      const updatedTools = await mcpService.mcpServers.syncTools(selected.id)
+      setTools(updatedTools.map((tool) => ({ ...tool, params: parseParams(tool) })))
+
+      const nextSync = new Date(Date.now() + 15 * 60 * 1000)
+      setNextAutoSync(nextSync)
+
+      countdownRef.current = setInterval(() => {
+        const remaining = Math.max(0, nextSync.getTime() - Date.now())
+        const m = Math.floor(remaining / 60000)
+        const s = Math.floor((remaining % 60000) / 1000)
+        setSyncCountdown(`Auto-reload in ${m}:${String(s).padStart(2, '0')}`)
+      }, 1000)
+
+      autoSyncRef.current = setTimeout(() => {
+        clearInterval(countdownRef.current!)
+        setSyncCountdown(null)
+        setNextAutoSync(null)
+        handleSyncTools()
+      }, 15 * 60 * 1000)
+
+    } catch {
+      setSyncCountdown(null)
+    } finally {
+      setSyncing(false)
     }
   }
 
@@ -370,6 +418,9 @@ export default function MCPServersPage() {
             </div>
 
             <div className={styles.detailActions}>
+              <button className={styles.actionSync} onClick={handleSyncTools} disabled={syncing}>
+                {syncing ? 'Syncing…' : '↺ Reload Tools'}
+              </button>
               <button className={styles.actionTest} onClick={handlePing} disabled={pinging}>
                 {pinging ? 'Pinging…' : 'Test Connection'}
               </button>
@@ -378,6 +429,9 @@ export default function MCPServersPage() {
                 {selected.is_locked ? '🔒 Locked' : 'Disconnect'}
               </button>
             </div>
+            {syncCountdown && (
+              <div className={styles.syncCountdown}>{syncCountdown}</div>
+            )}
             {pingMessage && (
               <div className={`${styles.pingResult} ${pingMessage.ok ? styles.pingOk : styles.pingFail}`}>
                 {pingMessage.ok ? '✓' : '✗'} {pingMessage.text}

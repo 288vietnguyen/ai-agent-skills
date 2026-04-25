@@ -16,7 +16,6 @@ INSERT INTO rbac.permissions (component, permission_type) VALUES
   ('task_queue',       'view'),   ('task_queue',       'create'), ('task_queue',       'update'),
   ('task_queue',       'delete'), ('task_queue',       'execute'),
   ('process_monitor',  'view'),
-  ('agents',           'view'),   ('agents',           'update'),
   ('mcp_servers',      'view'),   ('mcp_servers',      'create'), ('mcp_servers',      'update'),
   ('mcp_servers',      'delete'),
   ('general_settings', 'view'),   ('general_settings', 'update'),
@@ -41,7 +40,7 @@ SELECT
   id,
   TRUE
 FROM rbac.permissions
-WHERE component IN ('dashboard','task_queue','process_monitor','agents','mcp_servers','general_settings','analytics')
+WHERE component IN ('dashboard','task_queue','process_monitor','mcp_servers','general_settings','analytics')
    OR (component = 'user_control' AND permission_type = 'view');
 
 -- Grant Operator: task execute + view
@@ -52,7 +51,7 @@ SELECT
   TRUE
 FROM rbac.permissions
 WHERE (component = 'task_queue' AND permission_type IN ('view','create','execute'))
-   OR (component IN ('dashboard','process_monitor','agents') AND permission_type = 'view');
+   OR (component IN ('dashboard','process_monitor') AND permission_type = 'view');
 
 -- Grant Viewer: view only
 INSERT INTO rbac.role_permissions (role_id, permission_id, granted)
@@ -113,9 +112,3 @@ INSERT INTO config.general_settings (key, value, value_type, category, descripti
 -- ── Admin settings (single row) ──────────────────────────────────
 INSERT INTO config.admin_settings DEFAULT VALUES;
 
--- ── Seed agents ──────────────────────────────────────────────────
-INSERT INTO tasks.agents (name, status, max_concurrent_tasks) VALUES
-  ('Agent-01', 'online',  5),
-  ('Agent-02', 'online',  5),
-  ('Agent-03', 'offline', 3),
-  ('Agent-04', 'offline', 3);
