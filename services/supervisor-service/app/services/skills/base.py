@@ -1,3 +1,4 @@
+import json
 import uuid
 from datetime import datetime, timezone
 from typing import Callable, Awaitable
@@ -14,6 +15,9 @@ PublishStep = Callable[[uuid.UUID, int, str, str], Awaitable[None]]
 class BaseSkill:
     name: str = "base"
     default_step_names: list[str] = []
+
+    def __init__(self) -> None:
+        self._result: dict = {}
 
     async def execute(
         self,
@@ -40,7 +44,7 @@ class BaseSkill:
             await publish_step(step.id, step.step_order, step.name, "running")
 
             try:
-                await self._execute_step(step.name, task, context_summary, step.id, publish_log, skill_input=skill_input)
+                await self._execute_step(step.name, task, context_summary, step.id, publish_log, skill_input=skill_input, step_order=step.step_order)
                 step.status = "completed"
                 step.completed_at = datetime.now(timezone.utc)
                 if step.started_at:
@@ -57,6 +61,8 @@ class BaseSkill:
                 await publish_step(step.id, step.step_order, step.name, "failed")
                 raise RuntimeError(f"Step '{step.name}' failed: {exc}") from exc
 
+        if self._result:
+            return json.dumps(self._result)
         return f"{self.name.capitalize()} task '{task.name}' completed — {completed}/{len(steps)} steps"
 
     async def _execute_step(
@@ -67,5 +73,6 @@ class BaseSkill:
         step_id: uuid.UUID,
         publish_log: PublishLog,
         skill_input: dict | None = None,
+        step_order: int = 1,
     ) -> None:
         raise NotImplementedError

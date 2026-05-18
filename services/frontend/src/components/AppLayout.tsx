@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Outlet, useLocation, useNavigate, Link } from 'react-router-dom'
 import Sidebar from './Sidebar'
+import Banner from './Banner'
 import { useAuthStore } from '@/store/authStore'
 import { usePermissionStore } from '@/store/permissionStore'
 import { useNotificationStore } from '@/store/notificationStore'
@@ -10,7 +11,6 @@ import styles from './AppLayout.module.css'
 const breadcrumbMap: Record<string, string[]> = {
   '/dashboard': ['Main', 'Dashboard'],
   '/tasks': ['Main', 'Task Queue'],
-  '/processes': ['Main', 'Process Monitor'],
   '/agents': ['Main', 'Agents'],
   '/notifications': ['Main', 'Notifications'],
   '/settings/general': ['Settings', 'General'],
@@ -23,7 +23,6 @@ const breadcrumbMap: Record<string, string[]> = {
 const pageTitles: Record<string, string> = {
   '/dashboard': 'Dashboard',
   '/tasks': 'Task Queue',
-  '/processes': 'Process Monitor',
   '/agents': 'Agents',
   '/notifications': 'Notifications Center',
   '/settings/general': 'General Settings',
@@ -60,6 +59,8 @@ export default function AppLayout() {
             <UserMenu />
           </div>
         </header>
+
+        <Banner />
 
         {/* Page content */}
         <main className={styles.content}>

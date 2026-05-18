@@ -71,3 +71,11 @@ If there is an error while creating the secret, you will receive a response with
   "status": "error"
 }```
 Make sure to check the error message for details on what went wrong and how to fix it.
+
+## How to Use
+1. Validate Authentication, Connection and Permission:
+  Ensure you have the necessary permissions to create secrets in Vault.
+2. Create Vault Secret:
+  Send a POST request to the `/tools/call` endpoint with the appropriate parameters to create a secret.
+3. Validate Response:
+  Check the response for confirmation that the secret was created successfully or for any error messages if the operation failed.

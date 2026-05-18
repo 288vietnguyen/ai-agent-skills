@@ -2,7 +2,9 @@ import { useState, FormEvent, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { authService } from '@/services/auth'
 import { useAuthStore } from '@/store/authStore'
+import Banner from '@/components/Banner'
 import styles from './LoginPage.module.css'
+import { toast } from 'react-toastify'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -61,18 +63,20 @@ export default function LoginPage() {
       })
       setToken(data.access_token)
       setUser(data.user)
+      toast.success('Signed in successfully')
       navigate('/dashboard')
     } catch (err: unknown) {
       const status = (err as { response?: { status: number } })?.response?.status
       if (status === 422 && !showTotp) {
         setShowTotp(true)
         setError('2FA required. Enter your authenticator code.')
+        toast.info('2FA required. Enter your authenticator code.')
       } else {
-        setError('Invalid credentials. Please try again.')
-      // hint only shown in dev when something other than 401 caused the error
-      if (import.meta.env.DEV && !status) {
-        setError('Backend not reachable. Default credentials: admin / password')
-      }
+        const msg = (!status)
+          ? 'Backend not reachable. Please check your connection and try again.'
+          : 'Invalid credentials. Please try again.'
+        setError(msg)
+        toast.error(msg)
       }
     } finally {
       setLoading(false)
@@ -81,6 +85,9 @@ export default function LoginPage() {
 
   return (
     <div className={styles.root}>
+      <Banner />
+
+      <div className={styles.panels}>
       {/* Left panel — dark gradient */}
       <div className={styles.leftPanel}>
         <div className={styles.dotGrid} />
@@ -193,6 +200,7 @@ export default function LoginPage() {
           </p>
         </div>
       </div>
+      </div>{/* end .panels */}
 
       {/* ── Forgot Password Modal ── */}
       {showForgot && (

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Date & Time Input · DSO MCP Control Center</title>
+<meta name="viewport" content="width=1280" />
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --border: #E2E8F0;
+    --border-soft: #EEF2F7;
+    --text: #1E293B;
+    --text-2: #374151;
+    --text-3: #475569;
+    --muted: #64748B;
+    --muted-2: #94A3B8;
+    --muted-3: #CBD5E0;
+    --brand: #1658D6;
+    --brand-700: #1D4ED8;
+    --brand-900: #1E40AF;
+    --brand-tint: #EFF6FF;
+    --brand-tint-2: #DBEAFE;
+    --brand-border: #BFDBFE;
+    --green: #10B981;
+    --green-ink-2: #065F46;
+    --green-tint: #ECFDF5;
+    --green-border: #A7F3D0;
+    --red: #EF4444;
+    --red-tint: #FEF2F2;
+    --red-border: #FECACA;
+    --red-ink: #991B1B;
+    --radius: 10px;
+    --radius-sm: 7px;
+    --font: -apple-system, "Segoe UI", BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    background: var(--bg); font-family: var(--font); color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    display: grid; place-items: center;
+  }
+
+  .card {
+    width: 100%; max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 20px 50px -20px rgba(15,23,42,.16);
+    overflow: hidden;
+    margin: 32px 16px;
+  }
+
+  .card-head {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--surface-muted);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .icon-wrap {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: var(--brand-tint-2); border: 1px solid var(--brand-border);
+    display: grid; place-items: center; flex-shrink: 0;
+    color: var(--brand);
+  }
+  .icon-wrap svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .head-text h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; }
+  .head-text p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .card-body { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* Field group */
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field label {
+    font-size: 11.5px; font-weight: 600; color: var(--text-2);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .field label .req { color: var(--brand); font-size: 13px; line-height: 1; }
+  .field .hint { font-size: 11px; color: var(--muted-2); line-height: 1.5; }
+
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+    font-family: var(--font); font-size: 13.5px; color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+    color-scheme: light;
+    cursor: pointer;
+  }
+  input[type="date"]:focus,
+  input[type="time"]:focus,
+  input[type="datetime-local"]:focus {
+    border-color: var(--brand);
+    background: var(--surface);
+    box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--brand) 16%, transparent);
+  }
+  input::-webkit-calendar-picker-indicator {
+    opacity: .45; cursor: pointer;
+    transition: opacity .15s;
+  }
+  input:hover::-webkit-calendar-picker-indicator { opacity: .75; }
+
+  /* Two-column row for date + time split */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Divider */
+  .divider { display: flex; align-items: center; gap: 12px; }
+  .divider hr { flex: 1; border: none; border-top: 1px solid var(--border-soft); margin: 0; }
+  .divider span { font-size: 10.5px; color: var(--muted-2); font-weight: 600; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
+
+  /* Selected display */
+  .summary {
+    display: none;
+    padding: 12px 16px;
+    border: 1px solid var(--green-border);
+    border-radius: var(--radius-sm);
+    background: var(--green-tint);
+    font-size: 12.5px; color: var(--green-ink-2);
+    align-items: center; gap: 10px;
+  }
+  .summary.visible { display: flex; }
+  .summary svg { width: 16px; height: 16px; stroke: var(--green); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .summary b { font-weight: 700; }
+
+  /* Actions */
+  .actions { display: flex; gap: 10px; padding-top: 4px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 38px; padding: 0 18px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font); font-size: 13px; font-weight: 600;
+    border: 1.5px solid transparent; cursor: pointer;
+    transition: background .12s, border-color .12s, box-shadow .12s;
+  }
+  .btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.primary { background: var(--brand); color: #fff; flex: 1; justify-content: center; }
+  .btn.primary:hover { background: var(--brand-700); box-shadow: 0 2px 8px color-mix(in srgb, var(--brand) 35%, transparent); }
+  .btn.ghost { background: var(--surface); color: var(--text-2); border-color: var(--border); }
+  .btn.ghost:hover { background: var(--surface-muted); border-color: var(--muted-3); }
+
+  /* Error state */
+  input.error { border-color: var(--red); background: var(--red-tint); }
+  input.error:focus { box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--red) 16%, transparent); }
+  .err-msg { font-size: 11px; color: var(--red-ink); display: none; align-items: center; gap: 5px; }
+  .err-msg.visible { display: flex; }
+  .err-msg svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="card-body">
+
+    <!-- Split date + time only -->
+    <div class="two-col">
+      <div class="field">
+        <label for="dtTime">Time <span class="req">*</span></label>
+        <input type="time" id="dtTime" />
+      </div>
+      <div class="field">
+        <label for="dtDate">Date <span class="req">*</span></label>
+        <input type="date" id="dtDate" />
+      </div>
+    </div>
+
+    <!-- Live summary -->
+    <div class="summary" id="summary" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="summaryText"></span>
+    </div>
+
+
+
+  </div>
+</div>
+
+<script>
+  const dtDate     = document.getElementById('dtDate');
+  const dtTime     = document.getElementById('dtTime');
+  const summary    = document.getElementById('summary');
+  const summaryText = document.getElementById('summaryText');
+
+  // Set default to now + 1 hour
+  function defaultDateTime() {
+    const d = new Date(Date.now() + 3600 * 1000);
+    dtDate.value = d.toISOString().slice(0, 10);
+    dtTime.value = d.toISOString().slice(11, 16);
+    updateSummary();
+  }
+  defaultDateTime();
+
+  function fmt(dateStr, timeStr) {
+    if (!dateStr || !timeStr) return '';
+    const d = new Date(dateStr + 'T' + timeStr);
+    return d.toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' });
+  }
+
+  function updateSummary() {
+    if (dtDate.value && dtTime.value) {
+      summaryText.innerHTML = 'Selected: <b>' + fmt(dtDate.value, dtTime.value) + '</b>';
+      summary.classList.add('visible');
+    } else {
+      summary.classList.remove('visible');
+    }
+  }
+
+  dtDate.addEventListener('input', updateSummary);
+  dtTime.addEventListener('input', updateSummary);
+</script>
+
+</body>
+</html>

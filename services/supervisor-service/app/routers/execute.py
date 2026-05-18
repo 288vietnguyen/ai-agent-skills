@@ -14,6 +14,7 @@ from app.schemas.supervisor import TaskOut, TaskDetailOut, TaskStepOut
 from app.routers.tasks import _to_task_out
 from app.services.supervisor import run_task
 from app.services.skills import list_skills, resolve_skill
+from app.services.skills.registry import resolve_action, get_step_names
 
 logger = logging.getLogger("supervisor.execute")
 
@@ -41,13 +42,22 @@ async def execute_task(
             detail=f"Task status is '{task.status}' — only queued or failed tasks can be executed",
         )
 
-    # Validate skill is known before spawning
-    category = (task.labels or {}).get("category") or task.pipeline or ""
-    if not category:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"No skill category set. Add task.labels.category — available: {list_skills()}",
-        )
+    # Resolve skill — prefer action registry (tags), fall back to category
+    labels = task.labels or {}
+    tags = labels.get("tags", [])
+    action_def = resolve_action(tags) if tags else None
+
+    if action_def:
+        skill_name = action_def["skill"]
+        step_names = get_step_names(action_def)
+    else:
+        skill_name = labels.get("category") or task.pipeline or ""
+        step_names = None
+        if not skill_name:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=f"No tags or category set. Add labels.tags or labels.category — available skills: {list_skills()}",
+            )
 
     # Reset failed task for retry
     if task.status == "failed":
@@ -64,11 +74,11 @@ async def execute_task(
         await db.commit()
         await db.refresh(task)
 
-    # Pre-create default steps synchronously so the frontend sees them immediately
+    # Pre-create steps synchronously so frontend sees them immediately
     if not task.steps:
-        skill = resolve_skill(category)
-        step_names = (skill.default_step_names if skill else None) or ["Prepare", "Execute", "Verify"]
-        for i, name in enumerate(step_names, 1):
+        skill = resolve_skill(skill_name)
+        names = step_names or (skill.default_step_names if skill else None) or ["Prepare", "Execute", "Verify"]
+        for i, name in enumerate(names, 1):
             db.add(TaskStep(task_id=task_id, step_order=i, name=name, status="pending"))
         await db.commit()
         await db.refresh(task)
@@ -81,7 +91,7 @@ async def execute_task(
             logger.exception("Background run_task %s crashed", task_id)
 
     asyncio.create_task(_run_with_log())
-    logger.info("execute dispatched task_id=%s category=%s", task_id, category)
+    logger.info("execute dispatched task_id=%s skill=%s action=%s", task_id, skill_name, action_def["action"] if action_def else None)
 
     steps_completed = sum(1 for s in task.steps if s.status == "completed")
     steps_total = len(task.steps)
@@ -92,4 +102,6 @@ async def execute_task(
         labels=task.labels,
         steps_completed=steps_completed,
         steps_total=steps_total,
+        subagent=task.subagent,
+        task_metadata=task.task_metadata,
     )

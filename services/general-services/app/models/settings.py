@@ -1,7 +1,7 @@
 from __future__ import annotations
 import uuid
 from datetime import datetime, date
-from sqlalchemy import String, Boolean, Integer, Text, BigInteger, SmallInteger, Numeric, Date, ForeignKey, func
+from sqlalchemy import String, Boolean, Integer, Text, BigInteger, SmallInteger, Numeric, Date, DateTime, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import UUID, JSONB, ARRAY
 from app.database import Base
@@ -37,6 +37,8 @@ class AdminSettings(Base):
     min_password_length: Mapped[int] = mapped_column(Integer, default=12)
     password_complexity: Mapped[str] = mapped_column(String(10), default="standard")
     maintenance_mode: Mapped[bool] = mapped_column(Boolean, default=False)
+    maintenance_message: Mapped[str] = mapped_column(Text, default="")
+    maintenance_end_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(default=func.now(), onupdate=func.now())
     updated_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("auth.users.id"), nullable=True)
 
@@ -114,3 +116,11 @@ class TaskReadOnly(Base):
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
     status: Mapped[str] = mapped_column(String(15))
     created_at: Mapped[datetime] = mapped_column()
+
+
+class UserReadOnly(Base):
+    __tablename__ = "users"
+    __table_args__ = {"schema": "auth"}
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    status: Mapped[str] = mapped_column(String(20))

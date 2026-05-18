@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { settingsService, GeneralSetting, AdminSettings } from '@/services/settingsService'
+import { useAuthStore } from '@/store/authStore'
+import SettingsResourceMonitorSection from './SettingsResourceMonitorSection'
 import styles from './GeneralSettingsPage.module.css'
 import { toast } from 'react-toastify'
+
+const MONITOR_ROLES = ['Super Admin', 'Operator']
 
 const MOCK_GENERAL: GeneralSetting[] = [
   { key: 'banner_enabled', value: false, value_type: 'boolean', category: 'banner', description: 'Show system-wide banner' },
@@ -15,10 +19,10 @@ const MOCK_ADMIN: AdminSettings = {
   enable_task_retry: true,  max_retry_attempts: 3,
   global_session_timeout: 60, enforce_2fa: false,
   min_password_length: 12, password_complexity: 'standard',
-  maintenance_mode: false,
+  maintenance_mode: false, maintenance_message: '', maintenance_end_time: null,
 }
 
-type Tab = 'general' | 'admin'
+type Tab = 'general' | 'admin' | 'monitor'
 
 export default function GeneralSettingsPage() {
   const [tab, setTab] = useState<Tab>('general')
@@ -27,6 +31,8 @@ export default function GeneralSettingsPage() {
   const [dirty, setDirty] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
+  const role = useAuthStore((s) => s.user?.role)
+  const canMonitor = role !== undefined && MONITOR_ROLES.includes(role)
 
   useEffect(() => {
     settingsService.listGeneral().then(setGeneral).catch(() => {})
@@ -79,18 +85,23 @@ export default function GeneralSettingsPage() {
     <div className={styles.root}>
       <div className={styles.header}>
         <h2 className={styles.title}>Settings</h2>
-        <button
-          className={styles.saveBtn}
-          disabled={Object.keys(dirty).length === 0 || saving}
-          onClick={tab === 'general' ? handleSaveGeneral : handleSaveAdmin}
-        >
-          {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save Changes'}
-        </button>
+        {tab !== 'monitor' && (
+          <button
+            className={styles.saveBtn}
+            disabled={Object.keys(dirty).length === 0 || saving}
+            onClick={tab === 'general' ? handleSaveGeneral : handleSaveAdmin}
+          >
+            {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save Changes'}
+          </button>
+        )}
       </div>
 
       <div className={styles.tabs}>
         <button className={`${styles.tab} ${tab === 'general' ? styles.tabActive : ''}`} onClick={() => setTab('general')}>General</button>
         <button className={`${styles.tab} ${tab === 'admin' ? styles.tabActive : ''}`}   onClick={() => setTab('admin')}>Admin</button>
+        {canMonitor && (
+          <button className={`${styles.tab} ${tab === 'monitor' ? styles.tabActive : ''}`} onClick={() => setTab('monitor')}>Resource Monitor</button>
+        )}
       </div>
 
       {tab === 'general' && (
@@ -135,9 +146,13 @@ export default function GeneralSettingsPage() {
           <div className={styles.settingGroup}>
             <div className={styles.groupTitle}>MAINTENANCE</div>
             <AdminRow label="Maintenance Mode" type="boolean" value={admin.maintenance_mode} onChange={(v) => handleAdminChange('maintenance_mode', v === 'true')} />
+            <AdminRow label="Maintenance Message" type="string" value={admin.maintenance_message ?? ''} placeholder="System is currently under scheduled maintenance. Please try again later." onChange={(v) => handleAdminChange('maintenance_message', v)} />
+            <AdminRow label="Maintenance End Time (UTC)" type="datetime" value={admin.maintenance_end_time ?? ''} onChange={(v) => handleAdminChange('maintenance_end_time', v || null)} />
           </div>
         </div>
       )}
+
+      {tab === 'monitor' && canMonitor && <SettingsResourceMonitorSection />}
     </div>
   )
 }
@@ -172,9 +187,66 @@ function SettingControl({ setting, pending, onChange }: { setting: GeneralSettin
   )
 }
 
-function AdminRow({ label, type, value, options, onChange }: {
-  label: string; type: 'number' | 'boolean' | 'select' | 'string'
-  value: number | boolean | string; options?: string[]
+function DateTimeInput({ value, onChange }: { value: string | null; onChange: (v: string) => void }) {
+  const toLocal = (iso: string | null) => {
+    if (!iso) return { date: '', time: '03:00' }
+    const d = new Date(iso)
+    return {
+      date: d.toISOString().slice(0, 10),
+      time: `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`,
+    }
+  }
+
+  const [parts, setParts] = useState(() => toLocal(value))
+
+  const update = (next: { date: string; time: string }) => {
+    setParts(next)
+    if (next.date && next.time) {
+      onChange(new Date(`${next.date}T${next.time}:00Z`).toISOString())
+    } else {
+      onChange('')
+    }
+  }
+
+  const summary = parts.date && parts.time
+    ? new Date(`${parts.date}T${parts.time}:00Z`).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + ' (local)'
+    : null
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 260 }}>
+      <div className={styles.dtTwoCol}>
+        <div className={styles.dtField}>
+          <span className={styles.dtLabel}>Time (UTC)</span>
+          <input
+            className={styles.dtInput}
+            type="time"
+            value={parts.time}
+            onChange={(e) => update({ ...parts, time: e.target.value })}
+          />
+        </div>
+        <div className={styles.dtField}>
+          <span className={styles.dtLabel}>Date</span>
+          <input
+            className={styles.dtInput}
+            type="date"
+            value={parts.date}
+            onChange={(e) => update({ ...parts, date: e.target.value })}
+          />
+        </div>
+      </div>
+      {summary && (
+        <div className={styles.dtSummary}>
+          <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+          <span>Selected: <b>{summary}</b></span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function AdminRow({ label, type, value, options, placeholder, onChange }: {
+  label: string; type: 'number' | 'boolean' | 'select' | 'string' | 'datetime'
+  value: number | boolean | string | null; options?: string[]; placeholder?: string
   onChange: (v: string) => void
 }) {
   return (
@@ -195,6 +267,12 @@ function AdminRow({ label, type, value, options, onChange }: {
         <select className={styles.select} value={value as string} onChange={(e) => onChange(e.target.value)}>
           {(options ?? []).map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
+      )}
+      {type === 'string' && (
+        <input className={styles.textInput} value={(value as string) ?? ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      )}
+      {type === 'datetime' && (
+        <DateTimeInput value={value as string | null} onChange={onChange} />
       )}
     </div>
   )

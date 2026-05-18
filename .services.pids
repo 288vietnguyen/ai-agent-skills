@@ -1,6 +1,6 @@
-auth-service=10679
-supervisor-service=10684
-general-services=10689
-user-control-service=10694
-mcp-service=10699
-vault-mcp-server=10704
+auth-service=68448
+supervisor-service=68454
+general-services=68478
+user-control-service=68484
+mcp-service=68491
+vault-mcp-server=68497

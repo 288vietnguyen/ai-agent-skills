@@ -50,6 +50,8 @@ class AdminSettingsOut(BaseModel):
     min_password_length: int
     password_complexity: str
     maintenance_mode: bool
+    maintenance_message: str
+    maintenance_end_time: datetime | None
 
     model_config = {"from_attributes": True}
 
@@ -64,6 +66,14 @@ class AdminSettingsPatch(BaseModel):
     min_password_length: int | None = None
     password_complexity: str | None = None
     maintenance_mode: bool | None = None
+    maintenance_message: str | None = None
+    maintenance_end_time: datetime | None = None
+
+
+class MaintenanceStatusOut(BaseModel):
+    maintenance_mode: bool
+    maintenance_message: str
+    maintenance_end_time: datetime | None
 
 
 # ── Dashboard ────────────────────────────────────────────────────
@@ -169,3 +179,25 @@ class JiraTaskOut(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str
+
+
+# ── Lock MCP ─────────────────────────────────────────────────────
+
+class LockMcpRequest(BaseModel):
+    enabled: bool
+
+
+class LockMcpOut(BaseModel):
+    enabled: bool
+    message: str
+
+
+# ── Monitor Resources ─────────────────────────────────────────────
+
+class MonitorResourcesOut(BaseModel):
+    cpu_pct: float
+    mem_pct: float
+    cpu_threshold: int
+    mem_threshold: int
+    alerts: list[str]
+    notifications_created: int

@@ -22,6 +22,8 @@ export interface Task {
   started_at?: string | null
   completed_at?: string | null
   error_message?: string | null
+  subagent?: string | null
+  labels?: Record<string, unknown>
 }
 
 export interface TaskStep {
@@ -37,7 +39,15 @@ export interface TaskStep {
 
 export interface TaskDetail extends Task {
   steps: TaskStep[]
-  labels?: Record<string, string>
+  labels?: Record<string, unknown>
+  task_metadata?: {
+    subagent?: string
+    result?: {
+      status: string
+      result?: Record<string, unknown>
+    }
+    [key: string]: unknown
+  }
 }
 
 export interface CreateTaskPayload {
@@ -49,19 +59,6 @@ export interface CreateTaskPayload {
   tags?: string[]
   labels?: Record<string, string>
   steps?: string[]
-}
-
-export interface ProcessMonitorData {
-  stats: {
-    total: number
-    running: number
-    queued: number
-    paused: number
-    completed: number
-    failed: number
-    cancelled: number
-  }
-  tasks: Task[]
 }
 
 export const taskService = {
@@ -97,7 +94,4 @@ export const taskService = {
 
   logs: (id: string, params?: { limit?: number; offset?: number }) =>
     api.get(`/tasks/${id}/logs`, { params }).then((r) => r.data),
-
-  processMonitor: () =>
-    api.get<ProcessMonitorData>('/process-monitor').then((r) => r.data),
 }

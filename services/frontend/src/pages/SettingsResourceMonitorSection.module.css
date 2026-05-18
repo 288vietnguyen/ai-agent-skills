@@ -1,0 +1,76 @@
+.root { display: flex; flex-direction: column; gap: 16px; }
+
+.subTabs { display: flex; gap: 4px; }
+.subTab {
+  padding: 6px 14px;
+  font-size: 12px; font-weight: 600;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.subTabActive { background: #1658D6; color: #fff; border-color: #1658D6; }
+
+.controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.controlLabel { font-size: 12px; color: var(--color-text-muted); }
+
+.group {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.groupTitle {
+  padding: 10px 18px;
+  font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  color: var(--color-text-muted);
+  background: var(--color-border);
+}
+.empty { padding: 16px 18px; font-size: 12px; color: var(--color-text-muted); }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  padding: 10px 18px; text-align: left;
+  font-size: 12px; border-bottom: 1px solid var(--color-border);
+}
+.table th { font-weight: 600; color: var(--color-text-muted); background: var(--color-bg); }
+.table tr:last-child td { border-bottom: none; }
+.nameCell { font-weight: 600; color: var(--color-text-primary); }
+
+.barWrap {
+  display: flex; align-items: center; gap: 8px; min-width: 180px;
+}
+.barTrack {
+  position: relative; flex: 1; height: 8px;
+  background: var(--color-border); border-radius: 4px; overflow: hidden;
+}
+.barFill {
+  position: absolute; inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #10B981 0%, #1658D6 60%, #F59E0B 80%, #EF4444 100%);
+  border-radius: 4px;
+}
+.barLabel { font-variant-numeric: tabular-nums; font-size: 11px; min-width: 44px; text-align: right; color: var(--color-text-secondary); }
+
+.downBadge {
+  display: inline-block;
+  padding: 2px 8px; font-size: 10px; font-weight: 700;
+  background: #FEE2E2; color: #B91C1C; border-radius: 4px;
+}
+.liveBadge {
+  display: inline-block;
+  padding: 2px 8px; font-size: 10px; font-weight: 700;
+  background: #DCFCE7; color: #15803D; border-radius: 4px;
+}
+
+.timestamp { font-size: 11px; color: var(--color-text-muted); }
+
+.chartWrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+  height: 380px;
+}
+
+.error { color: #B91C1C; font-size: 12px; padding: 12px; }

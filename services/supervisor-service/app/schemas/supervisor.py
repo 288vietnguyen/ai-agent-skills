@@ -51,12 +51,14 @@ class TaskOut(BaseModel):
     started_at: Optional[datetime] = None
     completed_at: Optional[datetime] = None
     error_message: Optional[str] = None
+    subagent: Optional[str] = None
+    labels: Optional[dict] = None
 
 
 class TaskDetailOut(TaskOut):
     description: Optional[str] = None
     steps: list[TaskStepOut] = []
-    labels: Optional[dict] = None
+    task_metadata: Optional[dict] = None
 
 
 class TaskCreate(BaseModel):

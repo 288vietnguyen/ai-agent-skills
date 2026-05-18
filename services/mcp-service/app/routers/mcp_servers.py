@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import settings
 from app.database import get_db
 from app.deps import require_auth
-from app.models.mcp import MCPServer, MCPServerTool
+from app.models.mcp import MCPServer, MCPServerTool, GeneralSettingReadOnly
 from app.schemas.mcp import (
     MCPServerOut, MCPServerDetailOut, MCPServerCreate, MCPServerUpdate,
     MCPToolOut, MCPToolCreate, PingResult,
@@ -20,6 +20,16 @@ from app.schemas.mcp import (
 
 logger = logging.getLogger("mcp-service.routers.mcp_servers")
 router = APIRouter(prefix="/mcp-servers", tags=["mcp-servers"])
+
+_LOCKED_ERROR = HTTPException(status.HTTP_423_LOCKED, "MCP is locked — all actions disabled by administrator")
+
+
+async def _is_mcp_locked(db: AsyncSession) -> bool:
+    result = await db.execute(
+        select(GeneralSettingReadOnly).where(GeneralSettingReadOnly.key == "lock_mcp")
+    )
+    setting = result.scalar_one_or_none()
+    return bool(setting and setting.value and setting.value.lower() in ("true", "1", "yes"))
 
 
 async def _with_tool_count(db: AsyncSession, server: MCPServer) -> MCPServerOut:
@@ -127,6 +137,8 @@ async def register_mcp_server(
     db: Annotated[AsyncSession, Depends(get_db)],
     payload: Annotated[dict, Depends(require_auth)],
 ):
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     # 1. Inspect via dso-vault-mcp to verify connection and get tools
     inspect_result = await _call_vault_mcp("/inspect", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
 
@@ -194,6 +206,8 @@ async def update_mcp_server(
     db: Annotated[AsyncSession, Depends(get_db)],
     _: Annotated[dict, Depends(require_auth)],
 ):
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     result = await db.execute(select(MCPServer).where(MCPServer.id == server_id))
     server = result.scalar_one_or_none()
     if not server:
@@ -214,6 +228,8 @@ async def delete_mcp_server(
     db: Annotated[AsyncSession, Depends(get_db)],
     _: Annotated[dict, Depends(require_auth)],
 ):
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     result = await db.execute(select(MCPServer).where(MCPServer.id == server_id))
     server = result.scalar_one_or_none()
     if not server:
@@ -233,6 +249,8 @@ async def ping_mcp_server(
     db: Annotated[AsyncSession, Depends(get_db)],
     _: Annotated[dict, Depends(require_auth)],
 ):
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     result = await db.execute(select(MCPServer).where(MCPServer.id == server_id))
     server = result.scalar_one_or_none()
     if not server:
@@ -259,6 +277,8 @@ async def sync_tools(
     """
     Fetch current tool list from MCP server and upsert into the DB.
     """
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     result = await db.execute(select(MCPServer).where(MCPServer.id == server_id))
     server = result.scalar_one_or_none()
     if not server:
@@ -304,6 +324,8 @@ async def add_tool(
     db: Annotated[AsyncSession, Depends(get_db)],
     _: Annotated[dict, Depends(require_auth)],
 ):
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     result = await db.execute(select(MCPServer).where(MCPServer.id == server_id))
     if not result.scalar_one_or_none():
         raise HTTPException(status.HTTP_404_NOT_FOUND, "MCP server not found")
@@ -326,6 +348,8 @@ async def delete_tool(
     db: Annotated[AsyncSession, Depends(get_db)],
     _: Annotated[dict, Depends(require_auth)],
 ):
+    if await _is_mcp_locked(db):
+        raise _LOCKED_ERROR
     result = await db.execute(
         select(MCPServerTool).where(
             MCPServerTool.id == tool_id, MCPServerTool.server_id == server_id

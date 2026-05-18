@@ -3,7 +3,7 @@ import { roleService, Role, RoleDetail, Permission } from '@/services/roleServic
 import styles from './RolePermissionPage.module.css'
 
 const COMPONENTS = [
-  'dashboard','task_queue','process_monitor','agents',
+  'dashboard','task_queue','resource_monitor','agents',
   'mcp_servers','general_settings','admin_settings',
   'user_control','role_permission','analytics',
 ]

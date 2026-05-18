@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     db_general_ctrl_user: str = "svc_general"
     db_general_ctrl_password: str = "general_svc_2026"
 
-    # Redis
+    # Redisformat
     redis_host: str = "localhost"
     redis_port: int = 6379
     redis_password: str = "dso_redis_2026"

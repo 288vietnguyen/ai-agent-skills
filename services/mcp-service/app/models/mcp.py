@@ -7,6 +7,15 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 
 
+class GeneralSettingReadOnly(Base):
+    __tablename__ = "general_settings"
+    __table_args__ = {"schema": "config"}
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    key: Mapped[str] = mapped_column(String(100))
+    value: Mapped[str | None] = mapped_column(Text)
+
+
 class MCPServer(Base):
     __tablename__ = "mcp_servers"
     __table_args__ = {"schema": "mcp"}

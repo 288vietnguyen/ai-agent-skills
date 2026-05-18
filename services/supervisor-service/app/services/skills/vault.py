@@ -3,15 +3,15 @@ import os
 import uuid
 
 import httpx
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.supervisor import Task
 from app.services.skills.base import BaseSkill, PublishLog
+from app.services.skills.registry import find_action_by_name
 
 
 class VaultSkill(BaseSkill):
     name = "vault"
-    default_step_names = ["Authenticate", "Execute", "Verify"]
+    default_step_names = ["Authenticate", "Write Secret", "Verify"]
 
     # ── Vault client helpers ──────────────────────────────────────────
 
@@ -27,43 +27,22 @@ class VaultSkill(BaseSkill):
 
     @staticmethod
     def _parse_path(input_data: dict) -> tuple[str, str]:
-        """Return (mount, subpath) from structured input_data dict.
-
-        Supports:
-          {mount: "kv2", path: "dso/team/app"}   ← LLM-formatted action input
-          {path: "secret/myapp"}                  ← combined path (old format)
-          {mount: "secret", subpath: "app"}       ← separate fields (old format)
-        """
-        if "mount" in input_data and "path" in input_data:
-            mount = input_data["mount"]
-            path = input_data["path"].lstrip("/")
-            # Strip mount prefix if user included it (e.g. "kv2/dso/..." → "dso/...")
-            if path.startswith(f"{mount}/"):
-                path = path[len(mount) + 1:]
-            return mount, path
-        if "path" in input_data:
-            raw = input_data["path"].lstrip("/")
-            parts = raw.split("/", 1)
-            return parts[0], parts[1] if len(parts) > 1 else ""
-        return input_data.get("mount", "secret"), input_data.get("subpath", "app")
+        """Return (mount, subpath) from skill_input dict."""
+        mount = input_data.get("mount", "secret")
+        path = (input_data.get("path") or "").lstrip("/")
+        if path.startswith(f"{mount}/"):
+            path = path[len(mount) + 1:]
+        return mount, path
 
     @staticmethod
-    def _kv2_write_path(mount: str, subpath: str) -> str:
+    def _kv2_data_path(mount: str, subpath: str) -> str:
         return f"/v1/{mount}/data/{subpath.lstrip('/')}"
 
     @staticmethod
-    def _kv2_read_path(mount: str, subpath: str) -> str:
-        return f"/v1/{mount}/data/{subpath.lstrip('/')}"
-
-    @staticmethod
-    def _kv2_list_path(mount: str, subpath: str = "") -> str:
+    def _kv2_metadata_path(mount: str, subpath: str = "") -> str:
         return f"/v1/{mount}/metadata/{subpath.lstrip('/')}"
 
-    @staticmethod
-    def _kv2_delete_path(mount: str, subpath: str) -> str:
-        return f"/v1/{mount}/data/{subpath.lstrip('/')}"
-
-    # ── Step dispatcher ───────────────────────────────────────────────
+    # ── Step dispatcher: strict (action, step_name) → handler ─────────
 
     async def _execute_step(
         self,
@@ -73,38 +52,41 @@ class VaultSkill(BaseSkill):
         step_id: uuid.UUID,
         publish_log: PublishLog,
         skill_input: dict | None = None,
+        step_order: int = 1,
     ) -> None:
-        # skill_input (LLM-formatted) takes precedence over raw task.labels
-        input_data = skill_input or task.labels or {}
-        n = step_name.lower()
+        if not skill_input:
+            raise RuntimeError(
+                "No skill_input received from supervisor. "
+                "Task must have labels.tags set to a recognized action (e.g. ['vault','create'])."
+            )
 
-        if any(k in n for k in ("auth", "login", "token")):
-            await self._step_authenticate(input_data, step_id, publish_log)
+        action = skill_input.get("action")
+        if not action:
+            raise RuntimeError("skill_input missing 'action' field")
 
-        elif any(k in n for k in ("write", "create", "set", "store", "execute")):
-            await self._step_write(input_data, task, step_id, publish_log)
+        action_def = find_action_by_name(action)
+        if not action_def:
+            raise RuntimeError(f"Unknown vault action: '{action}'")
 
-        elif any(k in n for k in ("read", "get", "fetch")):
-            await self._step_read(input_data, step_id, publish_log)
+        handlers = action_def["handlers"]
+        idx = step_order - 1
+        if idx < 0 or idx >= len(handlers):
+            raise RuntimeError(
+                f"step_order {step_order} out of range for action '{action}' "
+                f"(has {len(handlers)} handlers)"
+            )
 
-        elif any(k in n for k in ("list",)):
-            await self._step_list(input_data, step_id, publish_log)
+        handler_name = handlers[idx]
+        handler = getattr(self, handler_name, None)
+        if not handler:
+            raise RuntimeError(f"Skill has no handler method '{handler_name}'")
 
-        elif any(k in n for k in ("delete", "revoke", "remove")):
-            await self._step_delete(input_data, step_id, publish_log)
+        await publish_log("INFO", f"[Step {step_order}] {step_name}", step_id)
+        await handler(skill_input, task, step_id, publish_log)
 
-        elif any(k in n for k in ("policy", "acl")):
-            await self._step_policy(input_data, step_id, publish_log)
+    # ── Step handlers (uniform signature) ─────────────────────────────
 
-        elif any(k in n for k in ("verify", "check")):
-            await self._step_verify(input_data, step_id, publish_log)
-
-        else:
-            await publish_log("WARN", f"Unknown Vault step: '{step_name}' — skipping", step_id)
-
-    # ── Individual step logic ─────────────────────────────────────────
-
-    async def _step_authenticate(self, input_data: dict, step_id: uuid.UUID, publish_log: PublishLog) -> None:
+    async def _step_authenticate(self, input_data: dict, task: Task, step_id: uuid.UUID, publish_log: PublishLog) -> None:
         await publish_log("INFO", "Authenticating to Vault via token", step_id)
         async with self._client() as c:
             resp = await c.get("/v1/auth/token/lookup-self")
@@ -115,20 +97,23 @@ class VaultSkill(BaseSkill):
     async def _step_write(self, input_data: dict, task: Task, step_id: uuid.UUID, publish_log: PublishLog) -> None:
         mount, subpath = self._parse_path(input_data)
 
-        raw_data = input_data.get("data", {})
+        raw_data = input_data.get("data")
         if isinstance(raw_data, str):
             try:
                 secret_data = json.loads(raw_data)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"data field is not valid JSON: {exc}") from exc
         else:
-            secret_data = raw_data  # already dict from LLM output
+            secret_data = raw_data
 
         if not secret_data:
-            raise ValueError("No secret data provided. Set data = {key: value}")
+            raise ValueError(
+                f"No secret data resolved by LLM. skill_input.data={raw_data!r}. "
+                "Check task description contains key/value pairs and LLM is reachable."
+            )
 
-        path = self._kv2_write_path(mount, subpath)
-        await publish_log("INFO", f"Writing secret to {mount}/{subpath} — keys: {list(secret_data.keys())}", step_id)
+        path = self._kv2_data_path(mount, subpath)
+        await publish_log("INFO", f"Writing {mount}/{subpath} — keys: {list(secret_data.keys())}", step_id)
 
         async with self._client() as c:
             resp = await c.put(path, json={"data": secret_data})
@@ -136,9 +121,9 @@ class VaultSkill(BaseSkill):
             ver = resp.json().get("data", {}).get("version", "?")
             await publish_log("INFO", f"Secret written — version {ver} at {mount}/{subpath}", step_id)
 
-    async def _step_read(self, input_data: dict, step_id: uuid.UUID, publish_log: PublishLog) -> None:
+    async def _step_read(self, input_data: dict, task: Task, step_id: uuid.UUID, publish_log: PublishLog) -> None:
         mount, subpath = self._parse_path(input_data)
-        path = self._kv2_read_path(mount, subpath)
+        path = self._kv2_data_path(mount, subpath)
         await publish_log("INFO", f"Reading secret from {mount}/{subpath}", step_id)
 
         async with self._client() as c:
@@ -147,9 +132,19 @@ class VaultSkill(BaseSkill):
             data = resp.json().get("data", {}).get("data", {})
             await publish_log("INFO", f"Secret retrieved — keys: {list(data.keys())}", step_id)
 
-    async def _step_list(self, input_data: dict, step_id: uuid.UUID, publish_log: PublishLog) -> None:
+        self._result = {
+            "status": "success",
+            "result": {
+                "message": f"Secret retrieved from {mount}/{subpath}",
+                "secret_path": f"{mount}/{subpath}",
+                "keys": list(data.keys()),
+                "data": data,
+            },
+        }
+
+    async def _step_list(self, input_data: dict, task: Task, step_id: uuid.UUID, publish_log: PublishLog) -> None:
         mount, subpath = self._parse_path(input_data)
-        path = self._kv2_list_path(mount, subpath)
+        path = self._kv2_metadata_path(mount, subpath)
         await publish_log("INFO", f"Listing secrets at {mount}/{subpath or '/'}", step_id)
 
         async with self._client() as c:
@@ -158,9 +153,18 @@ class VaultSkill(BaseSkill):
             keys = resp.json().get("data", {}).get("keys", [])
             await publish_log("INFO", f"Found {len(keys)} secret(s): {keys}", step_id)
 
-    async def _step_delete(self, input_data: dict, step_id: uuid.UUID, publish_log: PublishLog) -> None:
+        self._result = {
+            "status": "success",
+            "result": {
+                "message": f"Found {len(keys)} secret(s) at {mount}/{subpath or '/'}",
+                "path": f"{mount}/{subpath or '/'}",
+                "keys": keys,
+            },
+        }
+
+    async def _step_delete(self, input_data: dict, task: Task, step_id: uuid.UUID, publish_log: PublishLog) -> None:
         mount, subpath = self._parse_path(input_data)
-        path = self._kv2_delete_path(mount, subpath)
+        path = self._kv2_data_path(mount, subpath)
         await publish_log("INFO", f"Deleting secret at {mount}/{subpath}", step_id)
 
         async with self._client() as c:
@@ -168,24 +172,43 @@ class VaultSkill(BaseSkill):
             resp.raise_for_status()
             await publish_log("INFO", f"Secret deleted at {mount}/{subpath}", step_id)
 
-    async def _step_policy(self, input_data: dict, step_id: uuid.UUID, publish_log: PublishLog) -> None:
-        policy_name = input_data.get("policy_name", "default")
-        await publish_log("INFO", f"Fetching policy: {policy_name}", step_id)
+        self._result = {
+            "status": "success",
+            "result": {
+                "message": f"Secret deleted from {mount}/{subpath}",
+                "secret_path": f"{mount}/{subpath}",
+            },
+        }
 
-        async with self._client() as c:
-            resp = await c.get(f"/v1/sys/policies/acl/{policy_name}")
-            resp.raise_for_status()
-            await publish_log("INFO", f"Policy '{policy_name}' exists", step_id)
-
-    async def _step_verify(self, input_data: dict, step_id: uuid.UUID, publish_log: PublishLog) -> None:
+    async def _step_verify(self, input_data: dict, task: Task, step_id: uuid.UUID, publish_log: PublishLog) -> None:
         mount, subpath = self._parse_path(input_data)
-        path = self._kv2_read_path(mount, subpath)
-        await publish_log("INFO", f"Verifying secret exists at {mount}/{subpath}", step_id)
+        path = self._kv2_data_path(mount, subpath)
+        action = input_data.get("action", "")
+        secret_path = f"{mount}/{subpath}"
 
-        async with self._client() as c:
-            resp = await c.get(path)
-            if resp.status_code == 404:
-                raise RuntimeError(f"Verification failed — secret not found at {mount}/{subpath}")
-            resp.raise_for_status()
-            data = resp.json().get("data", {}).get("data", {})
+        if "delete" in action:
+            await publish_log("INFO", f"Verifying secret removed from {secret_path}", step_id)
+            async with self._client() as c:
+                resp = await c.get(path)
+                if resp.status_code not in (404, 403):
+                    raise RuntimeError(f"Verification failed — secret still exists at {secret_path}")
+            await publish_log("INFO", f"Verified — secret removed from {secret_path}", step_id)
+        else:
+            await publish_log("INFO", f"Verifying secret at {secret_path}", step_id)
+            async with self._client() as c:
+                resp = await c.get(path)
+                if resp.status_code == 404:
+                    raise RuntimeError(f"Verification failed — secret not found at {secret_path}")
+                resp.raise_for_status()
+                data = resp.json().get("data", {}).get("data", {})
             await publish_log("INFO", f"Verified — secret has {len(data)} key(s)", step_id)
+            is_read = "read" in action
+            self._result = {
+                "status": "success",
+                "result": {
+                    "message": f"Secret {'retrieved from' if is_read else 'written to'} {secret_path}",
+                    "secret_path": secret_path,
+                    "keys": list(data.keys()),
+                    **({"data": data} if is_read else {}),
+                },
+            }

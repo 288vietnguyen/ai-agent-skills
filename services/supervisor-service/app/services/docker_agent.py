@@ -78,6 +78,7 @@ async def spawn_container(
     publish_log: PublishLog,
     publish_step: PublishStep,
     skill_input: dict | None = None,
+    container_name: str | None = None,
 ) -> str:
     task_json = json.dumps({
         "id": str(task.id),
@@ -88,7 +89,8 @@ async def spawn_container(
         "pipeline": task.pipeline or "",
     })
 
-    container_name = f"dso-skill-{uuid.uuid4().hex[:12]}"
+    if container_name is None:
+        container_name = f"dso-skill-{uuid.uuid4().hex[:12]}"
     skill_input_json = json.dumps(skill_input) if skill_input else ""
     cmd = _build_cmd(skill_name, task_id, task_json, context_summary, container_name, skill_input_json)
 

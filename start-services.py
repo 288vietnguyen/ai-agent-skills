@@ -86,6 +86,23 @@ def _venv_uvicorn(svc_dir: Path) -> str:
     return "uvicorn"
 
 
+def _install_deps(svc_dir: Path) -> None:
+    req = svc_dir / "requirements.txt"
+    if not req.exists():
+        return
+    python = _venv_python(svc_dir)
+    print(f"[DEPS] {svc_dir.name} — installing requirements...")
+    result = subprocess.run(
+        [python, "-m", "pip", "install", "-r", str(req), "-q"],
+        cwd=str(svc_dir),
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        print(f"[DEPS] FAILED:\n{result.stderr.strip()[-400:]}")
+    else:
+        print(f"[DEPS] {svc_dir.name} — ok")
+
+
 def _container_status(name: str) -> str:
     """Return container status string or empty string if not found."""
     r = subprocess.run(
@@ -192,6 +209,7 @@ def start(filter_aliases: list[str] | None = None) -> None:
             print(f"[SKIP] {svc['name']} — directory not found: {svc_dir}")
             continue
 
+        _install_deps(svc_dir)
         print(f"[PORT] clearing port {svc['port']} ...")
         _kill_port(svc["port"])
 

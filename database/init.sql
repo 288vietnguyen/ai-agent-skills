@@ -107,7 +107,7 @@ CREATE TABLE rbac.permissions (
   id              UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
   component       VARCHAR(30) NOT NULL
                   CHECK (component IN (
-                    'dashboard','task_queue','process_monitor','agents',
+                    'dashboard','task_queue','resource_monitor','agents',
                     'mcp_servers','general_settings','admin_settings',
                     'user_control','role_permission','analytics','notifications'
                   )),
@@ -225,6 +225,7 @@ CREATE TABLE tasks.tasks (
   started_at      TIMESTAMPTZ,
   completed_at    TIMESTAMPTZ,
   error_message   TEXT,
+  subagent        VARCHAR(100),
   metadata        JSONB
 );
 
@@ -348,6 +349,23 @@ CREATE TABLE config.admin_settings (
   updated_by               UUID        REFERENCES auth.users(id) ON DELETE SET NULL
 );
 
+-- Resource monitoring time-series
+CREATE TYPE config.target_kind AS ENUM ('service', 'infra', 'subagent');
+
+CREATE TABLE config.resource_metrics (
+  id           BIGSERIAL    PRIMARY KEY,
+  ts           TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  target_kind  config.target_kind NOT NULL,
+  target_name  VARCHAR(120) NOT NULL,
+  cpu_pct      REAL         NOT NULL,
+  mem_pct      REAL         NOT NULL,
+  mem_bytes    BIGINT,
+  net_in       BIGINT,
+  net_out      BIGINT
+);
+CREATE INDEX idx_resource_metrics_ts_target ON config.resource_metrics (ts DESC, target_name);
+CREATE INDEX idx_resource_metrics_kind_ts   ON config.resource_metrics (target_kind, ts DESC);
+
 -- Audit & Notifications
 CREATE TABLE audit.audit_logs (
   id            BIGSERIAL    PRIMARY KEY,
@@ -394,7 +412,7 @@ INSERT INTO rbac.permissions (component, permission_type) VALUES
   ('dashboard',        'view'),
   ('task_queue',       'view'),   ('task_queue',       'create'), ('task_queue',       'update'),
   ('task_queue',       'delete'), ('task_queue',       'execute'),
-  ('process_monitor',  'view'),
+  ('resource_monitor', 'view'),
   ('mcp_servers',      'view'),   ('mcp_servers',      'create'), ('mcp_servers',      'update'),
   ('mcp_servers',      'delete'),
   ('general_settings', 'view'),   ('general_settings', 'update'),
@@ -413,7 +431,7 @@ FROM rbac.permissions;
 INSERT INTO rbac.role_permissions (role_id, permission_id, granted)
 SELECT (SELECT id FROM rbac.roles WHERE name = 'Supervisor'), id, TRUE
 FROM rbac.permissions
-WHERE component IN ('dashboard','task_queue','process_monitor','mcp_servers','general_settings','analytics')
+WHERE component IN ('dashboard','task_queue','resource_monitor','mcp_servers','general_settings','analytics')
    OR (component = 'user_control' AND permission_type = 'view');
 
 -- Operator: task execute + view
@@ -421,14 +439,14 @@ INSERT INTO rbac.role_permissions (role_id, permission_id, granted)
 SELECT (SELECT id FROM rbac.roles WHERE name = 'Operator'), id, TRUE
 FROM rbac.permissions
 WHERE (component = 'task_queue' AND permission_type IN ('view','create','execute'))
-   OR (component IN ('dashboard','process_monitor') AND permission_type = 'view');
+   OR (component IN ('dashboard','resource_monitor') AND permission_type = 'view');
 
 -- Viewer: view only
 INSERT INTO rbac.role_permissions (role_id, permission_id, granted)
 SELECT (SELECT id FROM rbac.roles WHERE name = 'Viewer'), id, TRUE
 FROM rbac.permissions
 WHERE permission_type = 'view'
-  AND component IN ('dashboard','task_queue','process_monitor');
+  AND component IN ('dashboard','task_queue');
 
 -- Default admin user (login: admin / password)
 INSERT INTO auth.users (

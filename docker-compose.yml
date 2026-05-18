@@ -169,8 +169,8 @@ services:
   # # ── Supervisor Service ───────────────────────────────────────────
   # skill-runner:
   #   build:
-  #     context: ./services/supervisor-service
-  #     dockerfile: Dockerfile.runner
+  #     context: .
+  #     dockerfile: services/supervisor-service/Dockerfile.runner
   #   image: dso-skill-runner:latest
   #   profiles: ["build-only"]   # never started directly; supervisor spawns it
 

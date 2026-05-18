@@ -5,13 +5,15 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev gcc && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+COPY services/supervisor-service/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app/ ./app/
-COPY runner.py ./runner.py
+COPY services/supervisor-service/app/ ./app/
+COPY services/supervisor-service/runner.py ./runner.py
+COPY skills-md/ ./skills-md/
 
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    REPO_ROOT=/app
 
 CMD ["python", "runner.py"]

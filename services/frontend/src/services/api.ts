@@ -27,6 +27,10 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
+    if (original.url?.includes('/auth/login')) {
+      return Promise.reject(error)
+    }
+
     if (isRefreshing) {
       return new Promise((resolve) => {
         refreshQueue.push((token) => {

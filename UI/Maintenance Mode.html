@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Maintenance Mode · DSO MCP Control Center</title>
+<meta name="viewport" content="width=1280" />
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --border: #E2E8F0;
+    --border-soft: #EEF2F7;
+    --text: #1E293B;
+    --text-2: #374151;
+    --text-3: #475569;
+    --muted: #64748B;
+    --muted-2: #94A3B8;
+    --muted-3: #CBD5E0;
+
+    --brand: #1658D6;
+    --brand-700: #1D4ED8;
+    --brand-900: #1E40AF;
+    --brand-tint: #EFF6FF;
+    --brand-tint-2: #DBEAFE;
+    --brand-border: #BFDBFE;
+
+    --green: #10B981;
+    --green-ink-2: #065F46;
+    --green-tint: #ECFDF5;
+    --green-border: #A7F3D0;
+
+    --amber: #F59E0B;
+    --amber-ink: #92400E;
+    --amber-tint: #FFFBEB;
+    --amber-tint-2: #FEF3C7;
+    --amber-border: #FDE68A;
+
+    --ink: #1E293B;
+    --ink-2: #0F172A;
+    --ink-line: #334155;
+
+    --radius: 10px;
+    --radius-sm: 7px;
+    --font: -apple-system, "Segoe UI", BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100vh; background: var(--bg); font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: 0; padding: 0; color: inherit; background: none; }
+  code { font-family: var(--mono); }
+
+  /* Page shell */
+  .shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 64px 1fr 56px;
+    background:
+      radial-gradient(1100px 600px at 80% -10%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 60%),
+      radial-gradient(900px 500px at -5% 110%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 55%),
+      var(--bg);
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex; align-items: center; padding: 0 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+  .brand-name { font-size: 13px; font-weight: 700; color: var(--brand-900); line-height: 1; }
+  .brand-sub { font-size: 10px; color: var(--muted-2); letter-spacing: .5px; margin-top: 3px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 11px; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 24px; padding: 0 10px; border-radius: 12px;
+    font-size: 10px; font-weight: 600;
+    background: var(--amber-tint-2); color: var(--amber-ink); border: 1px solid var(--amber-border);
+  }
+  .pill .led { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 25%, transparent); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .55 } }
+
+  /* Main content */
+  main { display: grid; place-items: center; padding: 40px 24px; }
+  .card {
+    width: 100%; max-width: 880px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 24px 60px -28px rgba(15,23,42,.18);
+    overflow: hidden;
+  }
+  .card-top { display: grid; grid-template-columns: 200px 1fr; gap: 0; align-items: stretch; }
+
+  /* Visual / icon column */
+  .viz {
+    background:
+      linear-gradient(180deg, var(--amber-tint), color-mix(in srgb, var(--amber-tint-2) 70%, white));
+    border-right: 1px solid var(--border-soft);
+    display: grid; place-items: center;
+    padding: 36px 16px;
+    position: relative;
+  }
+  .viz::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20px 20px, color-mix(in srgb, var(--amber) 22%, transparent) 1.5px, transparent 1.6px);
+    background-size: 26px 26px;
+    opacity: .35;
+    pointer-events: none;
+  }
+  .gear-stack { position: relative; width: 120px; height: 120px; }
+  .gear { position: absolute; color: var(--amber-ink); }
+  .gear svg { display: block; }
+  .gear.big { top: 6px; left: 6px; width: 76px; height: 76px; animation: spin 12s linear infinite; }
+  .gear.small { bottom: 6px; right: 4px; width: 54px; height: 54px; animation: spin 9s linear infinite reverse; color: color-mix(in srgb, var(--amber-ink) 55%, var(--amber)); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Body */
+  .body { padding: 36px 40px; min-width: 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--amber-ink); }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+  h1 { margin: 10px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); line-height: 1.15; }
+  h1 .accent { color: var(--brand-900); }
+  .lede { margin: 0; max-width: 60ch; font-size: 14px; line-height: 1.65; color: var(--muted); }
+  .lede b { color: var(--text-2); font-weight: 600; }
+
+  /* ETA grid */
+  .eta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin: 22px 0 6px;
+  }
+  .eta {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; background: var(--surface-muted);
+  }
+  .eta .k { font-size: 9.5px; font-weight: 700; color: var(--muted-2); letter-spacing: 1.1px; text-transform: uppercase; }
+  .eta .v { margin-top: 6px; font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .eta .v .small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .countdown {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown b { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; color: var(--brand-900); }
+  .countdown span { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .6px; text-transform: uppercase; }
+
+  /* Progress */
+  .progress-wrap { margin-top: 18px; }
+  .progress-head { display: flex; align-items: center; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .progress-head .right { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 600; }
+  .bar { height: 8px; background: var(--border-soft); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .bar i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 75%, var(--amber) 25%) 100%);
+    border-radius: 999px;
+    width: 64%;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent);
+    transition: width .8s ease;
+  }
+
+  /* What we're doing list */
+  .checklist {
+    list-style: none; padding: 0; margin: 22px 0 0;
+    display: grid; gap: 10px;
+  }
+  .checklist li {
+    display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center;
+    padding: 10px 14px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .checklist .bullet {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--green-tint); color: var(--green-ink-2); border: 1px solid var(--green-border);
+  }
+  .checklist .bullet svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .checklist li.active { background: var(--brand-tint); border-color: var(--brand-border); color: var(--brand-900); font-weight: 600; }
+  .checklist li.active .bullet { background: var(--surface); color: var(--brand); border-color: var(--brand-border); }
+  .checklist li.active .bullet::after {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 50%, transparent);
+    animation: ring 1.6s infinite;
+  }
+  .checklist li.active .bullet svg { display: none; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 50%, transparent); } 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--brand) 0%, transparent); } }
+  .checklist li.pending { color: var(--muted); }
+  .checklist li.pending .bullet { background: var(--surface); color: var(--muted-3); border-color: var(--border); }
+  .checklist li.pending .bullet svg { display: none; }
+  .checklist .meta { font-size: 11px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .checklist li.active .meta { color: var(--brand); }
+
+  /* Action row */
+  .actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 16px;
+    border-radius: 8px;
+    font-size: 12.5px; font-weight: 600;
+    border: 1px solid transparent;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-700); }
+  .btn.ghost { background: var(--surface); color: var(--text-2); border-color: var(--border); }
+  .btn.ghost:hover { background: var(--surface-muted); border-color: var(--muted-3); }
+  .help-text { font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  .help-text code { background: var(--border-soft); border: 1px solid var(--border); padding: 1px 6px; border-radius: 3px; color: var(--text-3); font-size: 10.5px; }
+
+  /* Footer strip on card */
+  .card-foot {
+    border-top: 1px solid var(--border-soft);
+    background: var(--surface-muted);
+    padding: 14px 40px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--muted);
+  }
+  .card-foot a { color: var(--brand-700); font-weight: 600; text-decoration: none; }
+  .card-foot a:hover { text-decoration: underline; }
+  .sep { width: 1px; height: 12px; background: var(--border); }
+
+  /* Page footer */
+  footer.page-foot {
+    display: flex; align-items: center; padding: 0 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--muted-2);
+  }
+  footer.page-foot .right { margin-left: auto; display: flex; gap: 16px; }
+  footer.page-foot a { color: var(--muted); text-decoration: none; }
+  footer.page-foot a:hover { color: var(--text-2); }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .card-top { grid-template-columns: 1fr; }
+    .viz { padding: 28px; border-right: 0; border-bottom: 1px solid var(--border-soft); }
+    .body { padding: 28px 24px; }
+    h1 { font-size: 24px; }
+    .eta-grid { grid-template-columns: 1fr; }
+    .card-foot { padding: 14px 24px; }
+    .help-text { margin-left: 0; }
+    .checklist li { grid-template-columns: 22px 1fr; }
+    .checklist .meta { grid-column: 2; padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="brand-row">
+      <div class="logo">DSO</div>
+      <div>
+        <div class="brand-name">DSO MCP Controller</div>
+        <div class="brand-sub">CONTROL CENTER</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill"><span class="led"></span>Maintenance in progress</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <main>
+    <section class="card" role="status" aria-live="polite">
+
+      <div class="card-top">
+
+        <!-- Visual -->
+        <div class="viz" aria-hidden="true">
+          <div class="gear-stack">
+            <span class="gear big">
+              <svg viewBox="0 0 24 24" width="76" height="76" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.4.8a7.5 7.5 0 0 0-1.7-1l-.4-2.5h-3.8l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-.8-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.4-.8c.5.4 1.1.7 1.7 1l.4 2.5h3.8l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4.8 2-3.4Zm-7.4 1.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+            <span class="gear small">
+              <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.4.8a7.5 7.5 0 0 0-1.7-1l-.4-2.5h-3.8l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-.8-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.4-.8c.5.4 1.1.7 1.7 1l.4 2.5h3.8l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4.8 2-3.4Zm-7.4 1.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="body">
+          <span class="eyebrow"><span class="dot"></span>Scheduled Maintenance</span>
+          <h1>System is on <span class="accent">Maintenance Mode</span></h1>
+          <p class="lede">
+            We're rolling out a planned upgrade to the DSO MCP Controller — agents, task queue, and notification services are temporarily paused.
+            <b>Please come back at a different time</b> — your in-flight work is safe and will resume automatically.
+          </p>
+
+          <!-- ETA -->
+          <div class="eta-grid">
+            <div class="eta">
+              <div class="k">Estimated time remaining</div>
+              <div class="v">
+                <span class="countdown" id="countdown">
+                  <b id="cdH">00</b><span>h</span>
+                  <b id="cdM">42</b><span>m</span>
+                  <b id="cdS">18</b><span>s</span>
+                </span>
+              </div>
+            </div>
+            <div class="eta">
+              <div class="k">Window</div>
+              <div class="v">
+                <span>Apr 28 · 02:00 → 04:00 UTC</span>
+              </div>
+              <div class="v" style="margin-top:4px"><span class="small">Your local: 10:00 PM → 12:00 AM</span></div>
+            </div>
+          </div>
+
+
+
+
+
+          <!-- Actions -->
+          <div class="actions">
+            <button class="btn primary" id="retryBtn">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              Try again
+            </button>
+
+            <span class="help-text">Need urgent access? Email <code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3a5554595b56567a5e49551757594a145355">[email&#160;protected]</a></code></span>
+          </div>
+        </div>
+      </div>
+
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-foot">
+    <span>© 2026 DSO MCP Controller</span>
+    <div class="right">
+      <a href="#">Status</a>
+      <a href="#">Documentation</a>
+      <a href="#">Contact support</a>
+    </div>
+  </footer>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Countdown — 42m 18s default, ticking down
+  let total = 42 * 60 + 18; // seconds
+  const cdH = document.getElementById('cdH');
+  const cdM = document.getElementById('cdM');
+  const cdS = document.getElementById('cdS');
+  const lastUpdated = document.getElementById('lastUpdated');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    if (total <= 0) total = 0;
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    cdH.textContent = pad(h);
+    cdM.textContent = pad(m);
+    cdS.textContent = pad(s);
+    total -= 1;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // "Last updated" label
+  let updatedAt = new Date();
+  function updateLabel() {
+    const diff = Math.round((Date.now() - updatedAt.getTime()) / 1000);
+    if (diff < 5) lastUpdated.textContent = 'just now';
+    else if (diff < 60) lastUpdated.textContent = diff + 's ago';
+    else lastUpdated.textContent = Math.round(diff / 60) + 'm ago';
+  }
+  setInterval(updateLabel, 1000);
+  setInterval(() => { updatedAt = new Date(); }, 30000);
+
+  // Try again button — gentle nudge
+  document.getElementById('retryBtn').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    const orig = b.innerHTML;
+    b.disabled = true;
+    b.style.opacity = '.7';
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Still in maintenance…';
+    setTimeout(() => {
+      b.disabled = false;
+      b.style.opacity = '1';
+      b.innerHTML = orig;
+    }, 1800);
+  });
+</script>
+
+</body>
+</html>

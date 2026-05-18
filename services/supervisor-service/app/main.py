@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -6,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.redis_client import init_redis, close_redis
 from app.routers import tasks, process_monitor, websocket, health, execute
+from app.services.queue_listener import run_queue_listener
 
 logging.basicConfig(
     level=settings.log_level.upper(),
@@ -17,7 +19,9 @@ logger = logging.getLogger("supervisor-service")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_redis()
+    listener = asyncio.create_task(run_queue_listener())
     yield
+    listener.cancel()
     await close_redis()
 
 

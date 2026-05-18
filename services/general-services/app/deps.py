@@ -39,3 +39,12 @@ async def ws_auth(token: Annotated[str | None, Query()] = None) -> dict:
     if not token:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing token")
     return await _decode(token)
+
+
+def require_roles(roles: list[str]):
+    """Dependency factory: only allow JWTs whose `role` claim is in `roles`."""
+    async def _checker(payload: Annotated[dict, Depends(require_auth)]) -> dict:
+        if payload.get("role") not in roles:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Forbidden")
+        return payload
+    return _checker

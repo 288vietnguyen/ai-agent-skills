@@ -1,16 +1,19 @@
-import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import { usePermissionStore } from '@/store/permissionStore'
+import { useAuthStore } from '@/store/authStore'
+import { settingsService, MaintenanceStatus } from '@/services/settingsService'
 import AppLayout from '@/components/AppLayout'
 import LoginPage from '@/pages/LoginPage'
+import MaintenancePage from '@/pages/MaintenancePage'
 import DashboardPage from '@/pages/DashboardPage'
 import TaskQueuePage from '@/pages/TaskQueuePage'
 import TaskDetailPage from '@/pages/TaskDetailPage'
 import CreateTaskPage from '@/pages/CreateTaskPage'
-import ProcessMonitorPage from '@/pages/ProcessMonitorPage'
+import TaskRerunPage from '@/pages/TaskRerunPage'
 import AgentsPage from '@/pages/AgentsPage'
 import MCPServersPage from '@/pages/MCPServersPage'
 import GeneralSettingsPage from '@/pages/GeneralSettingsPage'
@@ -19,6 +22,26 @@ import RolePermissionPage from '@/pages/RolePermissionPage'
 import UserInfoPage from '@/pages/UserInfoPage'
 import NotificationsPage from '@/pages/NotificationsPage'
 import NotFoundPage from '@/pages/NotFoundPage'
+
+function MaintenanceGuard({ children }: { children: React.ReactNode }) {
+  const user = useAuthStore((s) => s.user)
+  const { pathname } = useLocation()
+  const [status, setStatus] = useState<MaintenanceStatus | null>(null)
+
+  useEffect(() => {
+    settingsService.getMaintenance()
+      .then(setStatus)
+      .catch(() => setStatus({ maintenance_mode: false, maintenance_message: '', maintenance_end_time: null }))
+  }, [])
+
+  if (status === null) return null
+
+  if (status.maintenance_mode && user?.role !== 'Super Admin' && pathname !== '/login') {
+    return <MaintenancePage message={status.maintenance_message} endTime={status.maintenance_end_time} />
+  }
+
+  return <>{children}</>
+}
 
 function PermissionRoute({ component, type, children }: { component: string; type: string; children: React.ReactNode }) {
   const has = usePermissionStore((s) => s.has)
@@ -31,6 +54,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} closeOnClick pauseOnHover />
+      <MaintenanceGuard>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
 
@@ -40,8 +64,8 @@ export default function App() {
             <Route path="/dashboard"       element={<DashboardPage />} />
             <Route path="/tasks"           element={<TaskQueuePage />} />
             <Route path="/tasks/create"    element={<PermissionRoute component="task_queue" type="create"><CreateTaskPage /></PermissionRoute>} />
-            <Route path="/tasks/:id"       element={<TaskDetailPage />} />
-            <Route path="/processes"       element={<ProcessMonitorPage />} />
+            <Route path="/tasks/:id"        element={<TaskDetailPage />} />
+            <Route path="/tasks/:id/rerun" element={<PermissionRoute component="task_queue" type="create"><TaskRerunPage /></PermissionRoute>} />
             <Route path="/notifications"   element={<PermissionRoute component="notifications" type="view"><NotificationsPage /></PermissionRoute>} />
             <Route path="/agents"          element={<AgentsPage />} />
             <Route path="/settings/general" element={<PermissionRoute component="general_settings" type="view"><GeneralSettingsPage /></PermissionRoute>} />
@@ -54,6 +78,7 @@ export default function App() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </MaintenanceGuard>
     </BrowserRouter>
   )
 }

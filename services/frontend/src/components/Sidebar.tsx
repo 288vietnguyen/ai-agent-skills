@@ -15,7 +15,6 @@ interface NavItem {
 const mainNavBase: NavItem[] = [
   { label: 'Dashboard',       path: '/dashboard' },
   { label: 'Task Queue',      path: '/tasks' },
-  { label: 'Process Monitor', path: '/processes' },
   { label: 'Notifications',   path: '/notifications', perm: ['notifications', 'view'] as [string, string] },
   { label: 'Agents',          path: '/agents' },
 ]

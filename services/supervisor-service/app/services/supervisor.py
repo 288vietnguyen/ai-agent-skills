@@ -27,7 +27,7 @@ from app.redis_client import get_redis
 from app.services import llm_service, memory_service
 from app.services.docker_agent import spawn_container
 from app.services.skills import resolve_skill
-from app.services.skills.registry import resolve_action
+from app.services.skills.registry import resolve_action, get_step_names
 
 logger = logging.getLogger("supervisor.orchestrator")
 
@@ -118,7 +118,7 @@ async def run_task(task_id: uuid.UUID) -> None:
 
             if action_def:
                 skill_name = action_def["skill"]
-                step_names = action_def["steps"]
+                step_names = get_step_names(action_def)
                 logger.info("[%s] action=%s tags=%s", task.task_code, action_def["action"], tags)
                 await pub("INFO", f"Action resolved: {action_def['action']} (tags={tags})")
             else:
@@ -175,8 +175,13 @@ async def run_task(task_id: uuid.UUID) -> None:
             await _publish_state(task_id, "running", 25)
 
             # 3. Spawn subagent as Podman container
-            logger.info("[%s] spawning podman container skill=%s", task.task_code, skill.name)
-            await pub("INFO", f"Spawning Podman subagent — skill={skill.name}")
+            container_name = f"dso-skill-{uuid.uuid4().hex[:12]}"
+            task.subagent = container_name
+            task.task_metadata = {**(task.task_metadata or {}), "subagent": container_name}
+            await db.commit()
+
+            logger.info("[%s] spawning podman container=%s skill=%s", task.task_code, container_name, skill.name)
+            await pub("INFO", f"Spawning Podman subagent — container={container_name} skill={skill.name}")
 
             async def pub_step(step_id: uuid.UUID, step_order: int, name: str, status: str) -> None:
                 try:
@@ -200,8 +205,16 @@ async def run_task(task_id: uuid.UUID) -> None:
                 skill_input=skill_input,
                 publish_log=pub,
                 publish_step=pub_step,
+                container_name=container_name,
             )
             await _publish_state(task_id, "running", 90)
+
+            # Store result from skill execution
+            try:
+                result_data = json.loads(result_summary)
+            except (json.JSONDecodeError, ValueError):
+                result_data = {"status": "completed", "result": {"message": result_summary}}
+            task.task_metadata = {**(task.task_metadata or {}), "result": result_data}
 
             # 4. Persist result to memory palace
             await memory_service.append_result(skill.name, task.task_code, result_summary)

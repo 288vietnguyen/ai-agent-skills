@@ -14,6 +14,19 @@ def list_secrets(VAULT_CLIENT: any, path: str = "", mount: str = "kv2") -> list:
   except Exception as e:
     logger.error(f"Error listing secrets: {e}")
     return []
+
+def update_secret(VAULT_CLIENT: any, path: str, data: dict, mount: str = "kv2") -> bool:
+  """Update an existing secret in Vault."""
+  try:
+    secret = VAULT_CLIENT.secrets.kv.v2.path(
+      path=path,
+      mount=mount
+    ).read()
+    logger.info(f"Existing secret read successfully at path: {path}")
+    return secret.get("data", {}).get("data", {})
+  except Exception as e:
+    logger.error(f"Error reading existing secret for update: {e}")
+    return False
   
 def read_secret(VAULT_CLIENT: any, path: str, mount: str = "kv2") -> dict:
   """Read a secret from Vault."""

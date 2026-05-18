@@ -40,7 +40,7 @@ export default function TaskDetailPage() {
     if (!wsEvent) return
     if (wsEvent.type === 'status_changed') {
       // Re-fetch full task when it starts running so we get pre-created steps
-      if (wsEvent.status === 'running') {
+      if (wsEvent.status === 'running' || wsEvent.status === 'completed' || wsEvent.status === 'failed') {
         taskService.get(id).then(setTask).catch(() => {})
       } else {
         setTask((prev) => ({
@@ -66,18 +66,11 @@ export default function TaskDetailPage() {
     if (tailing) logBodyRef.current?.scrollTo({ top: logBodyRef.current.scrollHeight })
   }, [logs, tailing])
 
-  const handleExecute = async () => {
-    const updated = await taskService.execute(id).catch(() => null)
-    if (updated) setTask(updated as unknown as TaskDetail)
-  }
   const handleStop = async () => {
     await taskService.stop(id).catch(() => {})
     setTask((prev) => ({ ...prev, status: 'cancelled' }))
   }
-  const handleRerun = async () => {
-    const newTask = await taskService.rerun(id).catch(() => null)
-    if (newTask) navigate(`/tasks/${newTask.id}`)
-  }
+  const handleRerun = () => navigate(`/tasks/${id}/rerun`)
   const handleCopyId = () => navigator.clipboard.writeText(task.task_code).catch(() => {})
 
   const isLive = task.status === 'running'
@@ -103,9 +96,6 @@ export default function TaskDetailPage() {
           <button className={styles.btnGhost} onClick={handleCopyId}>
             <CopyIcon /> Copy ID
           </button>
-          {(task.status === 'queued' || task.status === 'failed') && (
-            <button className={styles.btnExecute} onClick={handleExecute}>▶ Execute</button>
-          )}
           {(task.status === 'running' || task.status === 'paused') && (
             <button className={styles.btnDanger} onClick={handleStop}>
               <StopIcon /> Stop
@@ -153,7 +143,10 @@ export default function TaskDetailPage() {
               </div>
               <div className={styles.metaCell}>
                 <div className={styles.metaKey}>PIPELINE</div>
-                <div className={styles.metaVal}>{task.pipeline || '—'}</div>
+                <div className={styles.metaVal}>
+                  {task.pipeline}
+                  {task.subagent && (<code className={styles.metaVal}>{task.subagent}</code>)}
+                </div>
               </div>
               <div className={styles.metaCell}>
                 <div className={styles.metaKey}>CREATED</div>
@@ -218,6 +211,7 @@ export default function TaskDetailPage() {
           />
         </div>
       )}
+
     </div>
   )
 }

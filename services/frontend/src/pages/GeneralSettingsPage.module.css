@@ -79,3 +79,62 @@
 }
 .toggle input:checked + .toggleSlider { background: #1658D6; }
 .toggle input:checked + .toggleSlider::before { transform: translateX(20px); }
+
+/* DateTime Input */
+.dtTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dtField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dtLabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.dtInput {
+  height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+  color-scheme: light;
+}
+.dtInput:focus {
+  border-color: #1658D6;
+  box-shadow: 0 0 0 3px rgba(22, 88, 214, 0.14);
+}
+.dtSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #A7F3D0;
+  border-radius: 6px;
+  background: #ECFDF5;
+  font-size: 12px;
+  color: #065F46;
+  margin-top: 4px;
+}
+.dtSummary svg {
+  width: 14px;
+  height: 14px;
+  stroke: #10B981;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}

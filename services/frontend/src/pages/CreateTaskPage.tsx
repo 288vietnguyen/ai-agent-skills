@@ -45,7 +45,7 @@ export default function CreateTaskPage() {
     const payload: CreateTaskPayload = {
       name, description, priority,
       timeout_minutes: timeout, pipeline: pipeline || undefined, tags,
-      labels: selection ? { category: selection.category, action: selection.action } : undefined,
+      labels: selection ? { tags: [selection.category, selection.action], category: selection.category, action: selection.action } : undefined,
     }
     try {
       const task = await taskService.create(payload)

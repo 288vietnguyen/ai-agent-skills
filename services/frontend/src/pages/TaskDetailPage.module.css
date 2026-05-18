@@ -56,12 +56,6 @@
   transition: background .15s;
 }
 .btnGhost:hover { background: var(--color-surface-muted); }
-.btnExecute {
-  height: 32px; padding: 0 14px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
-  display: inline-flex; align-items: center; gap: 7px;
-  background: #10B981; color: #fff; border: 1px solid #059669; transition: opacity .15s;
-}
-.btnExecute:hover { opacity: .88; }
 .btnDanger {
   height: 32px; padding: 0 14px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
   display: inline-flex; align-items: center; gap: 7px;

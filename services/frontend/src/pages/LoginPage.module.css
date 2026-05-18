@@ -1,6 +1,12 @@
 .root {
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
+}
+
+.panels {
+  display: flex;
+  flex: 1;
 }
 
 /* ── Left panel ───────────────────────────────────────────── */

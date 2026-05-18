@@ -1,4 +1,13 @@
+import axios from 'axios'
 import api from './api'
+
+const publicApi = axios.create({ baseURL: '/api', timeout: 10_000 })
+
+export interface BannerSettings {
+  enabled: boolean
+  message: string
+  type: 'info' | 'warning' | 'error'
+}
 
 export interface GeneralSetting {
   key: string
@@ -18,6 +27,14 @@ export interface AdminSettings {
   min_password_length: number
   password_complexity: string
   maintenance_mode: boolean
+  maintenance_message: string
+  maintenance_end_time: string | null
+}
+
+export interface MaintenanceStatus {
+  maintenance_mode: boolean
+  maintenance_message: string
+  maintenance_end_time: string | null
 }
 
 export const settingsService = {
@@ -32,4 +49,10 @@ export const settingsService = {
 
   updateAdmin: (patch: Partial<AdminSettings>) =>
     api.patch<AdminSettings>('/settings/admin', patch).then((r) => r.data),
+
+  getBanner: () =>
+    publicApi.get<BannerSettings>('/settings/banner').then((r) => r.data),
+
+  getMaintenance: () =>
+    publicApi.get<MaintenanceStatus>('/settings/maintenance').then((r) => r.data),
 }

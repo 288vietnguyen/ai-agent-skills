@@ -54,6 +54,8 @@ def _to_task_out(task: Task) -> TaskOut:
         started_at=task.started_at,
         completed_at=task.completed_at,
         error_message=task.error_message,
+        subagent=task.subagent,
+        labels=task.labels,
     )
 
 
@@ -160,6 +162,8 @@ async def get_task(
         completed_at=task.completed_at,
         error_message=task.error_message,
         steps=[TaskStepOut.model_validate(s) for s in task.steps],
+        subagent=task.subagent,
+        task_metadata=task.task_metadata,
     )
 
 
