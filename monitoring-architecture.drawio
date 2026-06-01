@@ -1,48 +1,60 @@
 <mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
   <diagram id="monitoring-arch" name="Monitoring Architecture">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- ================= TITLE ================= -->
-        <mxCell id="title" value="Centralized Monitoring Architecture (Cross-Account, Mimir + Loki + Grafana)" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
-          <mxGeometry x="40" y="20" width="1420" height="30" as="geometry" />
+        <mxCell id="title" value="Centralized Monitoring Architecture (Cross-Account: Mimir + Loki + Grafana)" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1570" height="30" as="geometry" />
         </mxCell>
 
-        <!-- ================= ACCOUNT 1 VPC ================= -->
-        <mxCell id="acc1" value="AWS Account 1 — VPC (Workload)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;dashed=1;dashPattern=8 4;strokeColor=#E7157B;fillColor=#FCE8F3;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#E7157B;" vertex="1" parent="1">
-          <mxGeometry x="40" y="80" width="460" height="660" as="geometry" />
+        <!-- ================= ACCOUNT 1 ================= -->
+        <mxCell id="acc1" value="AWS Account 1 — Workload" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="540" height="710" as="geometry" />
         </mxCell>
 
-        <mxCell id="eks1" value="EKS Cluster — Pod Workload" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;strokeColor=#326CE5;fillColor=#E8F0FE;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#326CE5;" vertex="1" parent="1">
-          <mxGeometry x="70" y="130" width="400" height="580" as="geometry" />
+        <!-- CloudWatch: AWS service, OUTSIDE EKS -->
+        <mxCell id="cw1" value="Amazon CloudWatch&#10;(AWS Service Metrics)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="1">
+          <mxGeometry x="246" y="140" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cw1note" value="AWS service — not inside EKS" style="text;html=1;align=center;fontSize=10;fontStyle=2;fontColor=#E7157B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="195" width="160" height="18" as="geometry" />
         </mxCell>
 
-        <mxCell id="cw1" value="Amazon CloudWatch&#10;(AWS Metrics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="100" y="180" width="150" height="50" as="geometry" />
+        <!-- VPC group -->
+        <mxCell id="vpc1" value="VPC" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;fontColor=#8C4FFF;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="245" width="480" height="520" as="geometry" />
         </mxCell>
 
-        <mxCell id="pod1" value="Pod Workload&#10;(App Pods)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="290" y="180" width="150" height="60" as="geometry" />
+        <!-- EKS cluster container -->
+        <mxCell id="eks1" value="EKS Cluster — Pod Workload" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;strokeColor=#326CE5;fillColor=#F0F6FF;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=46;fontStyle=1;fontSize=12;fontColor=#326CE5;" vertex="1" parent="1">
+          <mxGeometry x="100" y="305" width="420" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="eks1ic" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_kubernetes_service;" vertex="1" parent="1">
+          <mxGeometry x="108" y="311" width="34" height="34" as="geometry" />
         </mxCell>
 
-        <mxCell id="yace1" value="YACE&#10;(CloudWatch Exporter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="100" y="300" width="150" height="50" as="geometry" />
+        <mxCell id="pod1" value="Pod Workload" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=11;image=https://cdn.simpleicons.org/kubernetes/326CE5;" vertex="1" parent="1">
+          <mxGeometry x="155" y="370" width="48" height="48" as="geometry" />
         </mxCell>
 
-        <mxCell id="prom1" value="Prometheus&#10;(Scrape Pod + YACE Metrics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD9C9;strokeColor=#E6522C;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="100" y="500" width="150" height="60" as="geometry" />
+        <mxCell id="yace1" value="YACE&#10;(CloudWatch Exporter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="350" y="365" width="130" height="58" as="geometry" />
         </mxCell>
 
-        <mxCell id="otel1" value="OpenTelemetry&#10;(Collect Pod Logs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8F9;strokeColor=#425CC7;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="290" y="500" width="150" height="60" as="geometry" />
+        <mxCell id="prom1" value="Prometheus&#10;(scrape Pod + YACE)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=10;image=https://cdn.simpleicons.org/prometheus/E6522C;" vertex="1" parent="1">
+          <mxGeometry x="150" y="600" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="otel1" value="OpenTelemetry&#10;(collect Pod Logs)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=10;image=https://cdn.simpleicons.org/opentelemetry/425CC7;" vertex="1" parent="1">
+          <mxGeometry x="360" y="600" width="48" height="48" as="geometry" />
         </mxCell>
 
         <!-- Account 1 internal edges -->
-        <mxCell id="e_cw_yace" style="endArrow=block;html=1;rounded=1;strokeColor=#9673A6;fontSize=10;" edge="1" parent="1" source="cw1" target="yace1">
+        <mxCell id="e_cw_yace" value="pull metrics" style="endArrow=block;html=1;rounded=1;strokeColor=#E7157B;fontSize=10;" edge="1" parent="1" source="cw1" target="yace1">
           <mxGeometry relative="1" as="geometry" />
-          <mxCell />
         </mxCell>
         <mxCell id="e_yace_prom" value="metrics" style="endArrow=block;html=1;rounded=1;strokeColor=#E6522C;fontSize=10;" edge="1" parent="1" source="yace1" target="prom1">
           <mxGeometry relative="1" as="geometry" />
@@ -55,63 +67,75 @@
         </mxCell>
 
         <!-- ================= TRANSIT GATEWAY ================= -->
-        <mxCell id="tgw" value="Transit&#10;Gateway" style="rhombus;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=12;fontColor=#6B3FA0;" vertex="1" parent="1">
-          <mxGeometry x="560" y="370" width="140" height="120" as="geometry" />
+        <mxCell id="tgw" value="Transit Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.transit_gateway;" vertex="1" parent="1">
+          <mxGeometry x="623" y="420" width="78" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="tgwlbl" value="All cross-account traffic&#10;routed via Transit Gateways" style="text;html=1;align=center;fontSize=10;fontStyle=2;fontColor=#6B3FA0;" vertex="1" parent="1">
-          <mxGeometry x="540" y="500" width="180" height="30" as="geometry" />
+        <mxCell id="tgwnote" value="All cross-account traffic&#10;routed via Transit Gateways" style="text;html=1;align=center;fontSize=10;fontStyle=2;fontColor=#8C4FFF;" vertex="1" parent="1">
+          <mxGeometry x="572" y="515" width="180" height="30" as="geometry" />
         </mxCell>
 
         <!-- Account 1 egress to TGW -->
-        <mxCell id="e_prom1_tgw" value="remote_write (metrics)" style="endArrow=block;html=1;rounded=1;strokeColor=#E6522C;fontSize=10;dashed=1;" edge="1" parent="1" source="prom1" target="tgw">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_prom1_tgw" value="remote_write" style="endArrow=block;html=1;rounded=1;strokeColor=#E6522C;fontSize=10;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="prom1" target="tgw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="624" />
+              <mxPoint x="600" y="475" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e_otel1_tgw" value="OTLP (logs)" style="endArrow=block;html=1;rounded=1;strokeColor=#425CC7;fontSize=10;dashed=1;" edge="1" parent="1" source="otel1" target="tgw">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <!-- ================= ACCOUNT 2 VPC ================= -->
-        <mxCell id="acc2" value="AWS Account 2 — VPC (Monitoring)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;dashed=1;dashPattern=8 4;strokeColor=#E7157B;fillColor=#FCE8F3;verticalAlign=top;fontStyle=1;fontSize=14;fontColor=#E7157B;" vertex="1" parent="1">
-          <mxGeometry x="760" y="80" width="700" height="760" as="geometry" />
-        </mxCell>
-
-        <mxCell id="eks2" value="EKS Cluster — Monitoring Function" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;strokeColor=#326CE5;fillColor=#E8F0FE;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#326CE5;" vertex="1" parent="1">
-          <mxGeometry x="790" y="130" width="640" height="600" as="geometry" />
-        </mxCell>
-
-        <!-- Account 2 local collectors -->
-        <mxCell id="prom2" value="Prometheus&#10;(Scrape local Pod Metrics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD9C9;strokeColor=#E6522C;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="820" y="180" width="170" height="60" as="geometry" />
-        </mxCell>
-        <mxCell id="otel2" value="OpenTelemetry&#10;(Collect local Pod Logs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8F9;strokeColor=#425CC7;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="820" y="280" width="170" height="60" as="geometry" />
+        <mxCell id="e_otel1_tgw" value="OTLP logs" style="endArrow=block;html=1;rounded=1;strokeColor=#425CC7;fontSize=10;dashed=1;" edge="1" parent="1" source="otel1" target="tgw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="624" />
+              <mxPoint x="610" y="459" />
+            </Array>
+          </mxGeometry>
         </mxCell>
 
-        <!-- Mimir -->
-        <mxCell id="mimir" value="Grafana Mimir&#10;(Centralized Metrics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#F46800;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1080" y="170" width="180" height="70" as="geometry" />
-        </mxCell>
-        <!-- Loki -->
-        <mxCell id="loki" value="Grafana Loki&#10;(Microservice Mode)&#10;Centralized Logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#F46800;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1080" y="290" width="180" height="80" as="geometry" />
+        <!-- ================= ACCOUNT 2 ================= -->
+        <mxCell id="acc2" value="AWS Account 2 — Monitoring" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="80" width="830" height="760" as="geometry" />
         </mxCell>
 
-        <!-- Grafana -->
-        <mxCell id="grafana" value="Grafana&#10;(Query &amp; Visualize)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#F46800;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="850" y="470" width="180" height="70" as="geometry" />
+        <mxCell id="vpc2" value="VPC" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;fontColor=#8C4FFF;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="810" y="140" width="770" height="630" as="geometry" />
         </mxCell>
 
-        <!-- Self hosted DB -->
-        <mxCell id="db" value="Self-Hosted Database&#10;(Grafana Backend Store)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="850" y="600" width="160" height="80" as="geometry" />
+        <!-- EKS cluster 2 -->
+        <mxCell id="eks2" value="EKS Cluster — Monitoring Function" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;strokeColor=#326CE5;fillColor=#F0F6FF;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=46;fontStyle=1;fontSize=12;fontColor=#326CE5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="200" width="560" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="eks2ic" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_kubernetes_service;" vertex="1" parent="1">
+          <mxGeometry x="848" y="206" width="34" height="34" as="geometry" />
         </mxCell>
 
-        <!-- S3 buckets (inside VPC account 2, outside EKS) -->
-        <mxCell id="s3m" value="Amazon S3&#10;(Metrics Storage)" style="shape=mxgraph.aws4.bucket;sketch=0;html=1;fillColor=#7AA116;strokeColor=none;fontColor=#232F3E;fontSize=10;verticalLabelPosition=bottom;verticalAlign=top;align=center;" vertex="1" parent="1">
-          <mxGeometry x="1320" y="180" width="60" height="60" as="geometry" />
+        <mxCell id="prom2" value="Prometheus&#10;(scrape local Pods)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=10;image=https://cdn.simpleicons.org/prometheus/E6522C;" vertex="1" parent="1">
+          <mxGeometry x="880" y="280" width="48" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="s3l" value="Amazon S3&#10;(Logs Storage)" style="shape=mxgraph.aws4.bucket;sketch=0;html=1;fillColor=#7AA116;strokeColor=none;fontColor=#232F3E;fontSize=10;verticalLabelPosition=bottom;verticalAlign=top;align=center;" vertex="1" parent="1">
-          <mxGeometry x="1320" y="300" width="60" height="60" as="geometry" />
+        <mxCell id="otel2" value="OpenTelemetry&#10;(collect local Logs)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=10;image=https://cdn.simpleicons.org/opentelemetry/425CC7;" vertex="1" parent="1">
+          <mxGeometry x="880" y="430" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mimir" value="Grafana Mimir&#10;(Centralized Metrics)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=11;fontStyle=1;image=https://cdn.simpleicons.org/grafana/F46800;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="270" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="loki" value="Grafana Loki&#10;(Microservice Mode — Logs)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=11;fontStyle=1;image=https://cdn.simpleicons.org/grafana/F46800;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="430" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="grafana" value="Grafana&#10;(Query &amp; Visualize)" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;aspect=fixed;imageAspect=0;fontSize=11;fontStyle=1;image=https://cdn.simpleicons.org/grafana/F46800;" vertex="1" parent="1">
+          <mxGeometry x="990" y="600" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db" value="Self-Hosted Database&#10;(Grafana Backend)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="585" width="90" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- S3 buckets: AWS service, inside VPC, outside EKS -->
+        <mxCell id="s3m" value="Amazon S3&#10;(Metrics Storage)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_storage_service;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="275" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="s3l" value="Amazon S3&#10;(Logs Storage)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_storage_service;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="435" width="48" height="48" as="geometry" />
         </mxCell>
 
         <!-- Account 2 internal edges -->
@@ -127,51 +151,51 @@
         <mxCell id="e_loki_s3" value="store" style="endArrow=block;html=1;rounded=1;strokeColor=#7AA116;fontSize=10;" edge="1" parent="1" source="loki" target="s3l">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_grafana_mimir" value="query metrics" style="endArrow=block;html=1;rounded=1;strokeColor=#F46800;fontSize=10;dashed=1;" edge="1" parent="1" source="grafana" target="mimir">
+        <mxCell id="e_graf_mimir" value="query metrics" style="endArrow=block;html=1;rounded=1;strokeColor=#F46800;fontSize=10;dashed=1;" edge="1" parent="1" source="grafana" target="mimir">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_grafana_loki" value="query logs" style="endArrow=block;html=1;rounded=1;strokeColor=#F46800;fontSize=10;dashed=1;" edge="1" parent="1" source="grafana" target="loki">
+        <mxCell id="e_graf_loki" value="query logs" style="endArrow=block;html=1;rounded=1;strokeColor=#F46800;fontSize=10;dashed=1;" edge="1" parent="1" source="grafana" target="loki">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_grafana_db" value="config / dashboards" style="endArrow=block;html=1;rounded=1;strokeColor=#6C8EBF;fontSize=10;" edge="1" parent="1" source="grafana" target="db">
+        <mxCell id="e_graf_db" value="dashboards / config" style="endArrow=block;html=1;rounded=1;strokeColor=#6C8EBF;fontSize=10;" edge="1" parent="1" source="grafana" target="db">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- TGW to Account 2 ingest -->
+        <!-- TGW into Account 2 -->
         <mxCell id="e_tgw_mimir" value="metrics (cross-account)" style="endArrow=block;html=1;rounded=1;strokeColor=#E6522C;fontSize=10;dashed=1;" edge="1" parent="1" source="tgw" target="mimir">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="720" y="430" />
-              <mxPoint x="1040" y="430" />
-              <mxPoint x="1040" y="205" />
+              <mxPoint x="730" y="445" />
+              <mxPoint x="1090" y="445" />
+              <mxPoint x="1090" y="296" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_tgw_loki" value="logs (cross-account)" style="endArrow=block;html=1;rounded=1;strokeColor=#425CC7;fontSize=10;dashed=1;" edge="1" parent="1" source="tgw" target="loki">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="720" y="450" />
-              <mxPoint x="1050" y="450" />
-              <mxPoint x="1050" y="330" />
+              <mxPoint x="740" y="475" />
+              <mxPoint x="1100" y="475" />
+              <mxPoint x="1100" y="456" />
             </Array>
           </mxGeometry>
         </mxCell>
 
         <!-- ================= LEGEND ================= -->
         <mxCell id="legend" value="Legend" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=11;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="40" y="760" width="660" height="80" as="geometry" />
+          <mxGeometry x="40" y="800" width="700" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="lg1" value="— Metrics path (Prometheus / YACE → Mimir)" style="text;html=1;align=left;fontSize=10;fontColor=#E6522C;" vertex="1" parent="1">
-          <mxGeometry x="55" y="785" width="320" height="20" as="geometry" />
+        <mxCell id="lg1" value="— Metrics path (YACE / Prometheus → Mimir)" style="text;html=1;align=left;fontSize=10;fontColor=#E6522C;" vertex="1" parent="1">
+          <mxGeometry x="55" y="825" width="330" height="20" as="geometry" />
         </mxCell>
         <mxCell id="lg2" value="— Logs path (OpenTelemetry → Loki)" style="text;html=1;align=left;fontSize=10;fontColor=#425CC7;" vertex="1" parent="1">
-          <mxGeometry x="55" y="808" width="320" height="20" as="geometry" />
+          <mxGeometry x="55" y="848" width="330" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="lg3" value="--- Cross-account / query traffic (via Transit Gateway)" style="text;html=1;align=left;fontSize=10;fontColor=#6B3FA0;" vertex="1" parent="1">
-          <mxGeometry x="380" y="785" width="310" height="20" as="geometry" />
+        <mxCell id="lg3" value="--- Cross-account / query traffic (via Transit Gateway)" style="text;html=1;align=left;fontSize=10;fontColor=#8C4FFF;" vertex="1" parent="1">
+          <mxGeometry x="400" y="825" width="330" height="20" as="geometry" />
         </mxCell>
         <mxCell id="lg4" value="— Object storage to Amazon S3" style="text;html=1;align=left;fontSize=10;fontColor=#7AA116;" vertex="1" parent="1">
-          <mxGeometry x="380" y="808" width="310" height="20" as="geometry" />
+          <mxGeometry x="400" y="848" width="330" height="20" as="geometry" />
         </mxCell>
 
       </root>
